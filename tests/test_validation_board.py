@@ -117,7 +117,10 @@ class ValidationBoardTests(unittest.TestCase):
         self.assertIn('validation_board.build(ROOT)',launcher)
         self.assertIn('id="validations"',html)
         self.assertIn('id="validation-detail"',html)
-        self.assertIn("getJSON('/api/validation/board?at='",js)
+        self.assertIn("getPrivateJSON('/api/validation/board?at='",js)
+        self.assertNotIn("getJSON('/api/validation/board?at='",js)
+        self.assertIn("const isPublicPages = location.hostname.toLowerCase().endsWith('.github.io');",js)
+        self.assertIn("const getPrivateJSON = url => isPublicPages ? Promise.resolve(null) : getJSON(url, true);",js)
         self.assertNotIn('validation_board.private.v1', (ROOT/'docs/data/ecosystem.json').read_text(encoding='utf-8'))
 
 if __name__=='__main__':unittest.main()

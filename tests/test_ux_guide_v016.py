@@ -11,8 +11,10 @@ class UXGuideTests(unittest.TestCase):
         cls.js = (ROOT/'docs/assets/atlas.js').read_text(encoding='utf-8')
         cls.launcher = (ROOT/'kOA_GitHub_Audit_Launcher.pyw').read_text(encoding='utf-8')
 
-    def test_three_primary_intentions_not_ten_competing_tabs(self):
-        self.assertEqual(self.html.count('class="workspace-nav'), 3)
+    def test_three_primary_intentions_and_connections_link(self):
+        self.assertEqual(self.html.count('class="workspace-nav'), 4)
+        self.assertEqual(self.html.count('data-nav='), 3)
+        self.assertIn('href="connections.html" data-koa-connections-link', self.html)
         for name in ('validations','applications','campagnes'):
             self.assertIn(f'data-nav="{name}"',self.html)
         self.assertEqual(self.launcher.count('self.tabs.add('),4)

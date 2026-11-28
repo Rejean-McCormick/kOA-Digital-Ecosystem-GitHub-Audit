@@ -41,7 +41,7 @@ def refresh_dashboard(project: Path, roots: list[Path], out: Path, *,
     if (project / "reports").is_symlink() or any((out / name).is_symlink() for name in ("audit.json", "audit.csv", "SUMMARY.md")):
         raise ValueError("Dossier de rapports ou fichier de sortie lié : actualisation refusée.")
     progress("[1/5] Vérification de GitHub CLI et du workflow Pages.")
-    _gh("workflow", "view", "dashboard-pages.yml", "--repo", AUDIT_REPO, "--ref", "main")
+    _gh("workflow", "view", "dashboard-pages.yml", "--repo", AUDIT_REPO, "--ref", "main", "--yaml")
     progress("[2/5] Audit local (lecture seule).")
     report = run_local_audit(roots, inventory_path=project / "data/initial_inventory.json",
                              max_depth=max_depth, limit=0, progress=progress)
