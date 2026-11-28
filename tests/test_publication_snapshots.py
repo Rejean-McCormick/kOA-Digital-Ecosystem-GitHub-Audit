@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from koa_audit.publication_snapshots import (
-    Capture, _publish_from_captures, allowed_repositories, rollback,
+    Capture, _publish_from_captures, allowed_repositories, keep_current_publication, rollback,
     selected_repositories,
 )
 
@@ -90,6 +90,55 @@ class PublicationTests(unittest.TestCase):
                 self.build(docs,['Owner/Kolor'],'20261031T170200Z-2-1',fail)
             self.assertEqual(before, (docs/'data'/'publication-current.json').read_text())
             self.assertFalse((docs/'publications'/'releases'/'20261031T170200Z-2-1').exists())
+
+    def test_prune_copies_retained_pages_and_preserves_provenance(self):
+        with TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "docs"
+            publications = docs / "publications"
+            old_id = "20261031T170000Z-1-1"
+            active_id = "20261031T170200Z-2-1"
+            prior = self.build(docs, ["Owner/Kolor"], old_id)
+            old_doc = prior["repos"][0]["documents"][0]
+            old_html = (publications / old_doc["page"]).read_bytes()
+            self.build(docs, ["Owner/Karacter"], active_id)
+            manifest = publications / "releases" / active_id / "manifest.json"
+            before = manifest.read_bytes()
+            self.assertEqual(keep_current_publication(docs, preview=True), [old_id])
+            self.assertEqual(manifest.read_bytes(), before)
+            self.assertEqual(keep_current_publication(docs), [old_id])
+            self.assertEqual(keep_current_publication(docs), [])
+            self.assertEqual(sorted(p.name for p in (publications / "releases").iterdir()), [active_id])
+            records = json.loads(manifest.read_bytes())["repos"]
+            new_doc = next(r for r in records if r["repo"] == "Owner/Kolor")["documents"][0]
+            self.assertEqual(new_doc, {**old_doc, "page": old_doc["page"].replace(old_id, active_id)})
+            self.assertEqual((publications / new_doc["page"]).read_bytes(), old_html)
+
+    def test_prune_rejects_missing_reference_before_deleting(self):
+        with TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "docs"
+            publications = docs / "publications"
+            old_id = "20261031T170000Z-1-1"
+            prior = self.build(docs, ["Owner/Kolor"], old_id)
+            self.build(docs, ["Owner/Karacter"], "20261031T170200Z-2-1")
+            (publications / prior["repos"][0]["documents"][0]["page"]).unlink()
+            with self.assertRaisesRegex(ValueError, "Missing or unsafe"):
+                keep_current_publication(docs)
+            self.assertTrue((publications / "releases" / old_id / "manifest.json").is_file())
+
+    def test_identical_sources_reuse_current_release_and_pointer(self):
+        with TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "docs"
+            active_id = "20261031T170000Z-1-1"
+            self.build(docs, ["Owner/Kolor"], active_id)
+            pointer = docs / "data" / "publication-current.json"
+            original = pointer.read_bytes()
+            result = _publish_from_captures(
+                docs, ["Owner/Kolor"], "all", self.capture,
+                "20261031T170200Z-2-1", "2026-10-31T17:02:00Z", reuse_unchanged=True,
+            )
+            self.assertEqual(result["release_id"], active_id)
+            self.assertEqual(pointer.read_bytes(), original)
+            self.assertEqual([p.name for p in (docs / "publications" / "releases").iterdir()], [active_id])
 
     def test_rollback_restores_published_pointer_without_rewriting_archive(self):
         with TemporaryDirectory() as tmp:

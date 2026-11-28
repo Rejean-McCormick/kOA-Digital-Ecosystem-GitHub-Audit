@@ -6,20 +6,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Mode: selected / all / rollback / republish'
+        description: 'Mode: selected / all / republish'
         required: true
         type: choice
-        options: [selected, all, rollback, republish]
+        options: [selected, all, republish]
         default: selected
       repositories:
         description: 'Comma-separated repository names, only for selected (e.g. Kolor,Karacter)'
         required: false
         type: string
         default: 'Kolor,Karacter'
-      rollback_release:
-        description: 'Existing dated release ID, only for rollback'
-        required: false
-        type: string
       preview_only:
         description: 'Preview only (true) or publish after approval (false)'
         required: true
@@ -47,12 +43,11 @@ jobs:
         env:
           PUBLICATION_MODE: ${{ inputs.mode }}
           PUBLICATION_REPOS: ${{ inputs.repositories }}
-          ROLLBACK_ID: ${{ inputs.rollback_release }}
         run: |
           python -m koa_audit.publication_snapshots \
             --mode "$PUBLICATION_MODE" \
             --repos "$PUBLICATION_REPOS" \
-            --rollback-release "$ROLLBACK_ID"
+            --reuse-unchanged
       - name: Check generated site and freeze artifact
         run: |
           python -m unittest discover -s tests -p 'test_publication_snapshots.py' -v
@@ -60,6 +55,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_focus_graph.py' -v
           test -s docs/publications/index.html
           test -s docs/data/publication-current.json
+          python -m koa_audit.publication_snapshots --mode prune
           extras=()
           if [ -f docs/data/graph-public.json ]; then extras+=(docs/data/graph-public.json); fi
           if [ -f docs/data/focus-paths.json ]; then extras+=(docs/data/focus-paths.json); fi
@@ -96,28 +92,31 @@ jobs:
       - name: Install candidate in dated, versioned site directory
         run: |
           tar -xzf koa-graph-publication-candidate.tar.gz
+          python -m koa_audit.publication_snapshots --mode prune
           python - <<'PYCODE'
           import json
           from datetime import datetime, timezone
           from pathlib import Path
           file = Path('docs/data/publication-current.json')
           data = json.loads(file.read_text(encoding='utf-8'))
-          # During rollback, a release predating focused paths must not inherit
-          # a newer, unrelated graph from the checked-out main branch.
+          # Match the focused-path data to the installed publication.
           manifest_file = Path('docs/publications/releases') / data['release_id'] / 'manifest.json'
           manifest = json.loads(manifest_file.read_text(encoding='utf-8'))
           if not manifest.get('owner_focus_path'):
               Path('docs/data/focus-paths.json').unlink(missing_ok=True)
-          data['deployed_at'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-          file.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          if 'deployed_at' not in data:
+              data['deployed_at'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+              file.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
           PYCODE
           git add docs/publications docs/data/publication-current.json
           if [ -f docs/data/graph-public.json ]; then git add docs/data/graph-public.json; fi
           if [ -f docs/data/focus-paths.json ] || git ls-files --error-unmatch docs/data/focus-paths.json >/dev/null 2>&1; then git add -A -- docs/data/focus-paths.json; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'docs: publish frozen kOA Graph snapshot (${{ inputs.mode }})'
-          git push origin HEAD:main
+          if ! git diff --cached --quiet; then
+            git commit -m 'docs: publish frozen kOA Graph snapshot (${{ inputs.mode }})'
+            git push origin HEAD:main
+          fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload exact published tree

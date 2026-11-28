@@ -63,6 +63,13 @@ def make_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", type=Path, default=Path("docs"), help="Site directory (default docs)")
     p = sub.add_parser("dashboard-sync", help="One-click publish of safe aggregates to the audit GitHub repo; Git credentials via Git for Windows")
     p.add_argument("--audit-json", type=Path, action="append", help="Optional report; discovers recent existing reports if omitted")
+    p = sub.add_parser("dashboard-refresh", help="Scan local, synchronize aggregates, then request Pages deployment")
+    p.add_argument("--root", type=Path, action="append", required=True)
+    p.add_argument("--max-depth", type=int, default=4)
+    p.add_argument("--limit", type=int, default=0, help="Must be 0 for public refresh")
+    p.add_argument("--out", type=Path, default=Path("reports/local"))
+    p.add_argument("--confirm-publish", action="store_true", required=True,
+                   help="Explicitly authorize aggregate push and workflow dispatch")
     p = sub.add_parser("docs-collect", help="Index documentation in an owner-supplied repos/ ZIP (offline, metadata only)")
     p.add_argument("--zip", type=Path, required=True, help="Input ZIP with repos/<name>/...")
     p.add_argument("--inventory", type=Path, default=DEFAULT_INVENTORY)
@@ -81,6 +88,15 @@ def make_parser() -> argparse.ArgumentParser:
 
 
 def execute(args: argparse.Namespace) -> int:
+    if args.command == "dashboard-refresh":
+        from .dashboard_refresh import refresh_dashboard
+        try:
+            refresh_dashboard(Path(__file__).resolve().parent.parent, args.root,
+                              args.out, max_depth=args.max_depth, limit=args.limit)
+        except RuntimeError as exc:
+            print("Actualisation interrompue :", exc, file=sys.stderr)
+            return 2
+        return 0
     if args.command == "dashboard-sync":
         result = publish_to_github(Path(__file__).resolve().parent.parent, args.audit_json,
                                    progress=lambda line: print(line, flush=True))

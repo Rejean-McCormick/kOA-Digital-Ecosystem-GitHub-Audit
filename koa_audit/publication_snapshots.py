@@ -290,7 +290,7 @@ def _generate_index(manifest: dict, prefix: str) -> str:
 
 def _publish_from_captures(docs: Path, selection: list[str], mode: str,
                            collector: Callable[[str], Capture], publication_id: str,
-                           published_at: str) -> dict:
+                           published_at: str, *, reuse_unchanged: bool = False) -> dict:
     if not RELEASE_RE.fullmatch(publication_id):
         raise ValueError("Invalid publication ID")
     releases = docs / "publications" / "releases"
@@ -357,6 +357,29 @@ def _publish_from_captures(docs: Path, selection: list[str], mode: str,
         for repo, record in current.items():
             if repo not in selection and record["status"] != "unavailable":
                 record["status"] = "retained"
+        if reuse_unchanged and previous["repos"]:
+            def document_state(records: list[dict]) -> dict:
+                return {
+                    record["repo"]: (
+                        record.get("revision"), record.get("wiki_revision"),
+                        record["status"] if record["status"] in {"fallback", "unavailable"} else None,
+                        record.get("note", "") if record["status"] in {"fallback", "unavailable"} else "",
+                        sorted((doc["kind"], doc["path"], doc["source"], doc["sha256"])
+                               for doc in record.get("documents", [])),
+                    ) for record in records
+                }
+
+            def unchanged_graph(filename: str, compiled: dict | None) -> bool:
+                if compiled is None:
+                    return True
+                path = docs / "data" / filename
+                return path.is_file() and json.loads(path.read_text(encoding="utf-8")) == compiled
+
+            if (document_state(previous["repos"]) == document_state(list(current.values()))
+                    and unchanged_graph("graph-public.json", compiled_graph)
+                    and unchanged_graph("focus-paths.json", compiled_focus)):
+                shutil.rmtree(target)
+                return previous
         # GitBook export is a full coherent snapshot even for selected-only publications.
         gitbook_summary = ["# Summary", "", "* [kOA Graph publication](README.md)", ""]
         for name, record in sorted(current.items()):
@@ -437,6 +460,72 @@ def _publish_from_captures(docs: Path, selection: list[str], mode: str,
         raise
 
 
+def keep_current_publication(docs: Path, *, preview: bool = False) -> list[str]:
+    """Make the active publication self-contained before removing older releases."""
+    publications = docs / "publications"
+    releases = publications / "releases"
+    if publications.is_symlink() or releases.is_symlink():
+        raise ValueError("Publication directories must not be symbolic links")
+    manifest = _load_previous(docs)
+    active = manifest.get("release_id", "")
+    pointer = json.loads((docs / "data" / "publication-current.json").read_text(encoding="utf-8"))
+    if not RELEASE_RE.fullmatch(active) or active != pointer.get("release_id"):
+        raise ValueError("Manifest release does not match current pointer")
+    target = releases / active
+    manifest_path = target / "manifest.json"
+    if target.is_symlink() or manifest_path.is_symlink():
+        raise ValueError("Active publication must not be a symbolic link")
+    old = sorted(path for path in releases.iterdir()
+                 if path.name != active and RELEASE_RE.fullmatch(path.name))
+    if any(not path.is_dir() or path.is_symlink() for path in old):
+        raise ValueError("Unexpected entry in the publication history")
+
+    references = [(doc, "page") for record in manifest["repos"]
+                  for doc in record.get("documents", [])]
+    references.extend((manifest, key) for key in ("owner_graph_path", "owner_focus_path")
+                      if manifest.get(key))
+    copies = []
+    for record, key in references:
+        parts = PurePosixPath(record[key]).parts
+        if (len(parts) < 3 or parts[0] != "releases" or not RELEASE_RE.fullmatch(parts[1])
+                or ".." in parts or "\\" in record[key] or ":" in record[key]):
+            raise ValueError(f"Invalid publication path: {record[key]}")
+        source = publications.joinpath(*parts)
+        destination = target.joinpath(*parts[2:])
+        paths = (source, *source.parents, destination, *destination.parents)
+        if not source.is_file() or any(path.is_symlink() for path in paths if releases in path.parents):
+            raise ValueError(f"Missing or unsafe publication file: {record[key]}")
+        if source != destination:
+            if destination.exists() and source.read_bytes() != destination.read_bytes():
+                raise ValueError(f"Conflicting publication file: {destination.name}")
+            copies.append((source, destination))
+            record[key] = "/".join(("releases", active, *parts[2:]))
+
+    if not preview:
+        for source, destination in copies:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            # Replace atomically so a failed copy can be retried safely.
+            with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as staged:
+                stage_path = Path(staged.name)
+            try:
+                shutil.copyfile(source, stage_path)
+                stage_path.replace(destination)
+            finally:
+                stage_path.unlink(missing_ok=True)
+        if copies:
+            with tempfile.NamedTemporaryFile(dir=target, delete=False) as staged:
+                stage_path = Path(staged.name)
+            try:
+                stage_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+                                      encoding="utf-8")
+                stage_path.replace(manifest_path)
+            finally:
+                stage_path.unlink(missing_ok=True)
+        for path in old:
+            shutil.rmtree(path)
+    return [path.name for path in old]
+
+
 def republish_current(docs: Path) -> dict:
     """Update the public VIEW without collecting or modifying a dated snapshot."""
     pointer = docs / "data" / "publication-current.json"
@@ -501,11 +590,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--docs", type=Path, default=Path("docs"))
     p.add_argument("--inventory", type=Path, default=Path("data/initial_inventory.json"))
     p.add_argument("--additions", type=Path, default=Path("config/publication_repositories.json"))
-    p.add_argument("--mode", choices=["all", "selected", "rollback", "republish"], default="selected")
+    p.add_argument("--mode", choices=["all", "selected", "rollback", "republish", "prune"], default="selected")
     p.add_argument("--repos", default="")
     p.add_argument("--rollback-release", default="")
     p.add_argument("--publication-id", default="")
+    p.add_argument("--reuse-unchanged", action="store_true")
+    p.add_argument("--preview-prune", action="store_true", help="Validate pruning without writing")
     args = p.parse_args(argv)
+    if args.mode == "prune":
+        removed = keep_current_publication(args.docs, preview=args.preview_prune)
+        print(json.dumps({"preview": args.preview_prune, "older_releases": removed}))
+        return 0
     now = datetime.now(timezone.utc)
     timestamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     release_id = args.publication_id or now.strftime("%Y%m%dT%H%M%SZ") + f"-{os.getenv('GITHUB_RUN_ID','0')}-{os.getenv('GITHUB_RUN_ATTEMPT','1')}"
@@ -516,7 +611,10 @@ def main(argv: list[str] | None = None) -> int:
     else:
         allowed = allowed_repositories(args.inventory, args.additions)
         selected = selected_repositories(allowed, args.mode, args.repos)
-        result = _publish_from_captures(args.docs, selected, args.mode, capture_public_repository, release_id, timestamp)
+        result = _publish_from_captures(
+            args.docs, selected, args.mode, capture_public_repository, release_id, timestamp,
+            reuse_unchanged=args.reuse_unchanged,
+        )
     print(json.dumps({"release":result["release_id"], "repos":len(result["repos"]),
                       "captured":result["capture_successes"]}, ensure_ascii=False))
     return 0

@@ -560,6 +560,7 @@ class AuditLauncher:
         actions.grid(row=4, column=0, columnspan=3, sticky="w", pady=(15, 4))
         self._action_button(actions, "Découvrir les dépôts", self._run_local_plan).pack(side="left", padx=(0, 10))
         self._action_button(actions, "Scanner localement", self._run_local_audit, primary=True).pack(side="left")
+        self._action_button(actions, "Scanner, actualiser et publier", self._refresh_and_publish).pack(side="left", padx=(10, 0))
         ttk.Label(tab, text="Le scanner ne clone, ne télécharge et ne modifie aucun dépôt. Il n’exécute pas les CI ni CodeQL.",
                   style="Muted.TLabel", wraplength=900).grid(row=1, column=0, sticky="w", pady=14)
 
@@ -702,7 +703,8 @@ class AuditLauncher:
         publish.grid(row=1,column=0,sticky="ew",pady=(16,0))
         ttk.Label(publish,text="La publication ne contient ni les preuves privées ni Kristal local. "
                   "Elle ne démarre jamais automatiquement.",wraplength=800).pack(anchor="w",pady=(0,10))
-        ttk.Button(publish,text="Publier le dashboard public sur GitHub",command=self._sync_dashboard).pack(anchor="w")
+        self._action_button(publish, "Publier le dashboard public sur GitHub", self._sync_dashboard).pack(anchor="w")
+        self._action_button(publish, "Scanner, actualiser et publier", self._refresh_and_publish, primary=True).pack(anchor="w", pady=(8, 0))
 
     def _open_profiles_page(self) -> None:
         """Navigate from any dossier to its qualification editor without a competing top-level tab."""
@@ -1581,6 +1583,28 @@ class AuditLauncher:
             messagebox.showerror("Options invalides", str(error));return
         self._start(args, "Audit local")
 
+    def _refresh_and_publish(self) -> None:
+        if self._running:
+            return
+        try:
+            flags = self._local_flags()
+            if int(self.local_limit.get()) != 0:
+                raise ValueError("Mettre Dépôts max à 0 avant une actualisation publique.")
+            out = Path(self.out_dir.get()).expanduser().resolve()
+            if not out.is_relative_to((ROOT / "reports").resolve()):
+                raise ValueError("Choisir un dossier de rapports privé sous reports/ du projet.")
+        except (ValueError, OSError) as error:
+            messagebox.showerror("Options invalides", str(error))
+            return
+        if not messagebox.askyesno("Actualisation publique kOA",
+                "Scanner la racine locale sélectionnée, envoyer uniquement les agrégats "
+                "et demander un déploiement GitHub Pages (republish) ?\n\n"
+                "Git et GitHub CLI (gh) doivent être authentifiés. Les preuves, chemins "
+                "et fichiers sources restent privés. Les approbations GitHub restent actives."):
+            return
+        self._start(["-m", "koa_audit", "dashboard-refresh", *flags, "--out", str(out),
+                     "--confirm-publish"], "Actualisation publique")
+
     def _run_triage(self) -> None:
         try:
             source=Path(self.triage_input.get())
@@ -1804,7 +1828,7 @@ class AuditLauncher:
         self.progress.configure(value=0)
         self._log("\n" + "─" * 54)
         self._log(f"▶ {label}")
-        self._log("Publication d'agrégats vers le seul dépôt d'audit." if label == "Publication du tableau de bord"
+        self._log("Publication d'agrégats vers le seul dépôt d'audit." if label in ("Publication du tableau de bord", "Actualisation publique")
                   else "Lecture seule — exécution locale de koa_audit.")
         thread = threading.Thread(target=self._worker, args=(args,), daemon=True)
         thread.start()
@@ -1977,7 +2001,7 @@ class AuditLauncher:
             if self._action == "Import historique":
                 self.legacy_dir.set(self.legacy_out.get())
                 self.use_legacy.set(True)
-            if self._action == "Audit local":
+            if self._action in ("Audit local", "Actualisation publique"):
                 self.triage_input.set(str(self._report_path("audit.json")))
                 self.dashboard_local.set(str(self._report_path("audit.json")))
                 self._refresh_report()
@@ -1987,6 +2011,9 @@ class AuditLauncher:
                 self._log("Préparation locale terminée; utiliser Publier sur GitHub pour la mise en ligne.")
             if self._action == "Publication du tableau de bord":
                 self._log("Voir le site GitHub Pages après activation (une seule fois).")
+            if self._action == "Actualisation publique":
+                self.status.set("Déploiement demandé — vérifier GitHub Actions")
+                self._log("Déploiement demandé, pas encore confirmé. Vérifier GitHub Actions.")
         else:
             self.status.set(f"Échec : {self._action} (code {exit_code})")
             self._log(f"✗ Échec (code {exit_code}).")

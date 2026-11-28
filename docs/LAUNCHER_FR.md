@@ -39,3 +39,31 @@ Les vérifications de schéma ont lieu dans la CLI. Un import historique est **n
 - Les dossiers `reports/` et `.legacy/` sont ignorés par Git. Les observations GitHub et les métadonnées d'incident peuvent être sensibles ; conserver les rapports privés.
 - Aucun contrôle de protection de branches n'est ajouté, aucun scan distant n'est déclenché, aucune correction et aucun merge ne sont exécutés.
 - L'interface utilise Windows et a été **vérifiée syntaxiquement et via des tests hors ligne**, mais son rendu graphique et le double-clic doivent être vérifiés sur une machine Windows avec Tkinter installé.
+
+
+## Actualiser le scan public en une action
+
+Le bouton **Scanner, actualiser et publier**, accessible dans Audit local et Sources et publication,
+utilise la racine et la profondeur locales sélectionnées. Dépôts max doit être à 0 et le dossier des
+rapports doit être situé sous `reports/` du projet. Il exige une confirmation explicite.
+
+Prérequis : Git authentifié en écriture sur le dépôt d'audit, GitHub CLI (`gh auth login`) avec droit
+Actions en écriture, workflow `dashboard-pages.yml` actif sur `main`, et GitHub Pages configuré pour
+GitHub Actions. Aucune permission n'est modifiée par la commande.
+
+Le bouton relance l'audit hors ligne, produit les rapports privés, génère les agrégats, synchronise
+uniquement `docs/data/dashboard.json`, puis demande le workflow Pages avec `mode=republish` et
+`preview_only=false`. Il ne remplace pas le workflow ni les fichiers du site, ne collecte pas de nouvelle
+observation GitHub et ne modifie pas les documents figés. Le workflow hebdomadaire OBSERVE reste séparé.
+Vérifier le succès et toute approbation dans GitHub Actions. Un déclenchement accepté ne signifie pas
+que le site a déjà été déployé. Les résultats partiels et inconnus restent tels quels ; aucun statut OK
+n'est inventé. Une erreur arrête les étapes suivantes, sans annuler un push ou un workflow déjà lancé.
+
+Commande équivalente, depuis la racine du projet :
+
+```powershell
+python -m koa_audit dashboard-refresh --root "C:\mycode" --out reports/local --confirm-publish
+```
+
+La publication n'est ni planifiée ni silencieuse. Le workflow de tests CI et l'approbation Pages existants
+sont conservés. Le scan reste possible sans GitHub avec l'ancien bouton Scanner localement.

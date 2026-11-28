@@ -67,6 +67,16 @@ class DashboardSyncTest(unittest.TestCase):
                          {"docs/data/dashboard.json", ".github/workflows/dashboard-pages.yml"})
         self.assertEqual(publish_to_github(self.project, [self.audit], remote=str(self.remote), progress=lambda _: None)["status"], "already_current")
 
+    def test_refresh_push_only_dashboard(self):
+        result = publish_to_github(self.project, [self.audit], remote=str(self.remote),
+                                   aggregates_only=True, progress=lambda _: None)
+        self.assertEqual(result["status"], "published")
+        target = self.p / "aggregate-inspect"
+        git("clone", "--quiet", str(self.remote), str(target))
+        self.assertEqual(git("diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD", cwd=target),
+                         "docs/data/dashboard.json")
+        self.assertNotIn("SECRET_987", (target / "docs/data/dashboard.json").read_text())
+
     def test_auto_discover_latest_by_type(self):
         path=self.project/"reports/local";path.mkdir(parents=True)
         (path/"audit.json").write_text(self.audit.read_text())

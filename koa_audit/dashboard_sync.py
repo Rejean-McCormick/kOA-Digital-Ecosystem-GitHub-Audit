@@ -88,9 +88,11 @@ def publish_to_github(
     remote: str = GITHUB_REMOTE,
     git: str = "git",
     progress: Callable[[str], None] = print,
+    aggregates_only: bool = False,
 ) -> dict:
     """Clone audit repo into a temp dir and push only safe aggregates + Pages workflow.
 
+    With aggregates_only, leave existing site assets and workflow untouched.
     Remote parameter is intended for local-bare-repository tests only; launcher
     always uses the fixed audit repository URL. This call modifies GitHub.
     """
@@ -103,10 +105,11 @@ def publish_to_github(
     local_published = project / "docs" / "data" / "dashboard.json"
     if not local_published.is_file() and not chosen:
         raise ValueError("Aucun bilan à publier. Fournir un rapport ou générer un tableau de bord local.")
-    progress("Publication du bilan et de la carte publique (pas de nouvel audit, aucun .env).")
+    progress("Publication des agrégats uniquement." if aggregates_only else
+             "Publication du bilan et de la carte publique (pas de nouvel audit, aucun .env).")
     # The public atlas contains ONLY whitelisted measurements, verified public
     # inventory names and HTML generated from those counts. Local claims stay local.
-    atlas_available = (project / "data/initial_inventory.json").is_file() and \
+    atlas_available = not aggregates_only and (project / "data/initial_inventory.json").is_file() and \
         (project / "profiles/repositories").is_dir() and (project / "docs/assets/atlas.js").is_file()
     if atlas_available:
         from .ecosystem import build_public_atlas
@@ -120,18 +123,21 @@ def publish_to_github(
             raise RuntimeError("Le dépôt distant ne contient pas le site docs/index.html. Rien n'a été publié.")
         # Bootstrap GitHub Pages deployment in the same normal push; source is
         # the reviewed, packaged application workflow, not a user-supplied file.
-        packaged_workflow = project / ".github" / "workflows" / "dashboard-pages.yml"
-        if not packaged_workflow.is_file():
-            raise RuntimeError("Workflow GitHub Pages manquant dans l'application")
-        remote_workflow = folder / ".github" / "workflows" / "dashboard-pages.yml"
-        remote_workflow.parent.mkdir(parents=True, exist_ok=True)
-        remote_workflow.write_bytes(packaged_workflow.read_bytes())
+        if not aggregates_only:
+            packaged_workflow = project / ".github" / "workflows" / "dashboard-pages.yml"
+            if not packaged_workflow.is_file():
+                raise RuntimeError("Workflow GitHub Pages manquant dans l'application")
+            remote_workflow = folder / ".github" / "workflows" / "dashboard-pages.yml"
+            remote_workflow.parent.mkdir(parents=True, exist_ok=True)
+            remote_workflow.write_bytes(packaged_workflow.read_bytes())
         _merge_history(destination, local_published)
         if chosen:
             publish_reports(chosen, folder / "docs")
         # Keep a strict publishing allowlist. Never copy reports, profiles/*.md,
         # local qualification state, project configuration or repository code.
-        published = ["docs/data/dashboard.json", ".github/workflows/dashboard-pages.yml"]
+        published = ["docs/data/dashboard.json"]
+        if not aggregates_only:
+            published.append(".github/workflows/dashboard-pages.yml")
         if atlas_available:
             fixed = ["docs/index.html", "docs/observations.html", "docs/data/ecosystem.json",
                      "docs/assets/atlas.js", "docs/assets/atlas.css", "docs/assets/profile-report.css",
@@ -166,5 +172,6 @@ def publish_to_github(
         # Normal fast-forward-only push. If someone updates main concurrently,
         # report a conflict and stop rather than overwrite another commit.
         _run_git(git, "push", "--quiet", "origin", "HEAD:refs/heads/main", cwd=folder)
-        progress("Carte, rapports autorisés et bilan publiés. GitHub Pages déploiera le site si activé.")
+        progress("Agrégats synchronisés ; déploiement Pages distinct." if aggregates_only else
+                 "Carte, rapports autorisés et bilan publiés. Déploiement Pages distinct.")
         return {"status": "published", "reports_used": len(chosen), "repository": AUDIT_REPO}
