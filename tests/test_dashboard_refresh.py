@@ -30,6 +30,10 @@ class DashboardRefreshTests(unittest.TestCase):
             mocks['publish_to_github'].return_value = {'status': 'published'}
             refresh_dashboard(self.project, self.roots, self.out, progress=lambda _: None)
             self.assertEqual([c[0] for c in calls.mock_calls], ['_gh', 'run_local_audit', 'write_local_reports', 'publish_reports', 'publish_to_github', '_gh'])
+            self.assertEqual(mocks['_gh'].call_args_list[0].args,
+                             ('workflow', 'view', 'dashboard-pages.yml', '--repo',
+                              'Rejean-McCormick/kOA-Digital-Ecosystem-GitHub-Audit',
+                              '--ref', 'main', '--yaml'))
             self.assertTrue(mocks['publish_to_github'].call_args.kwargs['aggregates_only'])
             self.assertIn('mode=republish', mocks['_gh'].call_args.args)
             self.assertIn('preview_only=false', mocks['_gh'].call_args.args)
