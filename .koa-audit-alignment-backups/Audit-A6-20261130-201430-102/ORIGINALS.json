@@ -1,0 +1,6 @@
+{
+  "tests/test_alignment_import.py": null,
+  "koa_audit/schemas/alignment-audit-candidate.v1.schema.json": null,
+  "koa_audit/alignment_import.py": null,
+  "docs/ALIGNMENT-IMPORT-CANDIDATE.md": null
+}

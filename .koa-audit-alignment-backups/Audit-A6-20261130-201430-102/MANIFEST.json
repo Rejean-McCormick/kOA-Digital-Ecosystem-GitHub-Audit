@@ -1,0 +1,26 @@
+{
+  "format": "koa.alignment.overlay.v1",
+  "base": "GitHub Audit candidate A6, additive",
+  "files": [
+    {
+      "path": "koa_audit/alignment_import.py",
+      "before_sha256": null,
+      "after_sha256": "62840642026092c56530600c06e7b899ab58ff87453880d07b62e97534579517"
+    },
+    {
+      "path": "tests/test_alignment_import.py",
+      "before_sha256": null,
+      "after_sha256": "fb788c4c5034b9870add0c11cbddb94b48362a3097fc70781de27432d642baa4"
+    },
+    {
+      "path": "docs/ALIGNMENT-IMPORT-CANDIDATE.md",
+      "before_sha256": null,
+      "after_sha256": "99b293ad20f41a412b9c6aef9acf15a63c5ad8a5ae3455bba6b4f591f60a6dee"
+    },
+    {
+      "path": "koa_audit/schemas/alignment-audit-candidate.v1.schema.json",
+      "before_sha256": null,
+      "after_sha256": "4e98694996d6f4bf9f0fe4e68198f6d6d9e1801b552e69fa2d8906343db7635e"
+    }
+  ]
+}

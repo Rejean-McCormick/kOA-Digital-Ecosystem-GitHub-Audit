@@ -670,6 +670,8 @@ class AuditLauncher:
                   style="Muted.TLabel", wraplength=860).pack(anchor="w")
         ttk.Label(primary, textvariable=self.kristal_status, style="Muted.TLabel",
                   wraplength=860).pack(anchor="w", pady=(7, 0))
+        ttk.Button(primary, text="Observatoire privé — versions et alignement",
+                   command=self._open_alignment_observatory).pack(anchor="w", pady=(12, 0))
         following=ttk.LabelFrame(tab, text="Reprendre mon travail", padding=16)
         following.grid(row=3, column=0, sticky="ew", pady=(16, 0))
         ttk.Label(following,
@@ -680,6 +682,15 @@ class AuditLauncher:
                   "Aucun audit ou traitement coûteux au simple démarrage.",
                   wraplength=900, justify="left", style="Muted.TLabel").grid(
                       row=4, column=0, sticky="w", pady=18)
+
+    def _open_alignment_observatory(self) -> None:
+        try:
+            from koa_audit.alignment_observatory import base, dashboard
+            target=base()/"index.html"
+            if not target.exists(): target=dashboard()
+            webbrowser.open(target.as_uri())
+        except Exception as exc:
+            messagebox.showerror("Observatoire privé", type(exc).__name__)
 
     def _build_dashboard_settings(self, tab: ttk.Frame) -> None:
         """Occasional source configuration and explicit publishing controls."""

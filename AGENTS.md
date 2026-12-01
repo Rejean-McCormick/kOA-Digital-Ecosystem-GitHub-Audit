@@ -1,3 +1,7 @@
+<!-- koa-multilingual-v6-20261129:begin -->
+> **Référence de développement multilingue :** [Architecture multilingue du dépôt](docs/MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](docs/CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
+<!-- koa-multilingual-v6-20261129:end -->
+
 # Contributor instructions
 
 Default mode is LOCAL_OBSERVE. All local commands must work offline and without any GitHub token. Do not send local code, scan contents, or report paths to external services. Do not execute or modify target repositories. Treat legacy diagnostic results as separate historical evidence, never current security PASS. Do not overstate vulnerability coverage; local static heuristics do not execute CodeQL or check CVE advisories. Keep source repository authority separate from observation.
