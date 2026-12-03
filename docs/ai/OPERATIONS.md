@@ -1,6 +1,10 @@
 <!-- kOA Doc Server · Docs IA · lot 04 · proposition non certifiante -->
 # Procédure IA — kOA-D-E-GitHub-Audit
 
+## Current kOADiag handoff (A19.2)
+
+Read [the private readiness acceptance recipe](../ALIGNMENT-OBSERVATORY-A18.md) for exact operator steps. Verify the date, run and scope rather than the Audit home count. No scan, remote access, publishing, execution or new integration is necessary merely to consult. A18 is not certification; A19 has no Audit projection. Existing evidence/publication rules remain unchanged.
+
 **Objet :** Audit probant : historique privé et publication dérivée.
 
 **Source de rédaction :** `kOA-D-E-GitHub-Audit_Code_snapshot.zip` (capture datée). Ce document ne déclare pas que les commandes ont été exécutées sur le poste local.

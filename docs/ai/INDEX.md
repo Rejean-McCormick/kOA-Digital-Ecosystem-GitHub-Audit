@@ -5,6 +5,10 @@
 <!-- kOA Doc Server · Docs IA · lot 02 · rédaction dérivée d’une capture, à valider par le propriétaire -->
 # Navigation IA — kOA-D-E-GitHub-Audit
 
+## Current kOADiag handoff (A19.2)
+
+Read [the private readiness acceptance recipe](../ALIGNMENT-OBSERVATORY-A18.md) for exact operator steps. Verify the date, run and scope rather than the Audit home count. No scan, remote access, publishing, execution or new integration is necessary merely to consult. A18 is not certification; A19 has no Audit projection. Existing evidence/publication rules remain unchanged.
+
 **Rôle observé :** Audits d'ingénierie, preuves de qualification et tableau public filtré du portefeuille kOA.
 
 **Autorité :** La campagne locale privée demeure la référence pour ses observations; le dashboard public est une publication dérivée expurgée.

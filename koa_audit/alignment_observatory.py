@@ -163,6 +163,14 @@ def dashboard():
     if contract_folder.exists():
         for p in sorted(contract_folder.iterdir()):
             if match(HEX,p.name) and contract_render(p.name):links.append('<li><a href="contract-views/'+p.name+'.html">Catalogue contractuel C0 (A11) — '+p.name[:12]+'</a></li>')
+    discovery_folder=safe(b/'discovery-records')
+    if discovery_folder.exists():
+        for p in sorted(discovery_folder.iterdir()):
+            if match(HEX,p.name) and discovery_render(p.name):links.append('<li><a href="discovery-views/'+p.name+'.html">Découverte contractuelle C0 (A12) — '+p.name[:12]+'</a></li>')
+    qfolder=safe(b/'qualification-records')
+    if qfolder.exists():
+        for p in sorted(qfolder.iterdir()):
+            if match(HEX,p.name) and qualification_render(p.name):links.append('<li><a href="qualification-views/'+p.name+'.html">Qualification readiness (A18) — '+p.name[:12]+'</a></li>')
     target=b/'index.html'; atomic(target,page('kOA — Observatoire privé','<ul>'+''.join(links)+'</ul>' if links else '<p>Aucune observation importée. Activer le pont A9 dans kOADiag puis observer.</p>')); return target
 
 def import_projection(path):
@@ -236,7 +244,7 @@ def contract_render(scope):
     d=history[0]['data']; cs=d['contracts']; copies=Counter(f['copy_status'] for c in cs for f in c['copies']); files=Counter(f['status'] for c in cs for f in c['files']); families=Counter(c['family'] for c in cs)
     body='<p><a href="../index.html">Retour aux observations</a></p><p>Privé, local · Couverture partielle · Aucune qualification · Références de catalogue, pas de validation métier.</p>'
     body+='<p>Observation contractuelle : '+esc(d['as_of'])+' · Contexte inventaire : '+esc(d['linked_inventory_run'] or '—')+' · '+str(len(cs))+' entrées</p>'
-    body+=table(['Famille','Entrées'],[tr([k,v]) for k,v in sorted(families.items())])+table(['Constat sur les octets','Fichiers'],[tr([k,v]) for k,v in sorted(files.items())])+table(['Constat sur les copies','Copies'],[tr([k,v]) for k,v in sorted(copies.items())])
+    body+=table(['Famille','Entrées'],[tr([fr(k)+' ('+k+')',v]) for k,v in sorted(families.items())])+table(['Constat sur les octets','Fichiers'],[tr([fr(k)+' ('+k+')',v]) for k,v in sorted(files.items())])+table(['Constat sur les copies','Copies'],[tr([fr(k)+' ('+k+')',v]) for k,v in sorted(copies.items())])
     for family in sorted(families):
         body+='<h2>'+esc(family)+'</h2>'
         for c in (r for r in cs if r['family']==family):
@@ -262,8 +270,139 @@ def import_contracts(path):
     dashboard();return {'state':state,'run_id':d['run_id'],'sha256':h}
 
 
+# A12: independent discovery records; never mutate the A11 baseline or qualification.
+DISCOVERY_KINDS={'OWNER_CATALOG','JSON_SCHEMA','API_DESCRIPTOR','INTERACTION_PROFILE','WIRE_DESCRIPTOR','CONTRACT_MANIFEST'}
+DISCOVERY_GAPS={'REPOSITORY_UNAVAILABLE','FILE_UNAVAILABLE_OR_UNSUPPORTED_PATH','DIRECTORY_LIMIT','CANDIDATE_LIMIT','ENTRY_LIMIT','LINK_SKIPPED','DEPTH_LIMIT','DIRECTORY_UNAVAILABLE','GLOBAL_LIMIT','NESTED_REPOSITORY_SKIPPED'}
+OFFER_STATES={'NEW_REVIEW','CHANGE_REVIEW','UNCHANGED','CONFLICT','BYTES_UNVERIFIED','INVALID_EXPORT','REMOVAL_REVIEW','AUTHORITY_REVIEW'}
+
+def validate_discovery(d):
+    keys(d,'format classification coverage qualification scope run_id as_of linked_inventory_run catalog_sha256 policy_sha256 repositories candidates offers matrix historical_review')
+    need(d['format']=='koa.contract-discovery.v1' and d['classification']=='PRIVATE' and d['coverage']=='PARTIAL' and d['qualification']=='NOT_EVALUATED')
+    need(match(HEX,d['scope']) and match(HEX,d['catalog_sha256']) and match(RUN,d['run_id']) and (d['linked_inventory_run'] is None or match(RUN,d['linked_inventory_run'])))
+    need(isinstance(d['as_of'],str) and len(d['as_of'])<=40 and datetime.fromisoformat(d['as_of']).tzinfo is not None)
+    need(d['policy_sha256'] is None or match(HEX,d['policy_sha256']))
+    for k,n in [('repositories',1000),('candidates',4000),('offers',10000),('matrix',20000),('historical_review',10000)]:need(isinstance(d[k],list) and len(d[k])<=n)
+    ids=set();counts=Counter()
+    def repo(v):return match(RID,v) and len(v)<=200 and v in ids
+    def tok(v):return match(CONTRACT_ID,v)
+    def version(v):return v is None or tok(v)
+    for r in d['repositories']:
+        keys(r,'repo candidates gaps');need(match(RID,r['repo']) and len(r['repo'])<=200 and r['repo'] not in ids and type(r['candidates']) is int and 0<=r['candidates']<=100 and isinstance(r['gaps'],list) and len(r['gaps'])<=len(DISCOVERY_GAPS) and all(g in DISCOVERY_GAPS for g in r['gaps']) and len(set(r['gaps']))==len(r['gaps']));ids.add(r['repo'])
+    seen=set()
+    for f in d['candidates']:
+        keys(f,'repo path kind sha256 version');need(repo(f['repo']) and contract_path(f['path']) and f['kind'] in DISCOVERY_KINDS and match(HEX,f['sha256']) and version(f['version']));k=(f['repo'],f['path'].casefold());need(k not in seen);seen.add(k);counts[f['repo']]+=1
+    need(all(counts[r['repo']]==r['candidates'] for r in d['repositories']))
+    seen=set()
+    for o in d['offers']:
+        keys(o,'repo path sha256 id version status');need(repo(o['repo']) and contract_path(o['path']) and (o['sha256'] is None or match(HEX,o['sha256'])) and (o['id'] is None or tok(o['id'])) and version(o['version']) and o['status'] in OFFER_STATES)
+        need((o['status']=='INVALID_EXPORT')==(o['id'] is None) and (o['sha256'] is not None or o['status']=='INVALID_EXPORT'));k=(o['repo'],o['path'],o['id']);need(k not in seen);seen.add(k)
+    seen=set();contracts=set();meta={}
+    for r in d['matrix']:
+        keys(r,'contract family version state role repo label endpoint_kind status');need(tok(r['contract']) and r['family'] in CONTRACT_FAMILIES and version(r['version']) and r['state'] in CONTRACT_STATES and r['role'] in ('OWNER','SOURCE','TARGET','COPY') and (r['repo'] is None or repo(r['repo'])) and tok(r['label']) and r['status'] in ('REVIEW_REQUIRED','STATIC_MATCH_ONLY'))
+        need((r['endpoint_kind']=='REGISTERED_REPO')==(r['repo'] is not None) and r['endpoint_kind'] in ('REGISTERED_REPO','LOGICAL_PARTICIPANT','UNRESOLVED'));need(r['role'] not in ('OWNER','COPY') or (r['repo'] is not None and r['repo']==r['label']));k=(r['contract'],r['role'],r['repo'],r['label']);need(k not in seen);seen.add(k);contracts.add(r['contract']);m=tuple(r[x] for x in ('family','version','state','status'));need(meta.setdefault(r['contract'],m)==m)
+    seen=set()
+    for f in d['historical_review']:
+        keys(f,'id review required source_sha256 source target source_kind target_kind source_candidate target_candidate source_logical target_logical match_kind profile_candidates');need(match(re.compile(r'[a-f0-9]{20}\Z'),f['id']) and f['id'] not in seen and f['review'] in ('APPROVED','DEFERRED','REJECTED','UNREVIEWED') and match(HEX,f['source_sha256']));seen.add(f['id'])
+        need((f['required'] is None or type(f['required']) is bool) and (f['review']=='APPROVED' or f['required'] is None))
+        for k in ('source','target'):
+            kind=f[k+'_kind'];v=f[k];candidate=f[k+'_candidate'];logical=f[k+'_logical']
+            need((kind=='REGISTERED_REPO' and repo(v) and candidate is None and logical is None) or (kind=='REPO_CANDIDATE' and v is None and repo(candidate) and logical is None) or (kind=='LOGICAL_PARTICIPANT' and v is None and candidate is None and tok(logical)) or (kind in ('UNRESOLVED','REJECTED_UNRESOLVED') and v is None and candidate is None and logical is None))
+            need(kind!='REJECTED_UNRESOLVED' or f['review']=='REJECTED')
+        need(isinstance(f['profile_candidates'],list) and len(f['profile_candidates'])<=2000 and all(tok(x) and x in contracts and meta[x][2]=='INDEXED' for x in f['profile_candidates']) and len(set(f['profile_candidates']))==len(f['profile_candidates']))
+        need(f['match_kind'] in ('NONE','ENDPOINTS_ONLY','EXACT_PROFILE_AND_ENDPOINTS') and (f['match_kind']=='NONE')==(not f['profile_candidates']) and (f['review']!='REJECTED' or f['match_kind']=='NONE'))
+    return d
+
+FR_DISCOVERY={'NEW_REVIEW':'Nouveau — à revoir','CHANGE_REVIEW':'Modification — à revoir','UNCHANGED':'Déclaration inchangée','CONFLICT':'Conflit de référence','BYTES_UNVERIFIED':'Octets non vérifiés','INVALID_EXPORT':'Catalogue invalide','REMOVAL_REVIEW':'Retrait à revoir','AUTHORITY_REVIEW':'Autorité à revoir','EXACT_PROFILE_AND_ENDPOINTS':'Profil et participants concordants','ENDPOINTS_ONLY':'Participants concordants seulement','NONE':'Aucune suggestion','STATIC_MATCH_ONLY':'Concordance statique uniquement','REVIEW_REQUIRED':'À revoir','INTERNAL_INTERACTION':'Interactions internes IK','EXTERNAL_INTEGRATION':'Intégration externe Daat','GOVERNANCE_REFERENCE':'Références de gouvernance','UPSTREAM_PIN':'Verrous amont','DOMAIN_SEMANTIC':'Contrats métier','PLATFORM':'Plateforme','OWNER':'Propriétaire déclaré','SOURCE':'Source déclarée','TARGET':'Destination déclarée','COPY':'Copie','UNREVIEWED':'Non révisé','APPROVED':'Approuvé historiquement','DEFERRED':'Différé','REJECTED':'Rejeté historiquement','BYTES_MATCH_BASELINE':'Octets identiques','BYTES_CHANGED':'Octets modifiés','UNAVAILABLE':'Indisponible','COPY_MATCHES_OWNER':'Copie identique','PIN_DIFFERS':'Verrou divergent','COPY_DIFFERS':'Copie divergente'}
+def fr(v):return FR_DISCOVERY.get(v,v)
+
+def discovery_records(scope):
+    need(match(HEX,scope));folder=safe(base()/'discovery-records'/scope)
+    if not folder.exists():return []
+    rows=[]
+    for p in folder.glob('*.json'):
+        if not match(RUN,p.stem):continue
+        r=read(p);keys(r,'imported_at sha256 data');d=validate_discovery(r['data']);need(r['sha256']==digest(d) and p.stem==d['run_id'] and d['scope']==scope and datetime.fromisoformat(r['imported_at']).tzinfo is not None);rows.append(r)
+    return sorted(rows,key=lambda r:(datetime.fromisoformat(r['data']['as_of']),r['data']['run_id']),reverse=True)
+
+def endpoint_display(f,k):
+    return f[k] or ('Candidat : '+f[k+'_candidate'] if f[k+'_candidate'] else 'Participant logique : '+f[k+'_logical'] if f[k+'_logical'] else 'Non résolue (rejet historique)' if f[k+'_kind']=='REJECTED_UNRESOLVED' else 'Non résolue')
+
+def discovery_render(scope):
+    history=discovery_records(scope)
+    if not history:return None
+    d=history[0]['data'];counts=Counter(o['status'] for o in d['offers']);body='<p><a href="../index.html">Retour aux observations</a></p><p>Privé · Couverture partielle · Aucune qualification. Les découvertes sont des candidats, pas des contrats adoptés.</p>'
+    body+='<p>'+esc(d['as_of'])+' · Inventaire '+esc(d['linked_inventory_run'] or '—')+' · '+str(len(d['repositories']))+' dépôts · '+str(len(d['candidates']))+' fichiers candidats</p>'
+    body+='<h2>Propositions propriétaires</h2>'+table(['État','Nombre'],[tr([fr(k),v]) for k,v in sorted(counts.items())])+table(['Dépôt','Contrat','Version','État','Catalogue'],[tr([o['repo'],o['id'] or '—',o['version'] or 'Non déclarée',fr(o['status']),o['path']]) for o in d['offers']])
+    body+='<h2>Couverture de la découverte</h2><p>Recherche bornée par noms et chemins; une absence ne signifie jamais absence de contrat.</p>'+table(['Dépôt','Candidats','Limites / lacunes'],[tr([r['repo'],r['candidates'],', '.join(r['gaps']) or 'Aucune limite rencontrée (partiel)']) for r in d['repositories']])
+    body+='<h2>Fichiers candidats (non adoptés)</h2>'+table(['Dépôt','Chemin','Type','Version explicite','SHA-256'],[tr([f['repo'],f['path'],f['kind'],f['version'] or 'Non déclarée',f['sha256']]) for f in d['candidates']])
+    for family in sorted({r['family'] for r in d['matrix']}):
+        body+='<h2>Matrice — '+esc(fr(family))+'</h2>'+table(['Contrat','Version','État catalogue','Rôle','Composante','Constat'],[tr([r['contract'],r['version'] or '—',r['state'],fr(r['role']),r['repo'] or ('Participant logique : ' if r['endpoint_kind']=='LOGICAL_PARTICIPANT' else 'Non résolue : ')+r['label'],fr(r['status'])]) for r in d['matrix'] if r['family']==family])
+    body+='<h2>Rapprochements historiques (suggestions, pas adoption)</h2>'+table(['Identifiant','Revue','Source','Destination','Rapprochement','Profils possibles'],[tr([f['id'],fr(f['review']),endpoint_display(f,'source'),endpoint_display(f,'target'),fr(f['match_kind']),', '.join(f['profile_candidates']) or '—']) for f in d['historical_review']])
+    body+='<h2>Historique A12 (20 dernières observations)</h2>'+table(['Date','Candidats','Propositions à revoir'],[tr([r['data']['as_of'],len(r['data']['candidates']),sum(o['status']!='UNCHANGED' for o in r['data']['offers'])]) for r in history[:20]])
+    target=base()/'discovery-views'/(scope+'.html');atomic(target,page('kOA — Découverte contractuelle A12',body));return target
+
+def import_discovery(path):
+    d=validate_discovery(read(path));target=base()/'discovery-records'/d['scope']/(d['run_id']+'.json');h=digest(d);record={'imported_at':datetime.now(timezone.utc).isoformat(),'sha256':h,'data':d}
+    try:atomic(target,canonical(record),True);state='IMPORTED'
+    except FileExistsError:
+        old=next((r for r in discovery_records(d['scope']) if r['data']['run_id']==d['run_id']),None)
+        if not old or old['sha256']!=h:raise ValueError('DISCOVERY_RUN_ID_CONFLICT')
+        state='ALREADY_IMPORTED'
+    dashboard();return {'state':state,'run_id':d['run_id'],'sha256':h}
+
+
+# A18 readiness snapshots are observational and cannot contain a green qualification.
+GATE_STATES={'NOT_REQUIRED','UNKNOWN','BLOCKED','STATIC_DRIFT','MISSING_EVIDENCE','REVIEW_REQUIRED','OWNER_FAIL','READY_FOR_E2E'}
+GATE_COLORS={'NOT_REQUIRED':'#f3f4f6','UNKNOWN':'#e5e7eb','BLOCKED':'#e8d6fa','STATIC_DRIFT':'#f7cccc','MISSING_EVIDENCE':'#fde6ad','REVIEW_REQUIRED':'#fde6ad','OWNER_FAIL':'#f7cccc','READY_FOR_E2E':'#dbeafe'}
+def validate_qualification(d):
+    keys(d,'format classification qualification coverage scope run_id as_of repositories flows dependencies contract_states potential_impact_count')
+    need(d['format']=='koa.qualification-readiness-projection.v1' and d['classification']=='PRIVATE' and d['qualification']=='NOT_EVALUATED' and d['coverage']=='PARTIAL')
+    need(match(HEX,d['scope']) and match(RUN,d['run_id']) and isinstance(d['as_of'],str) and len(d['as_of'])<=40 and datetime.fromisoformat(d['as_of']).tzinfo is not None)
+    need(isinstance(d['repositories'],list) and len(d['repositories'])<=1000);ids=set()
+    for r in d['repositories']:
+        keys(r,'repo versions revision dirty');need(match(RID,r['repo']) and len(r['repo'])<=200 and r['repo'] not in ids);ids.add(r['repo'])
+        need(isinstance(r['versions'],list) and len(r['versions'])<=1000 and all(match(VER,v) for v in r['versions']) and r['versions']==sorted(set(r['versions'])))
+        need(r['dirty'] in ('CLEAN','DIRTY','UNKNOWN') and (r['revision'] is None or match(re.compile(r'(?:[0-9a-f]{40}|[0-9a-f]{64})\Z'),r['revision'])))
+    for key,sides in [('flows',('source','target')),('dependencies',('provider','consumer'))]:
+        need(isinstance(d[key],list) and len(d[key])<=20000)
+        for r in d[key]:
+            keys(r,' '.join((*sides,'state')));need(r['state'] in GATE_STATES)
+            need(all(r[k] in ids or (key=='flows' and r[k] is None) for k in sides))
+            if r['state']=='READY_FOR_E2E':need(key=='flows' and all(r[k] in ids for k in sides))
+    need(isinstance(d['contract_states'],dict) and all(k in {'UNKNOWN','BLOCKED','STATIC_DRIFT','STATIC_MATCH_ONLY'} and type(v) is int and 0<v<=2000 for k,v in d['contract_states'].items()))
+    need(type(d['potential_impact_count']) is int and 0<=d['potential_impact_count']<=len(ids));return d
+
+def qualification_records(scope):
+    need(match(HEX,scope));folder=safe(base()/'qualification-records'/scope);out=[]
+    for p in folder.glob('*.json') if folder.exists() else []:
+        if not match(RUN,p.stem):continue
+        r=read(p);keys(r,'imported_at sha256 data');d=validate_qualification(r['data']);need(r['sha256']==digest(d) and d['scope']==scope and d['run_id']==p.stem);out.append(r)
+    return sorted(out,key=lambda r:(datetime.fromisoformat(r['data']['as_of']),r['data']['run_id']),reverse=True)
+
+def qualification_render(scope):
+    records=qualification_records(scope)
+    if not records:return False
+    d=records[0]['data'];body='<p>Historical readiness observation: '+esc(d['as_of'])+' — PARTIAL / NOT_EVALUATED. No independent E2E or compatibility certification.</p>'
+    for key,sides in [('flows',('source','target')),('dependencies',('provider','consumer'))]:
+        body+='<h2>'+esc(key.title())+'</h2>'+table(['State','Count'],[tr([k,v]) for k,v in sorted(Counter(r['state'] for r in d[key]).items())])
+        body+='<div class="scroll">'+table([*sides,'Readiness'],['<tr style="background:'+GATE_COLORS[r['state']]+'">'+''.join('<td>'+esc(r[k] or '—')+'</td>' for k in (*sides,'state'))+'</tr>' for r in d[key]])+'</div>'
+    body+='<h2>Contract states</h2>'+table(['State','Count'],[tr([k,v]) for k,v in sorted(d['contract_states'].items())])
+    body+='<h2>Potentially impacted repositories: '+esc(d['potential_impact_count'])+'</h2><h2>Observed versions</h2><div class="scroll">'+table(['Repository','Versions','Revision','Dirty'],[tr([r['repo'],', '.join(r['versions']),r['revision'],r['dirty']]) for r in d['repositories']])+'</div>'
+    body+='<h2>Recent observations</h2>'+table(['As of','Run'],[tr([r['data']['as_of'],r['data']['run_id']]) for r in records[:20]])
+    atomic(base()/'qualification-views'/(scope+'.html'),page('kOA — Qualification readiness (A18)',body));return True
+
+def import_qualification(path):
+    d=validate_qualification(read(path));target=base()/'qualification-records'/d['scope']/(d['run_id']+'.json');h=digest(d);record={'imported_at':datetime.now(timezone.utc).isoformat(),'sha256':h,'data':d}
+    try:atomic(target,canonical(record),True);state='IMPORTED'
+    except FileExistsError:
+        old=next((r for r in qualification_records(d['scope']) if r['data']['run_id']==d['run_id']),None)
+        if not old or old['sha256']!=h:raise ValueError('QUALIFICATION_RUN_ID_CONFLICT')
+        state='ALREADY_IMPORTED'
+    dashboard();return {'state':state,'run_id':d['run_id'],'sha256':h}
+
+
 def main():
-    p=argparse.ArgumentParser(); s=p.add_subparsers(dest='cmd',required=True); i=s.add_parser('import'); i.add_argument('--input',required=True); s.add_parser('dashboard'); ci=s.add_parser('contracts-import');ci.add_argument('--input',required=True); a=p.parse_args()
-    try: print(json.dumps(import_projection(a.input) if a.cmd=='import' else import_contracts(a.input) if a.cmd=='contracts-import' else {'dashboard':str(dashboard())})); return 0
+    p=argparse.ArgumentParser(); s=p.add_subparsers(dest='cmd',required=True); i=s.add_parser('import'); i.add_argument('--input',required=True); s.add_parser('dashboard'); ci=s.add_parser('contracts-import');ci.add_argument('--input',required=True); di=s.add_parser('discovery-import');di.add_argument('--input',required=True); qi=s.add_parser('qualification-import');qi.add_argument('--input',required=True); a=p.parse_args()
+    try: print(json.dumps(import_projection(a.input) if a.cmd=='import' else import_contracts(a.input) if a.cmd=='contracts-import' else import_discovery(a.input) if a.cmd=='discovery-import' else import_qualification(a.input) if a.cmd=='qualification-import' else {'dashboard':str(dashboard())})); return 0
     except Exception as e: print(type(e).__name__+': '+(str(e) if isinstance(e,ValueError) else 'A9_ERROR')); return 2
 if __name__=='__main__': raise SystemExit(main())

@@ -239,6 +239,10 @@ Run these commands from the extracted project root:
 
 ```powershell
 # Inventory without a scan (offline)
+
+## kOADiag private handoff — stabilized A19.2
+
+For current operation see [A18 private readiness and acceptance recipe](docs/ALIGNMENT-OBSERVATORY-A18.md). Preserve the approved local importer and minimal private projection. No scan or publication just to verify receipt; no qualification inferred from import. A19 has no Audit projection. Do not add another layer without a demonstrated operational requirement.
 python -m koa_audit local-plan --root "C:\mycode" --max-depth 4
 
 # Full local audit: reports are written on your PC only
@@ -351,3 +355,7 @@ The Windows launcher adds **Revue des 245**, a private, source-linked review of 
 ## v0.21.0 — Automatic validations and simplified labels
 
 The local dashboard automatically recognises the ten verified documentary stage conclusions from the authenticated review, even if they are not present in the private user registry. This is a **read-only presentation overlay**, not a mutation of archived campaigns or the user's existing decisions. Already verified JUnit suites receive the short badge `✓ Validé`; source-observed functionality receives `Présent dans le code`, and checks without a test result receive `À vérifier`. No manual click is needed for any verified result. See [Automatic validation rules](docs/VALIDATIONS_AUTOMATIQUES_V021.md).
+
+## A18 — Private qualification readiness
+
+The local observatory accepts an explicitly confirmed minimized readiness projection from kOADiag. It remains historical, PARTIAL / NOT_EVALUATED; no green or E2E certification. See [A18 private readiness observatory](docs/ALIGNMENT-OBSERVATORY-A18.md).
