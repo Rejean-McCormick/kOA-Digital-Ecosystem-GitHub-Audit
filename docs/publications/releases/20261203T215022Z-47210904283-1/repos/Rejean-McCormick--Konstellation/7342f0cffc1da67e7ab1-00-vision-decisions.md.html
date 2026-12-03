@@ -1,0 +1,57 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Konstellation · docs/koreograph/00-vision-decisions.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Konstellation · docs/koreograph/00-vision-decisions.md</h1><p class='meta'><small>Rejean-McCormick/Konstellation · 5c4e05b44d22 · SHA-256 6e58ab411d3c9206</small><br><a href='https://github.com/Rejean-McCormick/Konstellation/blob/5c4e05b44d22395ebbceee22a785825b87c59c15/docs/koreograph/00-vision-decisions.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># 00 — Vision, périmètre et décisions
+
+## Produit
+
+Le produit répond à un besoin simple : à partir du concept ou de la vue déjà ouverte dans Konstellation, produire une courte démonstration fluide du déplacement à travers les idées. L&#x27;utilisateur choisit l&#x27;intention ; Koreograph gère la préparation, le cadrage, la continuité et le rythme. Une même partition peut être rejouée, révisée et exportée selon plusieurs supports.
+
+### Objectifs
+
+- Réduire la création d&#x27;une démo courante à un bouton et, si nécessaire, quelques choix.
+- Montrer le fonctionnement réel de la navigation, pas une vidéo hallucinée ni une simulation prétendant être l&#x27;application.
+- Conserver les identités sémantiques à travers les plans et rendre explicites les relations visibles.
+- Rejouer un parcours à temps fixe, indépendamment de la vitesse réseau et du nombre d&#x27;images affichées par le navigateur.
+- Appliquer les mêmes règles aux domaines différents, aux langues et aux formats d&#x27;écran.
+- Rester utilisable localement, sans IA et sans dépendance cloud obligatoire.
+
+### Non-objectifs
+
+Koreograph ne produit pas de nouvelles connaissances, n&#x27;édite pas le Kristal, ne modifie pas ses droits, n&#x27;exécute pas les actions métiers du `NavigationPlan`, n&#x27;évalue pas la vérité d&#x27;une proposition, ne convertit pas automatiquement les formats Framework. Il ne cherche pas à devenir un éditeur vidéo généraliste, un système de physique, un lecteur v11, un moteur de recommandation opaque ou un éditeur de nœuds à images-clés. Il ne publie pas de démos automatiquement. Le v0.1 ne promet pas une animation de toutes les vues ni tous les formats de sortie.
+
+## Principes normatifs proposés
+
+Dans ces documents, DOIT/NE DOIT PAS = exigence pour la cible Koreograph ; DEVRAIT = défaut recommandé ; PEUT = option. Le statut reste proposé jusqu&#x27;à adoption par le propriétaire. Les invariants de Konstellation déjà adoptés ne sont pas renégociés ici.
+
+| ID | Décision | Alternative écartée / justification |
+|---|---|---|
+| KD-01 | Séparer intention, résolution, timeline et rendu | Le scénario ne contient ni coordonnées de clic ni CSS arbitraire ; un changement de layout ne détruit pas le récit. |
+| KD-02 | Réutiliser les API filtrées et le planner | Pas de graphe brut parallèle ; respecte l&#x27;autorité et la politique existantes. |
+| KD-03 | Moteur procédural déterministe sans IA | Pas de LLM, de modèle génératif ou d&#x27;appel à `/api/sa` requis ; les choix peuvent être expliqués. |
+| KD-04 | Un seul compilateur, un seul évaluateur temporel | Ne pas construire un exporteur vidéo et un lecteur Web indépendants. |
+| KD-05 | Un adaptateur Constellation d&#x27;abord | Éviter une abstraction générale des dix renderers avant d&#x27;avoir une transition réussie. |
+| KD-06 | Capturer après résolution réussie | Les clics, erreurs réseau et hovers ne font pas partie de la partition. |
+| KD-07 | Précharger une séquence bornée avant lecture | L&#x27;attente réseau ne fait pas partie de l&#x27;animation. |
+| KD-08 | SVG et Svelte existants ; capture navigateur optionnelle | Pas de GSAP, Remotion, Canvas ou WebGL au premier lot. Réévaluer sur preuve de besoin. |
+| KD-09 | Dégrader vers une géométrie neutre | Aucun sens causal, opposition ou hiérarchie déduit d&#x27;une couleur, d&#x27;un libellé ou du planner seul. |
+| KD-10 | Export local, privé par défaut | Droit de lecture ≠ droit de publication ; aucun upload par défaut. |
+| KD-11 | Pas de moteur serveur Koreograph initial | Le client et ses API existantes suffisent pour le parcours borné ; ajouter une infrastructure seulement pour un besoin démontré. |
+| KD-12 | Feature flag et mode présentation isolé | L&#x27;exploration normale doit conserver son comportement si Koreograph est désactivé. |
+
+## Définition d&#x27;une démo réussie
+
+Un observateur doit pouvoir dire d&#x27;où l&#x27;on part, quel concept devient le focus, quel lien a permis le déplacement et où l&#x27;on arrive. Le focus reste lisible ; les éléments communs ne clignotent pas ; les relations ambiguës sont neutres ; la troncature est signalée. Le scénario peut être joué en pause, à l&#x27;envers via recherche temporelle et image par image sans réinterroger le graphe.
+
+Indicateurs à mesurer : nombre d&#x27;interactions pour créer une démo, temps de préparation, taux de parcours valides, continuité des identités, lisibilité, taux d&#x27;images respectant le budget, conformité aux politiques et part des exports réellement reproductibles. Les seuils initiaux sont dans [10](10-validation-performance.md), non des résultats mesurés.
+
+## Décisions complémentaires v0.2
+
+| ID | Décision | Justification |
+|---|---|---|
+| KD-13 | Marque `#1E6864` (décision propriétaire), thèmes sélectionnables mono/polychromes | Identité stable, lisibilité par type sans obligation de couleur |
+| KD-14 | Thème, encodage, géométrie et rythme indépendants | Même parcours, plusieurs interprétations visuelles |
+| KD-15 | Story/Director/Validator sont des fonctions du même compilateur | Pas de service, pas de seconde timeline ni IA |
+| KD-16 | Réparation bornée avant gel ; échec explicite plutôt que faux résultat | Fidélité et accessibilité avant esthétique |
+| KD-17 | Extensions de production séparées de Score/Bundle 0.1 | Compatibilité avec la tranche initiale |
+| KD-18 | Production locale en série après stabilisation du cœur | Pas d&#x27;infrastructure distribuée ni publication implicite |
+
+Voir [thèmes](15-direction-artistique-themes.md) et [cible finale](20-production-serie-et-release.md).
+</pre></body></html>

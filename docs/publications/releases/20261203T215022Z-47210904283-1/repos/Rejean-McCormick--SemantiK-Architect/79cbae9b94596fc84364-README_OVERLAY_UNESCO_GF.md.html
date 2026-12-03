@@ -1,0 +1,16 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/SemantiK-Architect · README_OVERLAY_UNESCO_GF.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/SemantiK-Architect · README_OVERLAY_UNESCO_GF.md</h1><p class='meta'><small>Rejean-McCormick/SemantiK-Architect · a90c3832f3af · SHA-256 834d8d349dfb0298</small><br><a href='https://github.com/Rejean-McCormick/SemantiK-Architect/blob/a90c3832f3afb269ad8829b597cb0b2913588d3c/README_OVERLAY_UNESCO_GF.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># SemantiK Architect — overlay de conformité UNESCO candidate
+
+Racine : `C:\mycode\SemantiK_Architect\SemantiK_Architect`.
+
+Ajoute `tools/unesco_candidate_probe.py`, qui utilise **les classes existantes** `CandidateConformance`, `ConformanceHarness`, `CommunicationRequest`, `RequestValidator` et `GfBridgeRealizer/PgfRuntime`. Le backend est Python `pgf` s&#x27;il fonctionne, ou l&#x27;exécutable **réel** fourni via `--gf-exe` (configuration limitée au sous-processus).
+
+Après la compilation dans Wordbench, la fabrique appelle automatiquement :
+
+```powershell
+py -3.12 tools/unesco_candidate_probe.py --candidate &quot;C:\...\candidates\fr&quot; --requests-dir &quot;C:\...\requests\fr&quot; --results-dir &quot;C:\...\results\fr&quot; --gf-exe &quot;C:\mycode\Grammatical-Framework\gf-3.12-windows\gf.exe&quot;
+```
+
+Les résultats `CommunicationResult/1.0` sont créés par **SemantiK** et vérifiés par la fabrique/Spek, jamais assemblés à la main. Ne lancez pas sur un candidat manquant de `pipeline.lock.json` ; l&#x27;opération refusera. Pas d&#x27;activation de RuntimeSet, pas de release, pas de publication.
+
+Test : `py -3.12 -m unittest discover -s tests -p test_unesco_candidate_probe.py -v`.
+</pre></body></html>

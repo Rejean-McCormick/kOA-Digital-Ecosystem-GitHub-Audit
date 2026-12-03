@@ -1,0 +1,49 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Kristal-Authoring-Kit · docs/32_LOCAL_ACCEPTED_PRECEDENCE_V517.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Kristal-Authoring-Kit · docs/32_LOCAL_ACCEPTED_PRECEDENCE_V517.md</h1><p class='meta'><small>Rejean-McCormick/Kristal-Authoring-Kit · 6f51f9a8dece · SHA-256 dcecddbda2c6a63d</small><br><a href='https://github.com/Rejean-McCormick/Kristal-Authoring-Kit/blob/6f51f9a8dece9874e0a6b40ace18020c9a606e49/docs/32_LOCAL_ACCEPTED_PRECEDENCE_V517.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># V5.17 — Recoverable accepted-precedence crosswalk evolution
+
+V5.17 performs an **actual local canonical** evolution under strict limits:
+when one local v11 KQ/KP has a source-recorded, KS-evidenced `accepted`
+Wikidata `exactMatch`, competing different-QID `candidate` exact matches of
+that same identity are marked `superseded` in a NEW canonical crosswalk.
+
+The original crosswalk, graph, registry, dictionary catalog, and all prior
+state commitments remain byte-for-byte intact. The new crosswalk is registered
+through `kristal_v11_core.register_artifact_recoverably` and the active v11
+authoring profile is validated and updated with a hash-addressed history copy.
+`canon/state.index.json` is only modified through the Kit&#x27;s journal protocol.
+
+The rule uses the local owner&#x27;s **existing recorded acceptance**, not
+external Wikidata verification. It creates no `accepted` mappings or new
+semantic identities. Multiple candidate QIDs without an accepted one stay
+ambiguous. Every changed candidate receives a reproducible audited-rule
+decision ID with registered KS evidence from the existing accepted record.
+
+## One-shot PS7 deployment
+
+The V5.17 overlay installer updates its four owner repositories, runs the
+focused tests and invokes the helper, then refreshes the V5.16 local derived
+semantic views. No separate operator review cycle is needed for this narrowly
+defined precedence operation.
+
+Direct invocation after installation:
+
+```powershell
+python &#x27;C:\mycode\Kristal\Kristal-Authoring-Kit\tools\v517_accepted_precedence.py&#x27; `
+  --locals &#x27;C:\mycode\Kristal\locals&#x27; `
+  --private-dir (Join-Path $env:LOCALAPPDATA &#x27;Kristal&#x27;) --apply
+```
+
+The helper preflights **all** affected workspaces before changing any of
+them. V5.17.1 recognizes only real `Kristal-*` directories as workspaces;
+regular neighboring files such as `Kristal-*.zip` snapshots are ignored and
+kept unchanged. Symlinks and junctions that claim to be workspaces still fail
+closed. Each registration is crash-recoverable and each profile has a SHA-pinned
+history backup. If a batch is interrupted after a registered artifact, do
+not delete it or manually rewrite the state index. Inspect the private
+`SEMANTIC_V517_*.json` progress report, use `recover-v11 --mode status` and
+the Kit&#x27;s documented `finish`/`rollback` only when appropriate, then rerun.
+
+Canonical multi-workspace changes are **not** one filesystem-atomic
+transaction. An interrupted batch may be partially completed; the next run
+is idempotent. The operation deliberately does not build v9 commitments,
+qualify C1/C2, publish, change `kristal-public`, push Git or activate a runtime.
+</pre></body></html>

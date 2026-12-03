@@ -1,0 +1,34 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/kOA-Digital-Ecosystem · docs/2-Technical-Reference/40-integration/skope-ekole/local-ports.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/kOA-Digital-Ecosystem · docs/2-Technical-Reference/40-integration/skope-ekole/local-ports.md</h1><p class='meta'><small>Rejean-McCormick/kOA-Digital-Ecosystem · 22e152421883 · SHA-256 376e3d75cfbca267</small><br><a href='https://github.com/Rejean-McCormick/kOA-Digital-Ecosystem/blob/22e152421883d7985d912714449859833313c0fe/docs/2-Technical-Reference/40-integration/skope-ekole/local-ports.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Local development port matrix (as supplied / updated)
+
+| Local app | URL | Evidence |
+| --- | --- | --- |
+| Ekole Québec learner portal | `http://127.0.0.1:8765/` and `/eleve/` | `ekole-quebec/LANCER_EKOLE_QUEBEC.bat` |
+| Ekole Québec teacher editor | `http://127.0.0.1:8766/` | Same Québec launcher |
+| Ekole Pastorale learner portal | `http://127.0.0.1:8775/` | `ecole-pastorale/LANCER_PASTORALE.bat` |
+| Ekole Pastorale teacher editor | `http://127.0.0.1:8776/` | Same pastoral launcher |
+| Ékole OpsConsole | `http://127.0.0.1:8766/` | Ékole `opsconsole/README.md`, `opsconsole/ekole_ops.py` |
+| Skope | `http://127.0.0.1:8767/` | Updated Skope `skope/config.py` default |
+
+**Coexistence warning:** Enseignant and OpsConsole both default to `8766`; launching both with their defaults will collide. This update **does not patch Ékole**, only records the conflict. Skope supports `--port` override, e.g. `py -3 -m skope demo --port 8790`.
+
+**Proposed future target:** C0 now documents a [central local-development port registry](../../50-operations/local-development-ports.md). The values above remain snapshot observations until owner adoption; do not replace this evidence with the proposed 211xx targets.
+
+Commands:
+
+```powershell
+# Skope, from its repository root
+py -3 -m skope demo
+# Open http://127.0.0.1:8767/
+
+# Ekole Core, from its checkout. Choose one pack explicitly.
+py -3 launcher.py --contenu ..\ekole-quebec --ouvrir
+# For the pastoral pack, use its launcher to select ports 8775/8776.
+..\ecole-pastorale\LANCER_PASTORALE.bat
+
+# To use OpsConsole, avoid running Ékole Enseignant on the same default port
+py -3 opsconsole\ekole_ops.py
+# Open http://127.0.0.1:8766/
+```
+
+This is **developer-local** addressing, not network deployment, Koali onboarding, OIDC integration or public routing.
+</pre></body></html>

@@ -1,0 +1,22 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/MediKristal · Code-Status-2026-10-27.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/MediKristal · Code-Status-2026-10-27.md</h1><p class='meta'><small>Rejean-McCormick/MediKristal · ce7bf859c2d5 · SHA-256 cc06ca5602290286</small><br><a href='https://github.com/Rejean-McCormick/MediKristal/wiki/Code-Status-2026-10-27' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Source-Verified Code Status — October 27, 2026
+
+&gt; **Scope:** local source snapshot dated October 27, 2026, compared with the supplied wiki pages. Tests were not rerun, and the live GitHub Wiki was not checked.
+
+## What is implemented in this snapshot
+
+The README identifies **specification 1.1** and a **reference software/API package 0.2.0**; `backend/pyproject.toml` confirms the packaged 0.2.0 version. API implementation is present in `backend/medikristal/api.py`, the published schema in `contracts/openapi.json`, and the test suite includes core acceptance and security/operational tests. The repository describes **80 contract operations** and 107 schema definitions; these are specification/implementation coverage figures, **not 80 clinically approved procedures**.
+
+`IMPLEMENTATION.md` and `APP_VALIDATION.md` report local software/build/migration validation. The reports are retained evidence, not independent reproduction of the tests in this wiki update.
+
+## Clinical and governance boundaries
+
+The reference system operates medical-knowledge models and diagnostic pathways but is **not a qualified clinical decision-support deployment**. Synthetic test data, model scores, unreviewed source imports and workflow completion must not be portrayed as verified clinical recommendations. Real medical source authorization, independent clinical review, regulatory/privacy controls, hospital integration and deployment validation remain separate gates.
+
+## How to read the existing roadmap
+
+The older roadmap is an *architectural and governance roadmap*. Some software work has since been implemented; individual future phases should be evaluated against `IMPLEMENTATION.md` and `docs/26-coverage.md` rather than marked globally complete. In particular, a future signed Runtime Pack or governed external publication is not proven solely by the presence of API functions.
+
+## Source references
+
+`README.md`, `backend/pyproject.toml`, `IMPLEMENTATION.md`, `APP_VALIDATION.md`, `contracts/openapi.json`, `backend/medikristal/api.py`, `docs/26-coverage.md`.
+</pre></body></html>

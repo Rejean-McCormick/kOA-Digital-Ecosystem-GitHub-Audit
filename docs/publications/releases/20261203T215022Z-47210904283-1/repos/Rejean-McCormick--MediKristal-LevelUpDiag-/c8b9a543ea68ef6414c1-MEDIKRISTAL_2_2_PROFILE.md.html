@@ -1,0 +1,35 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/MediKristal-LevelUpDiag- · docs/MEDIKRISTAL_2_2_PROFILE.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/MediKristal-LevelUpDiag- · docs/MEDIKRISTAL_2_2_PROFILE.md</h1><p class='meta'><small>Rejean-McCormick/MediKristal-LevelUpDiag- · 9feccea9c686 · SHA-256 c6dd10bc32955527</small><br><a href='https://github.com/Rejean-McCormick/MediKristal-LevelUpDiag-/blob/9feccea9c686f399c5e2669df474432ee47c2271/docs/MEDIKRISTAL_2_2_PROFILE.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># MediKristal 2.2 engineering profile
+
+LevelUpDiag-MediKristal 1.2.0 defaults to the MediKristal 2.2 application package. The existing v1 OpenAPI contract remains at 0.2.0. These versions are checked independently. The v1 operation count remains 80. The delivered 2.2 profile expects 87 application tests, 107 v1 schema definitions, 12 examples, 33 numbered chapters and 32 requirements. A change to one of these expectations requires evidence for the corresponding target revision.
+
+## MK35 · Unified episode
+
+The independent diagnostic creates a temporary SQLite database, starts the target FastAPI application in TestClient and uses fictitious data under a local test identity. It checks:
+
+- the normal intake entry point, the legacy workshop link, the 20-family and 146-motif catalogue, and the separate v2 contracts;
+- deduplication and a stable episode identity across intake and three adaptive answers;
+- exam authorization, durable worker receipt, task completion and the separately admitted laboratory result;
+- identical order and result replay, reassessment to a second exam, decision signature and reopening after correction;
+- authorization, privacy headers, schema validation and revision replay of the private dossier.
+
+The campaign invokes the target worker in the isolated local process. A result of `PASS` covers this exercise. A missing installed Python dependency is `BLOCKED`, a timed-out subprocess is `INFRA_ERROR` and an incomplete or contradicted behavioral result is `FAIL`. The release campaign retains its existing wheel, coverage and evidence checks with their existing requirements.
+
+MK35 does not test production PostgreSQL concurrency, a real Orgo or lab, browser interactions, native Kristal interoperability or clinical qualification. Run and retain those proofs separately against the intended environment. The canonical test validator and coverage measurement also override inherited database and blob paths with disposable local paths.
+
+## Older targets
+
+For an older snapshot, set the corresponding values in `levelupdiag.config.local.json`. Example for the historical 0.2.0 baseline:
+
+```json
+{
+  &quot;medikristal&quot;: {
+    &quot;expected_version&quot;: &quot;0.2.0&quot;,
+    &quot;expected_v1_contract_version&quot;: &quot;0.2.0&quot;,
+    &quot;expected_tests&quot;: 73,
+    &quot;require_unified_episode&quot;: false
+  }
+}
+```
+
+MK35 is then explicitly out of scope. The documented qualification scope follows the configured target profile. See [configuration](CONFIG_REFERENCE.md).
+</pre></body></html>

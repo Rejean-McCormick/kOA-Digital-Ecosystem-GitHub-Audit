@@ -1,0 +1,35 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/EncyKlopedia · Qualification-terrain.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/EncyKlopedia · Qualification-terrain.md</h1><p class='meta'><small>Rejean-McCormick/EncyKlopedia · 1c8280c6fd3b · SHA-256 bdedf713b49dbf6d</small><br><a href='https://github.com/Rejean-McCormick/EncyKlopedia/wiki/Qualification-terrain' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Qualification sur les ressources réelles
+
+La recette terrain V9 DEV.7 permet de sortir des seules validations synthétiques, sans modifier le registre de production. Le script `QUALIFIER_TERRAIN.ps1` vérifie la livraison et lance `tools/qualify_environment.py` dans une génération séparée.
+
+## Prévol standard
+
+Le parcours vérifie les quatre ressources documentaires et des plans d&#x27;accès, amorce une identité humaine vérifiée, effectue deux fenêtres bornées de découverte Éducation, échantillonne les révisions XML, compile la bibliothèque et tente une lecture Wikidata intégrale. Aucun fait, mission ou réservation ne doit être créé dans le registre de qualification. Le dossier de qualification est conservé séparément.
+
+Depuis le dossier extrait et vérifié :
+
+```powershell
+&amp; .\QUALIFIER_TERRAIN.ps1
+```
+
+Avec les options explicitement choisies :
+
+```powershell
+&amp; .\QUALIFIER_TERRAIN.ps1 -Browser -Load -Clipboard
+```
+
+| Option | Conditions et portée |
+|---|---|
+| `-Config` | Fichier de configuration spécifique si les chemins diffèrent |
+| `-Browser` | Playwright déjà disponible ; Chromium, Chrome ou Edge compatible ; scénario synthétique isolé |
+| `-Load` | Benchmark synthétique 400 000 + 10 000 assertions ; plusieurs Gio temporaires libres |
+| `-Clipboard` | Test natif Win32 sur fichier factice ; remplace le presse-papiers actuel |
+
+Aucune dépendance n&#x27;est installée automatiquement. Une politique administrateur n&#x27;est pas contournée. Le test Win32 ne prouve pas le collage réel dans ChatGPT.
+
+## Rapport et suite
+
+Le ZIP `ENCYK_V9_TERRAIN_*.zip` contient un rapport terrain, un SmartAudit ciblé et un manifeste. Un ZIP produit n&#x27;implique pas que tous les contrôles soient OK : lire les statuts individuels (ERROR, PARTIAL, UNAVAILABLE, NOT_EXECUTED, etc.). Les contenus de diagnostic sont privés.
+
+Après le prévol, qualifier un SEL/ENR Éducation authentique, puis plusieurs vagues de dix conversations distribuées, avec retours désordonnés, affectations stables et vérification des preuves. La qualification matérielle et les intégrations partenaires demeurent distinctes. Voir [[Limites-et-feuille-de-route]].
+</pre></body></html>

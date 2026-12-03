@@ -1,0 +1,33 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/EncyKlopedia · Registre-et-provenance.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/EncyKlopedia · Registre-et-provenance.md</h1><p class='meta'><small>Rejean-McCormick/EncyKlopedia · 1c8280c6fd3b · SHA-256 baed8b9354080371</small><br><a href='https://github.com/Rejean-McCormick/EncyKlopedia/wiki/Registre-et-provenance' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Registre privé et provenance
+
+V9 utilise un registre SQLite natif `encyk.v9.registry/3`. Une génération isole son patrimoine et ses artefacts. Les acquisitions historiques ne sont pas automatiquement réintroduites dans une génération neuve.
+
+## Modèle logique
+
+```mermaid
+graph TD
+  N[Entités / personnes] --&gt; A[Assertions]
+  A --&gt; F[Facettes branche/concept]
+  A --&gt; P[Preuves localisées]
+  S[Source et révision immuables] --&gt; P
+  P --&gt; O[Occurrences de mission]
+  M[Missions] --&gt; O
+  M --&gt; R[Réservations et reçus]
+```
+
+Les tables de travail documentées comprennent notamment `nodes`, `node_labels`, `sources`, `claims`, `claim_facets`, `evidence`, `occurrences`, `candidates`, `missions`, `reservations`, `deposits` et `receipts`. Il s&#x27;agit d&#x27;un aperçu : le schéma effectivement livré dans `store.py` reste la référence.
+
+## Invariants
+
+- Une source épinglée conserve page, révision, contenu et empreinte. Une nouvelle révision est distincte.
+- Une assertion possède une identité commune ; les facettes et preuves ne la dupliquent pas.
+- Une réservation globale de page empêche plusieurs postes de traiter simultanément la même page, y compris selon des révisions différentes.
+- Le reçu, le dépôt brut et l&#x27;empreinte permettent d&#x27;identifier les retours et de garantir un rejeu sans doublon.
+- Les acquisitions validées et les erreurs historiques sont conservées ; une reprise n&#x27;est pas une purge.
+
+Les états opérationnels comprennent notamment PREPARING, READY et SENT pour les missions ouvertes, et PENDING, SELECTED, HOLD, BLOCKED ou NOISE_FILTERED pour les candidats. Consulter le contrat de version pour la liste complète et les transitions autorisées.
+
+La navigation inverse est dérivée des relations existantes. Une contradiction privée peut être conservée avec ses preuves ; la présence d&#x27;une preuve littérale ne vaut pas validation scientifique. Aucun état du registre privé ne confère automatiquement une admission KQ/KP/KA/KS.
+
+[[Human-Mesh]] · [[SmartAudit]] · [[Federation-Kristal-et-diK]]
+</pre></body></html>

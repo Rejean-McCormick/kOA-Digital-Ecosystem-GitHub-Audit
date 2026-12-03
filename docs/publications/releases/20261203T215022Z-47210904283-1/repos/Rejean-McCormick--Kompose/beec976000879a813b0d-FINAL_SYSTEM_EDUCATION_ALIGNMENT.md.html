@@ -1,0 +1,19 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Kompose · docs/FINAL_SYSTEM_EDUCATION_ALIGNMENT.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Kompose · docs/FINAL_SYSTEM_EDUCATION_ALIGNMENT.md</h1><p class='meta'><small>Rejean-McCormick/Kompose · 651bb95fd68d · SHA-256 198ae936218b296b</small><br><a href='https://github.com/Rejean-McCormick/Kompose/blob/651bb95fd68d84a16fcfbf63dbfcf3bb9de01d2a/docs/FINAL_SYSTEM_EDUCATION_ALIGNMENT.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Final-system education boundary — Kompose
+
+**Scope:** `FC-10`; preparation, local simulation and verification. **Authority:** Orgo is the sole owner of actual operational Cases/Tasks.
+
+## Implemented review-only checks
+
+`src/kompose/tandem_handoff.py` retains `verify_teacher_preview`, the schema-level gate for `ekole.tandem-teacher-preview/1.0`. It additionally supplies **`verify_initial_design_preview(preview, mission)`**, an exact Kontexte source-to-preview conformance check:
+
+1. Confirm the preview is a bounded, closed, synthetic Ekole object.
+2. Confirm the original `kontexte.mission/1` is explicitly synthetic, its roles are unique and all step dependencies refer only to earlier steps.
+3. Confirm task order, IDs, roles, initial states and absence of released fragment references agree with the original source.
+4. Return only a constrained `kompose.initial-design-check/1.0` proof with `dispatch_allowed=false` and `teacher_authorized=false`.
+
+The new proof is **not** an IK, Orgo admission or education grading contract; it only ensures honest initial preview fidelity. Akor calls this owner validator before creating P2/P3 requests, and duplicate progress or fabricated private fragments are rejected.
+
+## Tests and follow-ups
+
+Run `PYTHONPATH=src python -m unittest discover -s tests -v`. Separate cross-owner tests use the actual Kontexte, Ékole and Akor modules in the branch harness. The open teacher/learner, Orgo effect, Moodle and signed release interfaces remain **TBD** and require bilateral owner approval with negative fixtures before any live data or authorization. Existing local demos remain practice-only.
+</pre></body></html>

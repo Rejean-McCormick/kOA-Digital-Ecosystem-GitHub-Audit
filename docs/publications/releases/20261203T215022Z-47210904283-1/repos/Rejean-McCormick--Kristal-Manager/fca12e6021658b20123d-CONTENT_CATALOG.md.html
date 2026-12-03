@@ -1,0 +1,13 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Kristal-Manager · docs/CONTENT_CATALOG.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Kristal-Manager · docs/CONTENT_CATALOG.md</h1><p class='meta'><small>Rejean-McCormick/Kristal-Manager · 23e624cc29da · SHA-256 bca947dfe93fba29</small><br><a href='https://github.com/Rejean-McCormick/Kristal-Manager/blob/23e624cc29da20c3645859eba48f5a56af12da19/docs/CONTENT_CATALOG.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Content catalogue — local read-only scanner
+
+**Available in the 2026-11-23 `0.1.0-alpha.15` source snapshot.** The catalogue is a local descriptive SQLite index and HTML overview, **not** a public semantic release, dump validator or hosted API.
+
+```powershell
+python -m kristal_manager catalog &quot;C:\mycode\Kristal\locals&quot; --db &quot;C:\Catalogues\content.sqlite3&quot; --overview &quot;C:\Catalogues\content.html&quot;
+python -m kristal_manager catalog-query Terre --db &quot;C:\Catalogues\content.sqlite3&quot;
+```
+
+The GUI provides **Scan content → SQLite + overview** and **Open content overview**. The scanner reads a recognized registered v11 graph/dictionary set or supported native v6 assertion payload, and reports source, lexical, Wikidata and assertion metrics when supported. Unknown or missing source data remain **partial/unsupported**, not zero. It detects changed content for incremental updates; **it does not execute code from scanned Kristals or modify their sources**. Treat the SQLite database and HTML overview as local derived data, and protect them accordingly.
+
+**Code/tests:** `kristal_manager/content_catalog.py`, `kristal_manager/cli.py`, `tests/test_content_catalog.py`. Use the root README for install/requirements. No network upload, source mutation, independent semantic approval or publication is authorized by these commands.
+</pre></body></html>

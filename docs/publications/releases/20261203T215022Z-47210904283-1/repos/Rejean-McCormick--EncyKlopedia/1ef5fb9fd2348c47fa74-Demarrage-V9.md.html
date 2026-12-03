@@ -1,0 +1,38 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/EncyKlopedia · Demarrage-V9.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/EncyKlopedia · Demarrage-V9.md</h1><p class='meta'><small>Rejean-McCormick/EncyKlopedia · 1c8280c6fd3b · SHA-256 5abc6c0495637c84</small><br><a href='https://github.com/Rejean-McCormick/EncyKlopedia/wiki/Demarrage-V9' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Démarrage V9 — pilote isolé
+
+La distribution de référence est `ENCYK_V9_PACK_CUMULATIF_DEV7.zip`. Elle réunit le code autonome DEV.7, la documentation finale 2.0, les tests, les références et la recette. Le wiki ne contient ni cette distribution ni un installateur de production.
+
+## Préconditions
+
+- Windows et PowerShell 7 pour le parcours prévu ; Python compatible avec les exigences de la distribution (notamment SQLite FTS5 et les fonctions de sérialisation requises).
+- Index locaux de Wikipédia et Wikidata, index d&#x27;accès direct et corpus XML accessibles.
+- Dossier neuf pour le code et registre pilote distinct de toute base V8 ou autre génération.
+- Manifeste de livraison vérifié avant l&#x27;exécution.
+
+## Prévol recommandé
+
+Après avoir téléchargé le pack cumulatif dans Downloads :
+
+```powershell
+&amp; {
+    $ErrorActionPreference = &#x27;Stop&#x27;
+    $zip = &quot;$env:USERPROFILE\Downloads\ENCYK_V9_PACK_CUMULATIF_DEV7.zip&quot;
+    $root = &#x27;D:\ENCYK_V9_NATIVE_DEV7&#x27;
+    if (Test-Path -LiteralPath $root) {
+        throw &#x27;Destination existante. Aucun ecrasement.&#x27;
+    }
+    Expand-Archive -LiteralPath $zip -DestinationPath $root
+    py -3 &quot;$root\VERIFIER_LIVRAISON.py&quot;
+    if ($LASTEXITCODE -ne 0) { throw &#x27;Livraison non conforme.&#x27; }
+    &amp; &quot;$root\QUALIFIER_TERRAIN.ps1&quot;
+}
+```
+
+Le prévol crée une génération de qualification séparée, sans lancer de production. Consulter [[Qualification-terrain]] pour les options. Il ne suffit pas à qualifier une campagne réelle.
+
+## Installation et lancement
+
+Une fois les résultats de terrain examinés, consulter `LISEZ_MOI.md`, `config.example.json` et `INSTALLER_V9.ps1` dans la distribution réellement extraite. Ne pas utiliser le prévol comme base de production et ne pas écraser un registre antérieur. V9 DEV.7 conserve le schéma `/3` introduit en DEV.5 ; aucune migration des générations précédentes n&#x27;est présumée.
+
+[[Exploitation-et-securite]] · [[Tests-et-CI]]
+</pre></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Konstellation · docs/46-k9-revue-sources-et-decisions.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Konstellation · docs/46-k9-revue-sources-et-decisions.md</h1><p class='meta'><small>Rejean-McCormick/Konstellation · 5c4e05b44d22 · SHA-256 63fd9c506ebfee2e</small><br><a href='https://github.com/Rejean-McCormick/Konstellation/blob/5c4e05b44d22395ebbceee22a785825b87c59c15/docs/46-k9-revue-sources-et-decisions.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># K9 — Revue des sources et des décisions (lot final Konstellation)
+
+L&#x27;étape K9 transforme les 126 dossiers de diagnostics privés K8 en file de **4 208 entrées de revue**. Le registre K5 de hiérarchie, celui des attributs K4 et celui des relations K0–K3 **restent vides** dans le code distribué. Les fichiers de la file K9 ne sont **jamais** chargés comme registres d&#x27;approbation.
+
+## Identité et provenance
+
+Entrée : archive de résultats privés K8 `KONSTELLATION_K8_RESULTATS_PRIVES_126_KRISTALS_20261119.zip` épinglée par SHA-256 dans `examples/visual-semantics/k9-final-input-pins.snapshot-20261120.json`. Chaque dossier conservé contient les identifiants de relation, les témoins d&#x27;assertion échantillonnés, la famille candidate et les contrôles requis. Il n&#x27;existe pas de conversion de ces échantillons non filtrés en faits autorisés.
+
+## Deux passes
+
+1. Inventaire : 84 états v6 et 42 adaptateurs à construire; extraction reproductible; aucun signe +/−, parenté, métrique, couleur ni opposition inféré d&#x27;un simple nom.
+2. Revue : décisions requises par relation et par source; priorité aux arcs référentiels, aux erreurs de mesure ordinale et aux profils non natifs. Une décision doit être reportée **manuellement**, avec le `datasetRef` et le `readerPolicyRef` calculés par le véritable lecteur et des témoins visibles dans cette politique. L&#x27;inventaire K9 n&#x27;est jamais une autorisation.
+
+## Exécution privée
+
+`py -3 tools/visual-semantics/k9-to-final-batch.py --k8-results &lt;archive-K8&gt; --sha256 sha256:&lt;empreinte-épinglée&gt; --out &lt;répertoire-privé-hors-dépôt&gt;`
+
+L&#x27;outil refuse une empreinte différente, les ZIP douteux, les doublons, les noms de dossier non contrôlés et une sortie déjà divergente. Une seconde exécution identique ne réécrit rien. Les résultats peuvent être sensibles : ne pas les placer dans Git, Publisher, Light, SPEK ou une archive publique.
+</pre></body></html>

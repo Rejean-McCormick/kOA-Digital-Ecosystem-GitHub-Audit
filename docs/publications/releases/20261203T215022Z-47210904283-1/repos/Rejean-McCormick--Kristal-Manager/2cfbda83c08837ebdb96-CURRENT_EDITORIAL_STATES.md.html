@@ -1,0 +1,23 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Kristal-Manager · docs/CURRENT_EDITORIAL_STATES.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Kristal-Manager · docs/CURRENT_EDITORIAL_STATES.md</h1><p class='meta'><small>Rejean-McCormick/Kristal-Manager · 23e624cc29da · SHA-256 b7db0264b0e245dd</small><br><a href='https://github.com/Rejean-McCormick/Kristal-Manager/blob/23e624cc29da20c3645859eba48f5a56af12da19/docs/CURRENT_EDITORIAL_STATES.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Current editorial states (Manager + Analysis Center)
+
+Kristal Manager is a new local product. Default views show one **current editorial state** for each Kristal, not the history of earlier proposals.
+
+- **Ready:** local structure, source evidence and the current semantic description are available, with no open issue detected by this limited review. **Not** domain certification, scientific approval, publication permission, or Framework C1/C2/C3.
+- **Needs work:** a concrete structural problem or evidence/catalogue gap was observed.
+- **Building:** the workspace declares its authoring status as `building`.
+- **Not assessed:** the evidence, native semantics or an unresolved current classification proposal needs review. This does **not** mean the Kristal is defective.
+
+The **Essential** and **Review queue** views in both windows use these states. The Review focus chooser can filter by each one. Technical and older review data remain available in detailed views when needed, but archived suggestions alone do not change the current editorial state.
+
+## Lightweight decisions
+
+Select a Kristal and choose **Editorial state** to record the current editorial decision (Ready / Needs work / Not assessed) or clear it. Only the current decision and a short optional note are kept. No growing historical ledger is created.
+
+The decision file is stored in the user&#x27;s local app-data directory, **outside** `locals` and outside the Manager application folder. A saved decision is compared with current workspace metadata, authoring documents, the source catalogue, the canonical index and its registered canonical artifacts. When any of these sources change, the decision becomes **Not assessed** until reconsidered. Manager never automatically changes the canonical classification, the workspace `status`, or a Framework approval.
+
+Changing a structural problem or a workspace still marked `building` to Ready is refused. The independent Framework qualification process remains separate.
+
+## Scope and safety
+
+This change only modifies Manager code and adds a local decision registry **when the operator explicitly saves a decision**. Browsing, scanning and exporting remain read-only for Kristal source trees. Publishing, Git and remote synchronization stay blocked. Inventory-only scans still do not verify derived Discovery 3.3 files.
+</pre></body></html>

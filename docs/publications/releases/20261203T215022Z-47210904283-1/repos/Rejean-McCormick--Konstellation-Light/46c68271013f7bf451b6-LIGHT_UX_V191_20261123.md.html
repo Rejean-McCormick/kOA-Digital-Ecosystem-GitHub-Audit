@@ -1,0 +1,22 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Konstellation-Light · docs/LIGHT_UX_V191_20261123.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Konstellation-Light · docs/LIGHT_UX_V191_20261123.md</h1><p class='meta'><small>Rejean-McCormick/Konstellation-Light · c4a9faaef2e6 · SHA-256 c03caa60685f935f</small><br><a href='https://github.com/Rejean-McCormick/Konstellation-Light/blob/c4a9faaef2e68312d1458a2652121e21005d7ca6/docs/LIGHT_UX_V191_20261123.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># V19.1 — réparation graphique et carte tactile
+
+## Périmètre
+
+Cette passe ne modifie pas les données des Kristals, la qualification C1-C4, les libellés, les catégories, ni les connexions. Elle corrige uniquement la représentation et l&#x27;audit.
+
+1. Les chemins SVG `v19-card-link` et `document-cluster-link` ont désormais explicitement `fill:none` ; sans cette propriété, Chromium coloriait la surface du chemin en noir.
+2. Le cartouche central devient sombre (`#103f37`) avec texte clair (`#f4fff9`) et contour lisible.
+3. En dessous de 921 px, une **carte tactile verticale** présente le centre et toutes les connexions de la page (jusqu&#x27;à huit) comme des branches reliées, avec intitulés complets et boutons natifs accessibles au clavier. La liste des relations reste disponible après la carte.
+4. L&#x27;auditeur V19.1 contrôle dans Chromium les **styles calculés**, le contraste des couleurs du cartouche, et l&#x27;affichage des branches mobiles ; les résultats sont conservés dans `RAPPORT.json`, sous `ux_v191`.
+
+## Limitations
+
+Le contraste est mesuré sur le cartouche et son titre, pas sur toutes les étiquettes. Un audit visuel sur Windows reste nécessaire. L&#x27;audit n&#x27;établit ni la validité des connaissances ni l&#x27;affichage HTTPS public. La carte mobile est verticale par choix, afin d&#x27;éviter les libellés illisibles.
+
+
+## Réexécution autonome et prérequis de l&#x27;auditeur (audit lot 6, 24 novembre 2026)
+
+Le test `tests/light-ux-v191.test.mjs` contient une lecture directe de `../kit/capturer-light-mots.mjs` **hors du dépôt**. Un SmartDump autonome de Konstellation-Light ne contient pas cet outil : cette assertion échoue par absence de dépendance et **n&#x27;apporte pas une preuve de recette Chromium**. Installer/qualifier l&#x27;auditeur à son chemin attendu avec sa provenance avant de réclamer la recette graphique, ou mener une validation propriétaire explicite. Ne pas transformer silencieusement l&#x27;absence en succès.
+
+Autres prérequis indépendants : le SVG original `light/src/assets/logo_k.svg` doit provenir d&#x27;une source autorisée, non d&#x27;une image synthétique. Le contrôle démo C4 retourne `BLOCK_REAL_COLLECTION` sur le site réel du snapshot : le pin et les gates ne sont pas modifiés par la présente correction documentaire. La voie bêta publique 126 mentionnée dans `docs/BETA_PUBLIQUE_126_20261120.md` est **distincte du gate C4**, déclenchable seulement sur décision explicite du propriétaire ; aucun déploiement distant n&#x27;est inféré ici.
+</pre></body></html>

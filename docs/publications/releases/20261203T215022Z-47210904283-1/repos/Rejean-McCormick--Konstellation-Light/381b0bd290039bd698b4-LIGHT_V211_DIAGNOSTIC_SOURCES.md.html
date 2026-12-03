@@ -1,0 +1,58 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Konstellation-Light · docs/LIGHT_V211_DIAGNOSTIC_SOURCES.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Konstellation-Light · docs/LIGHT_V211_DIAGNOSTIC_SOURCES.md</h1><p class='meta'><small>Rejean-McCormick/Konstellation-Light · c4a9faaef2e6 · SHA-256 8695a4967c7f80a8</small><br><a href='https://github.com/Rejean-McCormick/Konstellation-Light/blob/c4a9faaef2e68312d1458a2652121e21005d7ca6/docs/LIGHT_V211_DIAGNOSTIC_SOURCES.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Konstellation-Light V2.1.1 — Diagnostic de collection source
+
+Ce correctif évite une confusion observée le 24 novembre 2026 entre le fichier
+**nécessaire** `kristals/index.json` et le reçu **facultatif pour le build**
+`LIGHT_SOURCE_PIN.json`.
+
+## Quel fichier faut-il réellement chercher ?
+
+| Élément | Rôle | Nécessaire à `scripts/build-light.mjs` ? |
+| --- | --- | --- |
+| Dossier de collection v10 | Racine contenant `kristals/index.json` et les surfaces de Kristals | Oui |
+| `kristals/index.json` | Index vérifiable de la collection | Oui |
+| `kristals/&lt;slug&gt;/README.md` pour les cinq domaines guidés | Texte littéral des 16 lectures | Oui, pour V2.1 |
+| `LIGHT_SOURCE_PIN.json` à la racine de la collection | Reçu de provenance d&#x27;un import Git épinglé | **Non** : vérifié uniquement s&#x27;il existe |
+| Commit source cohérent avec `shared/guided-reading.mjs` | Sélectionner les citations de la version attendue | Oui, pour activer V2.1 |
+
+L&#x27;absence de `LIGHT_SOURCE_PIN.json` **ne prouve pas** que le commit de la
+collection est correct. Elle ne justifie pas non plus de bloquer tout build.
+Si le PIN est présent et incohérent, le build doit refuser son utilisation.
+Les voies de préparation/publication ont leurs propres exigences de provenance
+et ne sont pas modifiées par ce correctif.
+
+## Trouver une collection (sans rien modifier)
+
+Dans PowerShell :
+
+```powershell
+cd &quot;C:\mycode\Konstellation\Konstellation-Light&quot;
+node scripts/check-light-sources.mjs --root &quot;C:\mycode&quot; --root (Join-Path $HOME &quot;Downloads&quot;)
+```
+
+Pour tester un dossier précis :
+
+```powershell
+node scripts/check-light-sources.mjs --collection &quot;C:\chemin\vers\collection&quot;
+```
+
+Le diagnostic effectue une recherche locale bornée et une vérification de
+l&#x27;empreinte de l&#x27;index v10. Il indique séparément la présence des cinq README
+ciblés et l&#x27;état du PIN. Il **ne vérifie pas les octets de tous les 126 Kristals**
+ni la correspondance effective des 16 passages. Cette vérification doit être
+faite par `scripts/build-light.mjs` lors d&#x27;une reconstruction locale isolée,
+après avoir établi la provenance correcte des sources.
+
+Si aucune collection n&#x27;est trouvée, un import épinglé des sources publiques est
+une **étape distincte**, avec l&#x27;index digest exact attendu. Ne pas improviser
+un commit, fabriquer un PIN ni modifier le dépôt public pour contourner les
+contrôles de provenance.
+
+## Tests
+
+```powershell
+node --test tests/check-light-sources-v211.test.mjs tests/guided-reading-v21.test.mjs
+```
+
+Le diagnostic ne produit ni vidéo ni build, ne lance aucune requête réseau,
+ne touche pas à Git et n&#x27;autorise aucune publication.
+</pre></body></html>

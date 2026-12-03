@@ -1,0 +1,86 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Ekole · docs/architecture-collaborative/05_PREUVES_EVALUATIONS_PORTFOLIOS.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Ekole · docs/architecture-collaborative/05_PREUVES_EVALUATIONS_PORTFOLIOS.md</h1><p class='meta'><small>Rejean-McCormick/Ekole · b5f247b46676 · SHA-256 6284409dde50647d</small><br><a href='https://github.com/Rejean-McCormick/Ekole/blob/b5f247b46676963c49bf67d03dcff003840a641e/docs/architecture-collaborative/05_PREUVES_EVALUATIONS_PORTFOLIOS.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># 05 — Réussites, évaluations, progrès et portfolios
+
+## Quatre concepts distincts
+
+1. **Activité réalisée** : fait opérationnel, par exemple « la Task Orgo a été terminée ».
+2. **Contribution collaborative** : fait social, par exemple « une ressource a été déposée dans un projet Konnaxion » ou « un indice a été partagé ».
+3. **Preuve pédagogique** : observation interprétable liée à un objectif, au contexte de travail et au niveau d&#x27;aide.
+4. **Compétence reconnue** : décision pédagogique de l&#x27;enseignant fondée sur une ou plusieurs preuves.
+
+Aucun des trois premiers n&#x27;implique automatiquement le quatrième.
+
+## Sources de preuve — sans double stockage inutile
+
+| Provenance | Exemple | Propriétaire | Ce que reçoit Ékole |
+| --- | --- | --- | --- |
+| Orgo | Task terminée et revue | Orgo | Référence de tâche, état admis, horodatage et acteur authentifié |
+| Konnaxion | Contribution, message, aide ou ressource | Konnaxion | Référence d&#x27;interaction, contexte, auteur et audience autorisée; pas nécessairement le texte brut |
+| Inkuisite | Tentative, réponses, résultat d&#x27;exercice | Inkuisite | Identifiant de tentative, objectif candidat, résultat et référence de correction |
+| Ékole / enseignant | Observation en classe, réalisation papier, autonomie, démarche | Ékole | Note d&#x27;observation protégée, critère, validation et provenance |
+| KonnectED | Évaluation ou portfolio générique | Konnaxion | Projection interopérable **si** un accord de correspondance et d&#x27;audience existe |
+
+Ékole peut constituer un **EvidenceLog** de références vérifiées. Il ne doit ni recopier tous les messages sociaux ni déduire l&#x27;identité d&#x27;un enfant de son personnage ou d&#x27;un QR.
+
+## Schéma de preuve pédagogique proposé
+
+```json
+{
+  &quot;evidence_ref&quot;: &quot;ev-demo-001&quot;,
+  &quot;session_ref&quot;: &quot;seance-demo-001&quot;,
+  &quot;subject_ref&quot;: &quot;eleve-pseudonyme-001&quot;,
+  &quot;objective_ref&quot;: &quot;objectif-revu-001&quot;,
+  &quot;source&quot;: { &quot;owner&quot;: &quot;orgo&quot;, &quot;object_ref&quot;: &quot;task-demo-003&quot;, &quot;receipt_ref&quot;: &quot;receipt-demo-003&quot; },
+  &quot;observation&quot;: &quot;A expliqué la vérification des pneus à une autre équipe&quot;,
+  &quot;assistance&quot;: &quot;peer_supported&quot;,
+  &quot;evidence_state&quot;: &quot;submitted_for_review&quot;,
+  &quot;review&quot;: { &quot;decision&quot;: &quot;pending&quot;, &quot;reviewer_ref&quot;: null }
+}
+```
+
+Ceci est **un exemple de structure cible**, pas un événement produit par le code. La source concrète est attestée uniquement après un reçu vérifié du propriétaire et le contrôle de la bonne séance. Une preuve peut être invalide, retirée ou corrigée sans effacer l&#x27;audit.
+
+## Suivi utile à l&#x27;enseignant
+
+Pour chaque objectif :
+
+- occasions rencontrées (`encountered`), tentatives (`practiced`), démonstrations (`demonstrated`);
+- nombre de tentatives et de réussites, **distinguées** de la qualité/variété des preuves;
+- autonomie : seul, en équipe, avec aide, guidage adulte;
+- contexte : même type d&#x27;exercice répété ou transfert dans une nouvelle situation;
+- date, version de consigne, critère d&#x27;observation, statut de revue;
+- décisions et prochaines opportunités recommandées, sans classement de la classe.
+
+Les 55 associations de compétences du lot 2 sont des **candidats non approuvés**. Ne pas renseigner les `curriculum_ids` ni déduire une maîtrise sans revue pédagogique. Les dix missions historiques bloquées pour sécurité structurée restent bloquées.
+
+## Deux portfolios, pas deux vérités
+
+**Portfolio pédagogique Ékole** : collection privée et contextualisée de réalisations, réflexions, critères d&#x27;évaluation, décisions enseignantes et progrès d&#x27;une personne. La référence d&#x27;évaluation scolaire demeure dans Ékole.
+
+**Portfolio Konnaxion / KonnectED** : présentoir collaboratif de ressources, réalisations ou certifications lorsque la politique et les permissions l&#x27;autorisent. Son modèle actuel `Portfolio.items` pointe vers des `KnowledgeResource`. Les preuves Ékole ne sont pas des `KnowledgeResource` par magie : établir un **adaptateur de références approuvées** et une règle de visibilité explicite.
+
+L&#x27;enfant peut sélectionner « mon affiche », « le texte que j&#x27;ai écrit », « le calcul que j&#x27;ai corrigé », « l&#x27;aide que j&#x27;ai apportée ». Le système doit distinguer :
+
+- **portfolio privé** élève–enseignant–personnes autorisées;
+- **vitrine de projet de classe** (artefacts collectifs seulement après revue);
+- **publication externe** (désactivée par défaut pour le pilote et soumise à un processus distinct).
+
+Des droits de retrait, correction, traçabilité de copropriété et conservation sont nécessaires. Une photo ou une voix d&#x27;enfant ne doit pas être rendue publique par simple ajout à un projet.
+
+## Évaluations et interactions sociales
+
+`konnected.Evaluation` stocke score et métadonnées; `PeerValidation` contient une décision de pair; `Portfolio` contient une collection. Ces objets existent, mais leurs règles génériques **ne remplacent pas une grille scolaire**. L&#x27;enseignant décide si une validation par les pairs est utile comme rétroaction; elle **ne valide jamais automatiquement** une note.
+
+**Jamais** utiliser `ProjectRating` (+1/-1), Smart Vote pondéré par EkoH, réputation, popularité d&#x27;un message, volume d&#x27;interactions ou temps de connexion comme mesure de valeur personnelle, de compétence ou de réussite d&#x27;un enfant. L&#x27;entraide peut être documentée par une observation contextualisée, jamais par un score public de personne.
+
+## Recommandation d&#x27;activités
+
+Ékole peut proposer des tâches selon : manque d&#x27;occasions, diversité des situations, preuves encore provisoires, préférences et contraintes de la classe. Les propositions restent **explicables et modifiables par l&#x27;enseignant** : « deux occasions observées, aucune démonstration autonome » plutôt qu&#x27;une étiquette permanente de faiblesse. Préserver la complémentarité : un enfant peut aider sur sa force et pratiquer un domaine à développer au cours d&#x27;une autre mission.
+
+## Revue et audit
+
+Chaîne cible : `source event → preuve candidate → revue pédagogique → état de compétence → recommandation → portfolio sélectionné`. Chaque transition conserve `who/when/why/which version`. Le retrait d&#x27;une publication ne doit pas effacer la décision pédagogique originale, qui reste soumise aux règles de conservation du dossier scolaire.
+
+## Pratiquer sur données fictives
+
+Le [journal SQLite de démonstration](../../tandem/portfolio_ledger.py) conserve les attributions, observations, revues et sélections candidates. Le [test de la chaîne de preuve](../../tests/test_portfolio_ledger.py) vérifie la déduplication et le passage en revue sans attribuer automatiquement une maîtrise. Pour un usage réel, confirmer l’accès aux preuves et au portfolio pour chaque audience.
+</pre></body></html>

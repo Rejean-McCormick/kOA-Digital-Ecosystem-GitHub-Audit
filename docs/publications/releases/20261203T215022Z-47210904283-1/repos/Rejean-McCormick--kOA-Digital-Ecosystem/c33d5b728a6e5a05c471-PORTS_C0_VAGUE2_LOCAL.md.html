@@ -1,0 +1,24 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/kOA-Digital-Ecosystem · docs/2-Technical-Reference/40-integration/PORTS_C0_VAGUE2_LOCAL.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/kOA-Digital-Ecosystem · docs/2-Technical-Reference/40-integration/PORTS_C0_VAGUE2_LOCAL.md</h1><p class='meta'><small>Rejean-McCormick/kOA-Digital-Ecosystem · 22e152421883 · SHA-256 0efe75da2a84f967</small><br><a href='https://github.com/Rejean-McCormick/kOA-Digital-Ecosystem/blob/22e152421883d7985d912714449859833313c0fe/docs/2-Technical-Reference/40-integration/PORTS_C0_VAGUE2_LOCAL.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Local-dev ports: C0 wave 2 (proposed)
+
+Source of truth: `config/local-dev-ports.v1.json`. This proposal is for **Windows-host development** only.
+
+- Konnaxion standalone: web `21130`, Django API `21131`.
+- Konnaxion local Agent `21132`, local Capsule Manager `21133`.
+- Konnaxion Koali-managed isolated instance: web `21134`, API `21135`.
+- Orgo standalone: web `21110`, API `21111` (wave 1).
+- Orgo Worlds: web `21112`, API `21113`.
+- Orgo Koali-managed isolated instance: web `21114`, API `21115`, PGlite `21116`.
+- Koali Spaces: `21170`; Koali Control Panel is a desktop manager, not a web listener.
+
+## Interaction Kernel boundaries
+
+- Orgo -&gt; Konnaxion uses the Konnaxion API endpoint `/api/integrations/ik/konnaxion/interactions/` on host `21131`.
+- Konnaxion -&gt; Orgo uses `/api/v3/ik/interactions` on host `21111`.
+- IK is an integration protocol, **not** a separate web process to assign a third port.
+- For an Orgo process inside Docker, `localhost` means **the container**. Host-side Konnaxion may be reachable via `host.docker.internal:21131` only if Konnaxion listens on an accessible interface and firewall rules permit access. This must be checked, not assumed.
+- Never relax token, org-scope or HTTPS rules just to make a port reachable.
+
+Preserve internal Docker container ports such as `3000`, `4000`, `8000`, `5000` and remote droplet Agent `8765`; the registry addresses host-local developer listeners, not deployments. Keep production and secrets out of the patch.
+
+**Conflict rule**: fail with diagnostic; do not silently fall back to another port or terminate unrelated applications.
+</pre></body></html>

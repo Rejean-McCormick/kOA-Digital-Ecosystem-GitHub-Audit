@@ -1,0 +1,42 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/MediKristal · Release-2.2-and-Windows.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/MediKristal · Release-2.2-and-Windows.md</h1><p class='meta'><small>Rejean-McCormick/MediKristal · ce7bf859c2d5 · SHA-256 aef809bb0d427898</small><br><a href='https://github.com/Rejean-McCormick/MediKristal/wiki/Release-2.2-and-Windows' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># MediKristal 2.2 — Release and Windows setup
+
+**Release checkpoint · November 28, 2026.** The 2.2 source archive is based on the public MediKristal checkout at `bf6e47f` and includes the unified demonstration. The application release (2.2.0), the existing domain API v1, the episode API v2, and the version of the private dossier format are separate identifiers.
+
+| Capability | MediKristal 2.2 |
+|---|---|
+| General intake | 20 families and 146 selectable reasons, with multiple reasons in one intake and an explicit “I still don’t know” path. |
+| Unified episode | The same identifier and revision history from intake through synthetic questions, exam authorization, task handling, results, review and decision. |
+| Task and result | Local Orgo double and simulated laboratory. Completing work leaves the result pending until a separate submission. |
+| Private dossier | Versioned PostgreSQL source and private JSON view. Earlier intake-only revisions can be retrieved. |
+| Site integration | Real Orgo and laboratory exchange, validated clinical protocols and native Kristal materialization remain separate work. |
+
+Release checks reported for the 2.2 source archive include 87 application tests, nine targeted PostgreSQL tests, and an end-to-end Chromium run with PostgreSQL and the worker. The release includes a scripted Windows launch. That launch was not exercised on the target Windows workstation as part of these checks.
+
+## Start on Windows
+
+With Docker Desktop running, save `MediKristal-2.2-parcours-unifie.zip` in Downloads. Paste the block into PowerShell 7. It uses a separate Compose project and PostgreSQL volume at port 8002.
+
+```powershell
+&amp; {
+    $ErrorActionPreference = &#x27;Stop&#x27;
+    $zip = Join-Path $env:USERPROFILE &#x27;Downloads\MediKristal-2.2-parcours-unifie.zip&#x27;
+    $parent = &#x27;C:\mycode\Kristal\MediKristal&#x27;
+    $repo = Join-Path $parent &#x27;MediKristal-Unifie&#x27;
+
+    if (Test-Path -LiteralPath $repo) {
+        throw &quot;The destination already exists: $repo&quot;
+    }
+
+    Expand-Archive -LiteralPath $zip -DestinationPath $parent
+    pwsh -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repo &#x27;Start-MediKristal.ps1&#x27;) `
+        -Port 8002 -ProjectName medikristal-unifie
+    if ($LASTEXITCODE -ne 0) { throw &quot;Startup failed: $LASTEXITCODE&quot; }
+}
+```
+
+Open [MediKristal on port 8002](http://127.0.0.1:8002/episodes). Continue with [the unified demonstration](Unified-Episode-Demo). The version-specific technical reference is `docs/LIVRAISON_UNIFIEE.md` inside the release.
+
+## Deployment boundary
+
+The demonstration uses fictional data. A deployment for healthcare would require an admitted protocol for the intended population and site, validated exchanges with result producers and task systems, clinical and operational evaluation, and applicable authorization. See [the roadmap](Roadmap).
+</pre></body></html>

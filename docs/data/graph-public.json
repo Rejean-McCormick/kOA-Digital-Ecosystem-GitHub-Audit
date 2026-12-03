@@ -1,12 +1,12 @@
 {
   "format": "koa.graph.public.v1",
   "owner_repository": "Rejean-McCormick/kOA-Digital-Ecosystem",
-  "owner_commit": "58a5fa07c18b360a1abd7a213023c6ceaa9d1533",
-  "graph_sha256": "7e5529fe336d1c329223d05f4986f72d5d0a51cb6b47ea8ddcc99476cc2c737a",
-  "inventory_sha256": "772cefca4fbe8b61a14e662124482a0f38c1190a4bcf9f1283817e9c97d55c54",
-  "source_date": "2026-10-31",
-  "reference_count": 49,
-  "candidate_count": 2,
+  "owner_commit": "22e152421883d7985d912714449859833313c0fe",
+  "graph_sha256": "23891b70110ba4d63b9033ba102d3f2e8c8cc783799fc3107038efbbc8fe730d",
+  "inventory_sha256": "3f47ad2c3d77270e6a960af1d2ceb7bedf2dc4c3ec5f41bffa03c2542dd74328",
+  "source_date": "2026-11-06",
+  "reference_count": 55,
+  "candidate_count": 0,
   "repositories": [
     {
       "repo": "Rejean-McCormick/Akor",
@@ -33,6 +33,14 @@
       "node_id": "daat"
     },
     {
+      "repo": "Rejean-McCormick/diK",
+      "name": "diK",
+      "admission": "reference",
+      "role": "Lexical catalogs, dictionary coverage and reviewed external mapping proposals (not semantic canon)",
+      "group": "language",
+      "node_id": "dik"
+    },
+    {
       "repo": "Rejean-McCormick/Ekole",
       "name": "Ekole",
       "admission": "reference",
@@ -43,6 +51,14 @@
     {
       "repo": "Rejean-McCormick/Ekole-Pastorale",
       "name": "Ekole-Pastorale",
+      "admission": "reference",
+      "role": "Not mapped in this registry",
+      "group": "other",
+      "node_id": null
+    },
+    {
+      "repo": "Rejean-McCormick/Ekole-Quebec",
+      "name": "Ekole-Quebec",
       "admission": "reference",
       "role": "Not mapped in this registry",
       "group": "other",
@@ -65,6 +81,14 @@
       "node_id": null
     },
     {
+      "repo": "Rejean-McCormick/Iconik",
+      "name": "Iconik",
+      "admission": "reference",
+      "role": "Not mapped in this registry",
+      "group": "other",
+      "node_id": null
+    },
+    {
       "repo": "Rejean-McCormick/initkoa-docs",
       "name": "initkoa-docs",
       "admission": "reference",
@@ -79,6 +103,22 @@
       "role": "Versioned envelopes",
       "group": "protocol",
       "node_id": "ik"
+    },
+    {
+      "repo": "Rejean-McCormick/Karacter",
+      "name": "Karacter",
+      "admission": "reference",
+      "role": "Not mapped in this registry",
+      "group": "other",
+      "node_id": null
+    },
+    {
+      "repo": "Rejean-McCormick/Klinik",
+      "name": "Klinik",
+      "admission": "reference",
+      "role": "Not mapped in this registry",
+      "group": "other",
+      "node_id": null
     },
     {
       "repo": "Rejean-McCormick/kOA-Digital-Ecosystem",
@@ -119,6 +159,14 @@
       "role": "Presentation / shell",
       "group": "platform",
       "node_id": "spaces"
+    },
+    {
+      "repo": "Rejean-McCormick/Kolor",
+      "name": "Kolor",
+      "admission": "reference",
+      "role": "Not mapped in this registry",
+      "group": "other",
+      "node_id": null
     },
     {
       "repo": "Rejean-McCormick/Kompiler",
@@ -273,6 +321,14 @@
       "node_id": null
     },
     {
+      "repo": "Rejean-McCormick/Kristalizer",
+      "name": "Kristalizer",
+      "admission": "reference",
+      "role": "Candidate Wikidata reconciliation and controlled Kit staging (not independent canonical authority)",
+      "group": "knowledge",
+      "node_id": "kristalizer"
+    },
+    {
       "repo": "Rejean-McCormick/LevelUpDiag-kOA-Linux",
       "name": "LevelUpDiag-kOA-Linux",
       "admission": "reference",
@@ -307,14 +363,6 @@
     {
       "repo": "Rejean-McCormick/Mediatheque-blank",
       "name": "Mediatheque-blank",
-      "admission": "reference",
-      "role": "Not mapped in this registry",
-      "group": "other",
-      "node_id": null
-    },
-    {
-      "repo": "Rejean-McCormick/MediKristal",
-      "name": "MediKristal",
       "admission": "reference",
       "role": "Not mapped in this registry",
       "group": "other",
@@ -397,22 +445,6 @@
       "name": "UCKK-Ops-Console",
       "admission": "reference",
       "role": "Not mapped in this registry",
-      "group": "other",
-      "node_id": null
-    },
-    {
-      "repo": "Rejean-McCormick/Kolor",
-      "name": "Kolor",
-      "admission": "discovered_not_admitted",
-      "role": "Discovered repository; authority to qualify",
-      "group": "other",
-      "node_id": null
-    },
-    {
-      "repo": "Rejean-McCormick/Karacter",
-      "name": "Karacter",
-      "admission": "discovered_not_admitted",
-      "role": "Discovered repository; authority to qualify",
       "group": "other",
       "node_id": null
     }
@@ -513,6 +545,22 @@
       "role": "Local scope / recipe",
       "group": "knowledge",
       "evidence_state": "documented_responsibility"
+    },
+    {
+      "id": "dik",
+      "label": "diK",
+      "repo": "Rejean-McCormick/diK",
+      "role": "Lexical catalogs, dictionary coverage and reviewed external mapping proposals (not semantic canon)",
+      "group": "language",
+      "evidence_state": "documented_responsibility"
+    },
+    {
+      "id": "kristalizer",
+      "label": "Kristalizer",
+      "repo": "Rejean-McCormick/Kristalizer",
+      "role": "Candidate Wikidata reconciliation and controlled Kit staging (not independent canonical authority)",
+      "group": "knowledge",
+      "evidence_state": "documented_responsibility"
     }
   ],
   "links": [
@@ -562,6 +610,34 @@
       "from": "skope",
       "to": "encyklopedia",
       "label": "Candidate handoff; not qualified",
+      "status": "proposed",
+      "verification": "not_certified"
+    },
+    {
+      "from": "skope",
+      "to": "kristalizer",
+      "label": "Optional research evidence / scope handoff (not qualified)",
+      "status": "proposed",
+      "verification": "not_certified"
+    },
+    {
+      "from": "kristalizer",
+      "to": "kristal",
+      "label": "Approved crosswalk candidates through an independently installed Authoring Kit, not direct canon write",
+      "status": "proposed",
+      "verification": "not_certified"
+    },
+    {
+      "from": "dik",
+      "to": "kristal",
+      "label": "Lexical catalogs and reviewed identity mappings, never automatic KQ/KP approval",
+      "status": "proposed",
+      "verification": "not_certified"
+    },
+    {
+      "from": "dik",
+      "to": "architect",
+      "label": "Candidate lexical knowledge handoff for SemantiK/GF; language binding unqualified",
       "status": "proposed",
       "verification": "not_certified"
     }

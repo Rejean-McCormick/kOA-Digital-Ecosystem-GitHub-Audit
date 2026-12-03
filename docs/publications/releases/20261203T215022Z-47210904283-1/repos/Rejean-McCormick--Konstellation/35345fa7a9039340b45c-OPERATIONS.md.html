@@ -1,0 +1,27 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Konstellation · docs/ai/OPERATIONS.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Konstellation · docs/ai/OPERATIONS.md</h1><p class='meta'><small>Rejean-McCormick/Konstellation · 5c4e05b44d22 · SHA-256 9ca5afebbc940dc7</small><br><a href='https://github.com/Rejean-McCormick/Konstellation/blob/5c4e05b44d22395ebbceee22a785825b87c59c15/docs/ai/OPERATIONS.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre>&lt;!-- kOA Doc Server · Docs IA · lot 04 · proposition non certifiante --&gt;
+# Procédure IA — Konstellation
+
+**Objet :** Lecture d’une vue approuvée, pas changement de canon.
+
+**Source de rédaction :** `Konstellation_Code_snapshot.zip` (capture datée). Ce document ne déclare pas que les commandes ont été exécutées sur le poste local.
+
+## Parcours recommandé
+
+1. Vérifier `config/active-reader.json` et `config/local-catalog.json` avant d’interroger une collection.
+2. Lire `docs/19-security.md` et `docs/24-api-contracts.md` pour les droits et les surfaces de réponse.
+3. Séparer les projections de navigation des états canoniques Kristal; les vues affichées sont dérivées et bornées par l’accès.
+4. Vérifier les résultats sur une collection de test avant tout déploiement; ne pas qualifier automatiquement une collection avec le statut du lecteur.
+5. Ne pas rendre le chemin v11 obligatoire pour les lecteurs historiques compatibles.
+
+## Documents propriétaires à consulter
+
+`config/active-reader.json`, `config/local-catalog.json`, `docs/19-security.md`, `docs/24-api-contracts.md`.
+
+## Vérifications avant effet
+
+- Confirmer la racine, la révision et les versions du dépôt réellement installé.
+- Ne pas substituer la présente fiche aux `AGENTS.md`, contrats, ADR et validations propriétaires.
+- Ne pas copier de secrets, données privées, rapports de maturité ou sauvegardes dans un ZIP public.
+- Exécuter tout diagnostic, synchronisation ou publication **seulement après décision explicite**; préserver les rapports existants.
+- Le Framework v11 demeure **facultatif et non bloquant** pour Doc Server.
+</pre></body></html>

@@ -1,0 +1,29 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/SemantiK-Architect · docs/22_DIK_FEDERATED_REGISTRY_READONLY.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/SemantiK-Architect · docs/22_DIK_FEDERATED_REGISTRY_READONLY.md</h1><p class='meta'><small>Rejean-McCormick/SemantiK-Architect · a90c3832f3af · SHA-256 2b49cd11416a0512</small><br><a href='https://github.com/Rejean-McCormick/SemantiK-Architect/blob/a90c3832f3afb269ad8829b597cb0b2913588d3c/docs/22_DIK_FEDERATED_REGISTRY_READONLY.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre>&lt;!-- kOA-dik-v6-cible-20261128:begin --&gt;
+&gt; **Architecture cible kOA / diK V6 — 28 novembre 2026.** Lire [la cible de ce dépôt](ARCHITECTURE_CIBLE_DIK_V6.md). Wikidata exhaustif est le socle de diK ; les 14 langues de référence et l’alignement namespacé constituent la cible, non une activation. Les états de version et contrats ci-dessous restent applicables à l’exécution jusqu’à leur révision explicite.
+&lt;!-- kOA-dik-v6-cible-20261128:end --&gt;
+
+# SemantiK Architect ↔ diK — précontrôle sémantique candidat
+
+**Statut : contrat d&#x27;ingénierie à qualifier, pas un changement des locks existants.**
+
+L&#x27;ADR-0013 *Wikidata primary generic lexical authority* reste applicable au
+lexique générique : Wikidata L/S/F ≠ Wikidata Q/P ≠ KQ/KP des Kristals.
+Le nouveau registre diK référence des `Q/P` exacts et revus en provenance du
+Framework ; il ne sert ni de grammaire, ni de réalisation textuelle, ni de
+preuve d&#x27;acceptation de candidat lexical.
+
+`python tools/dik_federation_preflight.py --dir &lt;dossier diK&gt;` vérifie le
+manifeste et la base dérivée **en lecture seule**. Une réponse
+`validation=INTEGRITY_ONLY` n&#x27;équivaut pas à une disponibilité dans
+`LexicalKnowledgePort`, ne crée pas de LexicalBinding, ne contourne pas le
+policy order `demande &gt; domaine &gt; projet &gt; Wikidata &gt; GF générique`, ne valide
+aucun RuntimeSet et n&#x27;active aucun fallback linguistique.
+
+Le périmètre diK cible 13 langues (`en fr es de nl sv da nn fi et af it pt`),
+mais les anciens artefacts 14 langues (y compris `no`) demeurent historiques.
+Le domaine de SemantiK ne doit ni remplacer `no` par `nb`, ni déclarer une
+langue supportée sur la simple présence d&#x27;une entrée de registre.
+
+Une intégration ultérieure exige contrat propriétaire de port, conformance,
+sens lexical vérifié, provenance/licence et tests d&#x27;intégration explicites.
+</pre></body></html>

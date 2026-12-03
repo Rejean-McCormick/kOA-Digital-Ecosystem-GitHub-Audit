@@ -1,0 +1,7 @@
+<!-- Frozen source: https://github.com/Rejean-McCormick/Kristal-Authoring-Kit/blob/6f51f9a8dece9874e0a6b40ace18020c9a606e49/docs/35_VERIFIED_LEXICAL_V520.md | commit: 6f51f9a8dece9874e0a6b40ace18020c9a606e49 | SHA-256: 58803a82b41a255894e878c8f1d6d28f1487fea7ec753024cb4ed83601647eb2 -->
+
+# V5.20 — Add-only verified lexical catalogs
+
+The existing accepted exactMatch is the anchor, not a newly qualified semantic alignment. The Manager captures official HTTPS Wikidata responses; the Kit validates the new JSONL and catalog against Framework v11 JSON Schemas and its full profile checker. Only previously absent direct language cells for graph KQ/KP may be added. Preserve all old layers, terms, priorities, fallbacks, crosswalks, registries and graphs. New layers use priority 0; each source snapshot identifies the private raw response SHA-256 and each record includes its source revision.
+
+Preflight all proposed catalogs before any registration; freeze profile, state index and role/shard digests. Write immutable new layers and catalog; use the existing recoverable registration journal; archive the previous profile and state index, then select the validated new catalog. No publish, Git push, C1/C2/C3 decision or new accepted mapping. If interrupted, inspect the private V5.20 JSON and native journal; never remove a committed revision to recover. No concurrent workspace writers during execution. A partially created but unregistered folder is not active; existing different bytes are refused.

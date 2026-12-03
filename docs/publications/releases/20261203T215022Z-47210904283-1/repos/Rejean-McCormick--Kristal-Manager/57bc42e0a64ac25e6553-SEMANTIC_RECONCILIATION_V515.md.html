@@ -1,0 +1,81 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Kristal-Manager · docs/SEMANTIC_RECONCILIATION_V515.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Kristal-Manager · docs/SEMANTIC_RECONCILIATION_V515.md</h1><p class='meta'><small>Rejean-McCormick/Kristal-Manager · 23e624cc29da · SHA-256 c4f9fefb12fce663</small><br><a href='https://github.com/Rejean-McCormick/Kristal-Manager/blob/23e624cc29da20c3645859eba48f5a56af12da19/docs/SEMANTIC_RECONCILIATION_V515.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># V5.15 — Conciliation fédérée sans sélection automatique
+
+**État :** implémentation candidate, observation privée, non certifiante.
+
+V5.14 construit le registre des occurrences. V5.15 examine ces occurrences
+**sans réécrire** leurs sources et émet un second fichier SQLite privé contenant
+des dossiers de revue. Les 190 révisions observées dans le snapshot restent
+explicitement `unselected`. Aucune identité n&#x27;est fusionnée, aucun Wikidata
+`exactMatch` n&#x27;est approuvé et aucune donnée locale/publique n&#x27;est modifiée.
+
+## Contrat d&#x27;entrée et de traçabilité
+
+`reconcile-semantic-observatory` exige le chemin **explicite** d&#x27;une base V5.14
+existante : le programme ne cherche jamais «la plus récente» au hasard.
+
+- Profil V5.14 et statut `CANDIDATE_INTEGRITY_ONLY` obligatoires.
+- Comptages contrôlés contre les tables réelles; les révisions doivent toutes
+  rester `unselected`. SQLite doit passer un `quick_check`.
+- Empreinte SHA-256 de l&#x27;index V5.14 enregistrée, puis recalculée après analyse.
+  Si l&#x27;entrée a changé, le résultat partiel est rejeté.
+- Nouveaux fichiers `.sqlite` et `.json` seulement; sorties existantes ou
+  situées dans une source canonique ou un dépôt Git refusées.
+- L&#x27;index V5.14 original conserve les données source détaillées. Le fichier
+  V5.15 conserve chaque dossier de revue et jusqu&#x27;à six occurrences exemplaires
+  avec chemin, révision et contenu JSON d&#x27;origine. Aucun résultat n&#x27;est choisi
+  à la place du propriétaire.
+
+## Dossiers de revue
+
+| Type | Interprétation | Suite |
+| --- | --- | --- |
+| `IDENTITY_KIND_VARIANTS` | Un ID de même namespace possède plusieurs rôles | Revue propriétaire |
+| `IDENTITY_STATUS_VARIANTS` | Statuts de cycle de vie divergents | Revue de révisions |
+| `COMPETING_PREFERRED_TERMS` | Termes préférés distincts pour un `(namespace, ID, langue)` | Concilier sans effacer l&#x27;historique |
+| `SHARED_LEXICAL_TERM` | Un terme désigne plusieurs ID dans le même namespace/langue | Polynémie possible; ne pas fusionner |
+| `EXACTMATCH_TARGET_VARIANTS` | Plusieurs Q/P actifs (`candidate` ou `accepted`) pour un même ID | Revue humaine des preuves KS |
+| `EXACTMATCH_STATUS_VARIANTS` | Statuts différents pour une même cible | Revue de provenance |
+| `RECORDED_ACCEPTANCE_WITHOUT_EVIDENCE` | Acceptation source sans liste de preuves | Bloquer toute promotion |
+| `UNREGISTERED_LEXICAL_ID_IN_COMPLETE_REVISION` | Un terme n&#x27;a pas de registre dans une révision pourtant complète | Revue d&#x27;intégrité |
+| `MULTIPLE_COMPLETE_REVISIONS` | Plusieurs révisions complètes non sélectionnées | Choix explicite du propriétaire |
+
+Les cibles `rejected` sont **exclues** du diagnostic des cibles
+`EXACTMATCH_TARGET_VARIANTS`; une proposition rejetée n&#x27;est pas une nouvelle
+ambiguïté active. Les dictionnaires seuls ne sont pas déclarés «orphelins»
+parce qu&#x27;ils n&#x27;ont pas de registre, puisque c&#x27;est un format légitime.
+
+## Commandes PowerShell 7 / Python 3.12
+
+```powershell
+$env:PYTHONPATH = &#x27;C:\mycode\Kristal\Kristal-Manager&#x27;
+$repertoire = Join-Path $env:LOCALAPPDATA &#x27;Kristal&#x27;
+$source = &#x27;CHEMIN_EXACT_VERS_UN_SEMANTIC_V514.sqlite&#x27;
+$suffixe = (Get-Date -Format &#x27;yyyyMMdd_HHmmss&#x27;) + &#x27;_&#x27; + [guid]::NewGuid().ToString(&#x27;N&#x27;).Substring(0,8)
+$review = Join-Path $repertoire &quot;SEMANTIC_V515_$suffixe.sqlite&quot;
+$rapport = Join-Path $repertoire &quot;SEMANTIC_V515_$suffixe.json&quot;
+python -m kristal_manager reconcile-semantic-observatory --source-db $source `
+    --review-db $review --report $rapport
+if ($LASTEXITCODE -ne 0) { throw &#x27;Conciliation bloquée&#x27; }
+python -m kristal_manager semantic-review-cases --review-db $review `
+    --kind EXACTMATCH_TARGET_VARIANTS --limit 10
+python -m kristal_manager semantic-review-cases --review-db $review `
+    --namespace-id &#x27;kristal:bulk:kristal-neuroscience&#x27; --limit 10
+```
+
+Le lanceur C0 `scripts/check_semantic_reconciliation_v515.ps1` construit une
+nouvelle paire de rapports dans `%LOCALAPPDATA%\Kristal`. L&#x27;entrée doit être
+passée avec `-SourceDb`; rien n&#x27;est choisi implicitement.
+
+## Preuve de snapshot, pas autorité en service
+
+Sur le ZIP local du 24 novembre 2026, la V5.15 a relevé **991 dossiers** :
+367 ensembles de cibles `exactMatch` actives multiples (43 avec au moins une
+acceptation enregistrée), 6 compétitions lexicales, 546 termes partagés et
+72 propriétaires à plusieurs révisions complètes. Les statuts restent des
+**observations source**, pas des décisions humaines ni une qualification.
+
+Étape ultérieure séparée : revue du propriétaire, sélection avec empreinte de
+la révision exacte, validation Framework v11/TCK, contrôles indépendants,
+éventuelles nouvelles révisions **locales** via Kit, puis seulement préparation
+de publication dérivée et portes C1/C2/C3.
+</pre></body></html>

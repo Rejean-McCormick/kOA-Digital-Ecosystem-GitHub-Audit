@@ -1,0 +1,36 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Konstellation-Light · docs/LIGHT_UX_V19_20261123.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Konstellation-Light · docs/LIGHT_UX_V19_20261123.md</h1><p class='meta'><small>Rejean-McCormick/Konstellation-Light · c4a9faaef2e6 · SHA-256 4eeaf6b5fff8565a</small><br><a href='https://github.com/Rejean-McCormick/Konstellation-Light/blob/c4a9faaef2e68312d1458a2652121e21005d7ca6/docs/LIGHT_UX_V19_20261123.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Konstellation-Light — V19 : exploration visuelle et navigation complète
+
+## But
+
+Remplacer la surpopulation des cercles, les libellés invisibles au-delà de dix éléments et les points de deuxième niveau ambigus par une exploration progressive et lisible. Aucune modification des 126 Kristals publics n&#x27;est effectuée.
+
+## Parcours public
+
+1. **Découverte** : au chargement d&#x27;un Kristal de connaissances, des points d&#x27;entrée nommés et réellement connectés sont proposés, sans affirmer qu&#x27;ils sont plus importants scientifiquement.
+2. **Proximité** : carte à deux colonnes, huit voisins maximum, cartes avec espaces de texte réservés, libellés en une à trois lignes, lignes reliées uniquement aux relations présentes. Les autres voisins restent accessibles avec « Autres connexions » ; leur identité n&#x27;est jamais inventée.
+3. **Compréhension** : fiche de notion enrichie des liens entrants/sortants, définition réelle si disponible, conditions de provenance et accès aux documents sources. Les longues étiquettes restent intégralement accessibles dans les boutons de navigation et dans la fiche, même si la carte applique une ellipse.
+4. **Repérage** : fil de navigation, retour, départ, recherche, pagination et liens partageables. La pagination figure dans `pg` de l&#x27;URL, sans changer les données.
+5. **Mobile** : navigation tactile par cartes reliées verticalement, titres complets, sans survol obligatoire. La carte SVG demeure disponible sur les vues plus larges, avec défilement horizontal si nécessaire pour conserver une taille de police minimale.
+6. **Documents** : 49 Kristals sont présentés par leur véritable classement documentaire. Leur carte est visuelle, mais ses lignes ne sont pas des assertions sémantiques. Le lecteur propose une carte de catégorie, une sélection de document et des liens épinglés lorsqu&#x27;ils existent.
+
+## Fidélité / sécurité
+
+- Aucun lien ajouté, aucune relation traduite par supposition.
+- Une relation sans libellé public porte « Lien déclaré ».
+- Les numéros de notions anonymes ne sont pas des noms.
+- Les descriptions techniques sensibles restent filtrées par le lecteur existant.
+- La provenance et la révision sont préservées ; aucun contenu de source n&#x27;est modifié.
+- Les mécanismes C4 et GitHub Pages restent distincts : une bêta n&#x27;est pas une certification C1-C4.
+- Le paquet V19 n&#x27;exécute aucune publication ni commande Git.
+
+## Contrôles
+
+- Suite Node ciblée : `node --test tests/light-*.test.mjs` ; 45 tests réussis dans la copie de référence.
+- Inventaire des 126 packs, 77 graphes de connaissances, 49 cartes documentaires.
+- Contrôles géométriques des étiquettes et pagination par page ; étiquettes visibles sur toutes les cartes, sans supprimer les noms lorsque l&#x27;utilisateur augmente le budget.
+- Audit V19 Windows : `py -3.12 AUDIT_V19.py --check`, puis `LANCER-AUDIT-V19.cmd` ; vérification CSS, ressources et captures desktop/mobile.
+
+## Limites à valider sur Windows avant Git Sync
+
+La navigation réelle et l&#x27;absence de collision **dans Chromium** ne sont pas attestées par les tests de code. Cet environnement a retourné `net::ERR_BLOCKED_BY_ADMINISTRATOR` lors de l&#x27;ouverture du serveur local. La validation navigateur V19 doit être effectuée avec l&#x27;auditeur Windows joint, puis examinée avant la publication HTTPS.
+</pre></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Konnaxion · docs/LOCAL_PORTS_C0.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Konnaxion · docs/LOCAL_PORTS_C0.md</h1><p class='meta'><small>Rejean-McCormick/Konnaxion · 9a06efa4d853 · SHA-256 ea2225d19c34e8d7</small><br><a href='https://github.com/Rejean-McCormick/Konnaxion/blob/9a06efa4d85332604a41e69646da74e82a3bfda0/docs/LOCAL_PORTS_C0.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Ports locaux Konnaxion (C0)
+
+Web `21130`; API Django `21131`; Koali-managed web `21134` and API `21135`.
+
+The local Docker publication is `127.0.0.1:21131:8000`, keeping the container port `8000`. The Konnaxion frontend proxies to `http://127.0.0.1:21131/api`. These are developer-host ports, not production or publicly exposed ports.
+
+Interaction Kernel: Orgo -&gt; Konnaxion ingress is `/api/integrations/ik/konnaxion/interactions/`. Konnaxion -&gt; Orgo output is `/api/v3/ik/interactions` through `IK_ORGO_INTERACTIONS_URL` when configured. Do not enable a bridge automatically: tokens, HTTPS and organization scoping remain mandatory. If Orgo runs inside Docker, `host.docker.internal:21131` needs separate network verification and an appropriate firewall policy.
+
+Do not bulk-replace `8000` in Docker service DNS, nor the remote-droplet Agent `8765`.
+</pre></body></html>

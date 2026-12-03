@@ -1,0 +1,73 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Ekole · docs/PERSONNAGES_ROLES_ET_ORGO.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Ekole · docs/PERSONNAGES_ROLES_ET_ORGO.md</h1><p class='meta'><small>Rejean-McCormick/Ekole · b5f247b46676 · SHA-256 6f625c4707ae30bb</small><br><a href='https://github.com/Rejean-McCormick/Ekole/blob/b5f247b46676963c49bf67d03dcff003840a641e/docs/PERSONNAGES_ROLES_ET_ORGO.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Personnages-métiers, rôles et attribution dans Orgo
+
+Utiliser [Kontexte](https://github.com/Rejean-McCormick/Kontexte/blob/main/README.md) pour l’identité narrative, [le catalogue du pack Québec](https://github.com/Rejean-McCormick/Ekole-Quebec/blob/main/personnages/README.md) pour les visuels et [Kompose](https://github.com/Rejean-McCormick/Kompose/blob/main/docs/TANDEM_P1_ORGO_EKOLE_ALIGNMENT.md) pour les propositions. L’affectation effective relève du propriétaire de la tâche. Voir [le modèle des autorités](architecture-collaborative/01_CARTOGRAPHIE_ET_AUTORITES.md).
+
+&gt; **Révision d’architecture — 11 novembre 2026 :** cette page historique est conservée pour ses détails du pilote. La référence transversale actuelle est [Architecture collaborative et interfaces humaines](architecture-collaborative/00_LIRE_EN_PREMIER.md) : Konnaxion y est traité comme **propriétaire des projets, équipes, messages, ressources et portfolios**, Orgo comme propriétaire des tâches des aventures qu’il exécute, et Ékole comme responsable des décisions pédagogiques. Une fonction documentée ou simulée n’est pas nécessairement en production.
+
+
+## 1. Les personnages existent déjà : ne pas les recréer
+
+Dans Kontexte, les **38 rôles** (instantané fourni) sont décrits par `data/roles/&lt;id&gt;.json` au format `kontexte.role/1`. Un rôle porte un identifiant stable, un nom, un contexte, des actions, objets, problèmes, partenaires et un `visual_id`. Exemples :
+
+| Rôle narratif | ID Kontexte | Visuel attendu | Exemples de contributions |
+| --- | --- | --- | --- |
+| Fermier | `fermier` | `role-fermier` | Semer, mesurer, récolter; aider le boulanger. |
+| Sorcière | `sorciere` | `role-sorciere` | Préparer une fête, répartir les informations et inviter. |
+| Coiffeuse | `coiffeuse` | `role-coiffeuse` | Jouer une station de métier, écouter, expliquer, organiser. |
+| Boulanger | `boulanger` | `role-boulanger` | Participer aux situations de production et de quantités. |
+
+**Kolor** est une source de créations/exports visuels; le catalogue de personnages consommé par Ékole reste le mécanisme décrit dans [PERSONNAGES_ALIGNMENT.md](PERSONNAGES_ALIGNMENT.md). L&#x27;identifiant d&#x27;image est `role-&lt;id&gt;`; le moteur Ékole ne doit pas coder en dur la liste des noms et PNG.
+
+## 2. Trois objets différents, une liaison contrôlée
+
+1. **Personnage-métier / rôle narratif** : `role_id` ou `role_code` tel que `fermier`; définit le sens de la mission et son habillage.
+2. **Enfant participant** : identité scolaire réelle, protégée, connue d&#x27;un service authentifié; ce n&#x27;est jamais `fermier` ni un identifiant fictif dans le pack.
+3. **Attribution opérationnelle Orgo** : une tâche assignée à un acteur autorisé, sous contrôle d&#x27;identité, tenant/World/release et des règles de l&#x27;enseignant.
+
+La base Orgo comprend notamment `Task.assignee_role`, `Task.owner_user_id` et `TaskAssignment` dans `apps/api/prisma/schema.prisma`. **Cela ne signifie pas que le champ de rôle narratif du pack soit automatiquement mappé vers une attribution d&#x27;un enfant réel.** L&#x27;adaptateur doit résoudre explicitement la relation et vérifier les permissions. Le rôle « sorcière » ne doit jamais devenir un rôle IAM/RBAC donnant des droits à un compte.
+
+## 3. Parcours cible d&#x27;un rôle
+
+```text
+Kontexte : rôle « fermier », tâches et partenaires du scénario
+       |
+Ékole : profil pédagogique + intérêts (accès strictement enseignant)
+       |
+Kompose : proposition de casting (forces + besoins de pratique + équité)
+       |
+Enseignant : confirme / corrige / remplace le rôle
+       |
+Orgo : associe l&#x27;enfant autorisé à la Task et au rôle du World
+       |
+Kidaxion : montre au participant sa mission et ses interactions permises
+       |
+Ékole : observe et révise les preuves propres à chaque compétence
+```
+
+La distribution ne doit pas enfermer toujours l&#x27;enfant dans ce qu&#x27;il maîtrise déjà. Le système peut proposer un rôle de force qui aide l&#x27;équipe, puis un rôle avec soutien pour pratiquer un apprentissage à consolider. Un rôle ne se déduit pas d&#x27;un score unique. Une préférence, un besoin d&#x27;accessibilité ou l&#x27;absence d&#x27;un enfant peuvent justifier un autre casting **approuvé par l&#x27;enseignant**.
+
+## 4. Détails d&#x27;interopérabilité à ne pas mélanger
+
+| Couche | Champ ou mécanisme vu dans les sources | Portée actuelle |
+| --- | --- | --- |
+| Kontexte | `mission.roles[]`, `steps[].role`, `roles/&lt;id&gt;.json` | Définition d&#x27;une mission et d&#x27;un rôle. |
+| Kompose | `role_id` projeté et validation préparatoire | Préparation/aperçu, sans mutation de Task Orgo. |
+| Ékole | `visual_id = role-&lt;role_id&gt;`, catalogue de personnages et pilote `/eleve/` | Habillage et parcours local; choix conservé en `sessionStorage`, **pas une identité de classe**. |
+| Ékole P1 | `role_code`, `task_ref` dans `ekole.tandem-teacher-preview/1.0` | Démonstration réservée à l&#x27;enseignant. |
+| Orgo | `assignee_role`, `owner_user_id`, `TaskAssignment` | Primitives d&#x27;affectation réelles, raccordement scolaire à qualifier. |
+| Orgo_Worlds | World, release, membership | Contexte à vérifier par un service de confiance. |
+
+## 5. Stations incarnées
+
+Une station « salon de coiffure » peut être animée par l&#x27;enfant jouant la coiffeuse. Son action est une **simulation** (pas de vrais ciseaux ni de coupe). L&#x27;enfant reçoit un script pédagogique court, pose une question, écoute la réponse et transmet l&#x27;indice que la quête autorise. Le passage à la station peut fournir une observation d&#x27;expression orale ou de coopération, mais ne prouve **pas automatiquement** la maîtrise d&#x27;une compétence.
+
+## 6. Critères de réussite du raccordement
+
+- La même chaîne d&#x27;IDs relie Kontexte (`fermier`) → Kompose (`role_id`) → Ékole (`role-fermier`) → projection Orgo (`role_code`) sans renommer arbitrairement le personnage.
+- L&#x27;enseignant peut voir, réviser et confirmer les attributions avant toute exécution réelle.
+- Un enfant n&#x27;accède qu&#x27;aux tâches/fragments permis à sa session, même en changeant de personnage.
+- Les substitutions, absences, retours en arrière et échanges d&#x27;indices ne déclenchent aucun accès indu.
+- Une réalisation individuelle peut être reliée à une preuve Ékole sans donner à Orgo la propriété des évaluations scolaires.
+
+**Références :** `Kontexte/data/roles/`, `Kontexte/data/missions/`, `Kompose/docs/04-diagnostic-et-attribution.md`, `Ekole/docs/PERSONNAGES_ALIGNMENT.md`, `Orgo/apps/api/prisma/schema.prisma`.
+</pre></body></html>

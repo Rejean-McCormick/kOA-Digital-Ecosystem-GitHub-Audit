@@ -1,0 +1,31 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Konstellation-Light · docs/BETA_PUBLIQUE_126_20261120.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Konstellation-Light · docs/BETA_PUBLIQUE_126_20261120.md</h1><p class='meta'><small>Rejean-McCormick/Konstellation-Light · c4a9faaef2e6 · SHA-256 ec08a928e2a9f45a</small><br><a href='https://github.com/Rejean-McCormick/Konstellation-Light/blob/c4a9faaef2e68312d1458a2652121e21005d7ca6/docs/BETA_PUBLIQUE_126_20261120.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Konstellation-Light — bêta publique volontaire de 126 surfaces déjà publiques
+
+**Statut : parcours de mise en ligne explicitement choisi par le propriétaire, non publication qualifiée C1–C4.**
+
+Cette voie manuelle est **distincte** du workflow `konstellation-light-pages.yml` (démo C4 épinglée) et du candidat technique `konstellation-light-126-candidat-pages.yml`.
+Elle charge uniquement les 126 surfaces déjà accessibles dans `Rejean-McCormick/kristal-public` ; aucun chemin privé, aucune collection locale et aucune traduction non revue. Le commit source est épinglé, les tailles et empreintes sont vérifiées, le catalogue doit contenir exactement 126 entrées, et un bandeau visible annonce la nature non qualifiée de cette bêta.
+
+## Démarrage
+
+1. Appliquer les quatre nouveaux fichiers sur `C:\mycode\Konstellation\Konstellation-Light` grâce à `INSTALLER_KONSTELLATION_LIGHT_BETA_126.py` (simulation, puis `--install`).
+2. Exécuter `node --test tests/public-beta-126.test.mjs` dans le dépôt.
+3. Vérifier les modifications Git. Ajouter **uniquement** les quatre fichiers de cette bêta, commiter, puis pousser `main`, si le propriétaire confirme le push.
+4. Dans GitHub, `Actions &gt; Konstellation Light - 126 publics - beta explicite &gt; Run workflow`. Saisir exactement `PUBLIER_126`.
+5. Vérifier le déploiement Pages et ouvrir `https://rejean-mccormick.github.io/Konstellation-Light/`. Si la construction refuse une source ou un fichier, consulter le journal GitHub Actions plutôt que contourner le contrôle.
+
+## Garde-fous maintenus
+
+- La publication de données **privées** reste interdite par conception : l&#x27;importeur ne permet que le dépôt public indiqué, à un commit vérifié.
+- Le contrôle C4 historique reste **BLOCK_REAL_COLLECTION** : il n&#x27;est ni modifié ni présenté comme approuvant cette bêta.
+- Les états de qualification / autorisation C1–C4 ne sont **pas inventés**. Ce chemin publie à titre de lecture publique exploratoire, sur décision explicite du propriétaire, et n&#x27;est pas le processus normatif de publication finale.
+- Les sources canoniques, les identifiants, les moteurs et les données Kristal ne sont pas modifiés.
+- Le nouveau workflow n&#x27;est jamais déclenché automatiquement; l&#x27;installateur ne publie pas.
+
+## Retour arrière
+
+À partir de GitHub Actions, exécuter le workflow de la démonstration épinglée **seulement si son contrôle C4 permet de reconstruire exactement la démo**. Sinon, corriger la référence démo à partir de la version approuvée. L&#x27;historique Pages peut conserver des artefacts; la révocation complète d&#x27;une exposition publique doit être traitée séparément.
+
+## Limites actuelles
+
+Les 14 langues ne sont pas promises; la navigation des 126 Kristals n&#x27;est pas une revue sémantique; les contrôles de qualification et Publisher n&#x27;ont pas émis d&#x27;autorisation indépendante. Une construction peut encore échouer sur GitHub Actions : aucun succès de déploiement n&#x27;est présumé avant le statut de l&#x27;exécution distante.
+</pre></body></html>

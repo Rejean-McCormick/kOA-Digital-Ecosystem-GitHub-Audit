@@ -1,0 +1,21 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Kristal-Authoring-Kit · docs/DIK_FEDERATION_V02_BOUNDARY.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Kristal-Authoring-Kit · docs/DIK_FEDERATION_V02_BOUNDARY.md</h1><p class='meta'><small>Rejean-McCormick/Kristal-Authoring-Kit · 6f51f9a8dece · SHA-256 002833f7350c688b</small><br><a href='https://github.com/Rejean-McCormick/Kristal-Authoring-Kit/blob/6f51f9a8dece9874e0a6b40ace18020c9a606e49/docs/DIK_FEDERATION_V02_BOUNDARY.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Authoring Kit / diK — explicit canonical production boundary
+
+**Candidate coordination note, 24 November 2026.** The Kit remains the
+sole producer/registrar of a Kristal&#x27;s canonical v11 graph and catalog
+state. diK is the owner of lexical dictionaries, source evidence and
+derived-view selection proposals. The Kit must never convert a diK SQLite
+view, source `accepted` flag or Wikidata label into canonical authority.
+
+The Framework v11 `11.0.0-draft.4` semantic schemas are byte-identical to
+diK&#x27;s vendor copies in the supplied 24 November SmartDump; this is an
+integrity observation, not a TCK qualification. Every local reference remains
+`(namespace_id, KQ/KP)`; external Q/P requires independently reviewed
+`exactMatch` evidence. No existing canonical artifacts are altered.
+
+diK now requires `dik.canonical-selection-decisions/0.2`, including SHA-256
+of the **inspected graph**. These decisions authorize only a derived lookup,
+not the Kit commands `import-dik-catalog`, `select-v11-catalog` or
+`recover-v11`. Existing journaling, recovery and authoritative registration
+gates remain mandatory. Historical selection files `/0.1` are not silently
+upgraded or treated as approvals. This page is not a new Kit import API.
+</pre></body></html>

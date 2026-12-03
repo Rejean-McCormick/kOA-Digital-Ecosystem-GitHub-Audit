@@ -1,0 +1,29 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/EncyKlopedia · SmartAudit.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/EncyKlopedia · SmartAudit.md</h1><p class='meta'><small>Rejean-McCormick/EncyKlopedia · 1c8280c6fd3b · SHA-256 d08534a7c4f72f09</small><br><a href='https://github.com/Rejean-McCormick/EncyKlopedia/wiki/SmartAudit' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># SmartAudit — diagnostic et pilotage
+
+SmartAudit observe le registre, les stocks, la production et les ressources. L&#x27;audit est en lecture seule pour le patrimoine et ne crée ni missions ni décisions de production. Les observations externes peuvent être effectuées hors de l&#x27;instantané SQL et doivent être identifiées comme telles.
+
+## Mesures utiles
+
+| Domaine | Indicateurs |
+|---|---|
+| Stock | PENDING/SELECTED admissibles, réservations globales, exclusions d&#x27;état, NOISE |
+| Production | File, états, missions, retours groupés ou indépendants, reçus |
+| Rendement | Faits acceptés, nouveaux faits, invalides et dénominateur |
+| Délais DEV.7 | Temps de traitement et attente par hash unique, moyenne, médiane, P95 |
+| Découverte | Fenêtres, curseurs, familles de routes et durées observées |
+| Sémantique | Assertions, preuves, occurrences, facettes, réemploi |
+| Qualité | Échantillon de sections ENR, historique et revues |
+| Ressources | Intégrité SQLite, bibliothèque, index, espace disque et mémoire si mesurée |
+
+L&#x27;admissibilité observée précède la matérialisation des sources et le rafraîchissement NOISE. La suspension et la pause de découverte sont des états distincts. Un délai d&#x27;attente inclut éventuellement l&#x27;attente de scellement du lot ; il ne mesure pas le temps de réflexion de l&#x27;IA.
+
+## Exports
+
+Les rapports JSON/CSV et le ZIP manifesté comprennent notamment `audit.json`, `operations.csv`, `returns.csv`, `exceptions.csv`, `quality_history.csv`, `stock_admissibility.json`, `acquisition_metrics.json`, `section_sample.json`, `references.json` et `health.json` dans la famille d&#x27;exports documentée DEV.6–DEV.7. Les périmètres, limites de lignes, dates d&#x27;observation et mesures N/D doivent rester explicites. Les compteurs globaux ne sont pas des compteurs propres à une branche.
+
+Les exports standard sont conçus pour éviter textes bruts et notes privées ; contrôler toutefois chaque export avant tout partage. Un ZIP de diagnostic n&#x27;est pas un retour de mission. Une intégrité SQLite correcte ne garantit ni la qualité scientifique ni l&#x27;absence de toutes les anomalies applicatives.
+
+Q75 reste partielle : instrumentation fine, mesures d&#x27;actions humaines et qualification réelle ne sont pas terminées.
+
+[[Exploitation-et-securite]] · [[Qualite-et-reprises]] · [[Tests-et-CI]]
+</pre></body></html>

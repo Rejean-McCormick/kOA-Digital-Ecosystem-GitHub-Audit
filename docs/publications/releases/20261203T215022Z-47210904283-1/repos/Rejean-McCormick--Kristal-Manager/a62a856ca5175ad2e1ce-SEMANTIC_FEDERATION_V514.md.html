@@ -1,0 +1,65 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Kristal-Manager · docs/SEMANTIC_FEDERATION_V514.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Kristal-Manager · docs/SEMANTIC_FEDERATION_V514.md</h1><p class='meta'><small>Rejean-McCormick/Kristal-Manager · 23e624cc29da · SHA-256 d3dc34b4333297f0</small><br><a href='https://github.com/Rejean-McCormick/Kristal-Manager/blob/23e624cc29da20c3645859eba48f5a56af12da19/docs/SEMANTIC_FEDERATION_V514.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Observatoire sémantique fédéré V5.14 — candidat privé
+
+## Décision
+
+La source canonique demeure **chaque Kristal local**, suivant son propre
+`canon/state.index.json`. `kristal-public` est une surface de lecture dérivée,
+jamais l&#x27;endroit où corriger le canon. Manager expose un **index SQLite privé,
+reconstruisible**, sans créer d&#x27;identité, sélectionner de révision, fusionner de
+concepts, approuver de mapping Wikidata ni publier.
+
+## Identités et sens
+
+- La clé d&#x27;une identité est **`(namespace_id, semantic_id)`**. Un `KQ1001`
+  nu peut désigner plusieurs identités dans plusieurs namespaces.
+- Chaque occurrence conserve le Kristal propriétaire, le répertoire de
+  révision, le chemin canonique, les octets de référence SHA-256 et
+  l&#x27;enregistrement JSON source; les occurrences de révisions distinctes
+  restent distinctes, même pour la même clé.
+- Un terme n&#x27;est pas effacé: les couches lexicales curatées `.json` et les
+  couches Wikidata `.jsonl` gardent terme, langue, priorité, couche,
+  namespace, provenance et données de revue disponibles.
+- Un Q/P Wikidata est un **identifiant externe**, jamais un nouveau KQ/KP.
+  `candidate` et `accepted` sont les **statuts enregistrés dans la source**,
+  et ne signifient aucune qualification indépendante par cet observatoire.
+- Un groupe de révision peut être complet (4 rôles), «dictionnaire seul» ou
+  incomplet. Les variantes historiques `registry.json`, `graph.json` et
+  `crosswalk.json` sont des alias de rôles si le `artifact_type` est correct.
+  Les formats `canon/domain/v11/updates/&lt;rev&gt;/`,
+  `canon/domain/v11/&lt;rev&gt;/` et `canon/domain/v11/` sont reconnus uniquement
+  si les fichiers figurent dans le manifeste canonique local.
+
+## Construction hors des dépôts
+
+```powershell
+$env:PYTHONPATH = &#x27;C:\mycode\Kristal\Kristal-Manager&#x27;
+$base = Join-Path $env:LOCALAPPDATA &#x27;Kristal&#x27;
+New-Item -ItemType Directory -Force -Path $base | Out-Null
+$suffixe = (Get-Date -Format &#x27;yyyyMMdd_HHmmss&#x27;) + &#x27;_&#x27; + [guid]::NewGuid().ToString(&#x27;N&#x27;).Substring(0,8)
+$db = Join-Path $base &quot;SEMANTIC_V514_$suffixe.sqlite&quot;
+$rapport = Join-Path $base &quot;SEMANTIC_V514_$suffixe.json&quot;
+python -m kristal_manager build-semantic-observatory `
+  --locals &#x27;C:\mycode\Kristal\locals&#x27; --db $db --report $rapport
+if ($LASTEXITCODE -ne 0) { throw &#x27;Intégrité V5.14 bloquée : lire le rapport&#x27; }
+python -m kristal_manager semantic-observatory-query --db $db --q &#x27;KQ1001&#x27;
+python -m kristal_manager semantic-observatory-query --db $db --q &#x27;Q42&#x27;
+python -m kristal_manager semantic-observatory-query --db $db --q &#x27;étoile&#x27; `
+  --namespace-id &#x27;kristal:bulk:kristal-astronomy&#x27;
+```
+
+La construction refuse l&#x27;écrasement d&#x27;un index/rapport existant, la sortie dans
+la source canonique et dans un dépôt Git, les chemins dangereux, les doublons
+de slug, les membres ZIP ambigus et les collisions d&#x27;identifiants complets
+entre propriétaires. L&#x27;intégrité des couches lexicales est comparée à la SHA-256
+inscrite dans chaque catalogue. Une anomalie bloquante produit
+`BLOCKED_INTEGRITY` (exit 3); une exception empêche l&#x27;index partiel.
+
+## Limites et prochaines portes
+
+Ce contrôle n&#x27;est ni une validation Framework v11/TCK, ni une vérification de
+provenance cryptographique Wikidata, ni un choix de révision canonique. Les
+empreintes calculées attestent uniquement les octets lus. La sélection
+contrôlée, la conciliation interrévisions, l&#x27;approbation de mapping et les
+portes indépendantes C1/C2/C3 exigent des preuves distinctes et une décision
+explicite avant tout effet sur les Kristals locaux ou la publication.
+</pre></body></html>

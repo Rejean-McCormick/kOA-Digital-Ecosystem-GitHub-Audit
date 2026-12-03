@@ -1,0 +1,14 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/SemantiK_Runtime_Orchestrator · README_OVERLAY_UNESCO_GF.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/SemantiK_Runtime_Orchestrator · README_OVERLAY_UNESCO_GF.md</h1><p class='meta'><small>Rejean-McCormick/SemantiK_Runtime_Orchestrator · 27ce93fb93a5 · SHA-256 0da5513e21517ab2</small><br><a href='https://github.com/Rejean-McCormick/SemantiK_Runtime_Orchestrator/blob/27ce93fb93a5a6cec5b638be318e3a106fe781de/README_OVERLAY_UNESCO_GF.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># SemantiK Runtime Orchestrator — overlay de prévalidation UNESCO
+
+Racine : `C:\mycode\SemantiK_Architect\SemantiK_Runtime_Orchestrator`.
+
+Ajoute `tools/unesco_candidate_preflight.py`, lecteur privé **sans transaction** qui vérifie les empreintes du candidat, le rapport de compilation Wordbench et la suite de conformité SemantiK avant de le signaler comme candidat vérifié.
+
+Il **ne se substitue pas** au vrai processus de promotion transactionnelle de l&#x27;orchestrateur. `PRIVATE_CANDIDATE_EVIDENCE_CHECKED_NOT_RELEASED` n&#x27;accorde aucun statut RELEASED, aucune activation et aucune autorisation de wiki.
+
+```powershell
+py -3.12 tools/unesco_candidate_preflight.py --candidate &quot;C:\...\candidates\fr&quot;
+```
+
+Test : `py -3.12 -m unittest discover -s tests -p test_unesco_candidate_preflight.py -v`.
+</pre></body></html>

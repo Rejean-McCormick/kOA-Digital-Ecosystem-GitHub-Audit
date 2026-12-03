@@ -1,0 +1,32 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/EncyKlopedia · Workflow-de-production.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/EncyKlopedia · Workflow-de-production.md</h1><p class='meta'><small>Rejean-McCormick/EncyKlopedia · 1c8280c6fd3b · SHA-256 ccc32f4f56aca06a</small><br><a href='https://github.com/Rejean-McCormick/EncyKlopedia/wiki/Workflow-de-production' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Workflow de production
+
+```mermaid
+graph TD
+  H[Human Mesh et perspectives UNESCO] --&gt; D[Découverte bornée]
+  D --&gt; S[SEL : pertinence]
+  S --&gt;|SELECT| E[ENR : empreinte documentaire]
+  S --&gt;|HOLD| R[Réexamen]
+  S --&gt;|REJECT| J[Décision conservée]
+  E --&gt; T[Dépôt et import transactionnel]
+  T --&gt; P[Patrimoine commun : assertions et preuves]
+  P --&gt; H
+  P --&gt; A[Signaux de qualité et revue]
+  A --&gt; C[Complément justifié si utile]
+```
+
+## Découvrir et préparer
+
+Les index fournissent des pistes ; les curseurs permettent une exploration progressive. La sélection apprécie les candidats au regard des concepts. L&#x27;enrichissement se fonde sur les sources effectivement matérialisées et épinglées à une révision.
+
+La qualification locale DEV.3 a rapporté des SEL de 300 candidats et des ENR jusqu&#x27;à 60 articles, avec une enveloppe documentaire souple autour de 70 000 mots et un traitement isolé pour un article volumineux. Ce sont des capacités de préparation, pas des quotas d&#x27;assertions ni des promesses de durée de conversation. Les paramètres du pack exact prévalent.
+
+## Acquérir sans freiner inutilement
+
+L&#x27;IA assimile le corpus, extrait une empreinte riche et conserve les nuances, les relations et les citations. Le système contrôle les identités, références et preuves à l&#x27;import. Un fait invalide ne doit pas annuler les autres faits valides du retour. Les erreurs et la couverture demeurent traçables.
+
+## Réemployer et compléter
+
+Les sources sont immuables à révision donnée. Les assertions exactes déjà présentes ne sont pas recréées en cas de collision ; des preuves ou occurrences nouvelles peuvent s&#x27;y rattacher. Une nouvelle facette justifiée ne fabrique ni assertion ni preuve. Une contradiction n&#x27;est pas effacée silencieusement. Les compléments se fondent sur une lacune réelle, pas sur un seuil arbitraire de productivité.
+
+[[Bibliotheque-et-guidage-IA]] · [[Registre-et-provenance]] · [[Qualite-et-reprises]]
+</pre></body></html>

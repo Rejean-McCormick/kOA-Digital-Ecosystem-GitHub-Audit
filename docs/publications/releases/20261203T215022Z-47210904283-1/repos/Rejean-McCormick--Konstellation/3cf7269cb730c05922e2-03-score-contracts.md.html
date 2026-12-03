@@ -1,0 +1,65 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Konstellation · docs/koreograph/03-score-contracts.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Konstellation · docs/koreograph/03-score-contracts.md</h1><p class='meta'><small>Rejean-McCormick/Konstellation · 5c4e05b44d22 · SHA-256 acd36d500abdbd01</small><br><a href='https://github.com/Rejean-McCormick/Konstellation/blob/5c4e05b44d22395ebbceee22a785825b87c59c15/docs/koreograph/03-score-contracts.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre>&lt;!-- koa-multilingual-v6-20261129:begin --&gt;
+&gt; **Référence de développement multilingue :** [Architecture multilingue du dépôt](../MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](../CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
+&lt;!-- koa-multilingual-v6-20261129:end --&gt;
+
+# 03 — Koreograph Score et contrats de compilation
+
+## Partition déclarative
+
+Le Score exprime les intentions de navigation, pas les pixels. Sa forme initiale est définie dans le [draft JSON Schema 0.1](schemas/score.schema.json). Il est indépendant d&#x27;une session authentifiée, mais pas nécessairement public : IDs et titres peuvent être sensibles. Les exemples de ce dossier sont fictifs.
+
+### Champs
+
+| Champ | Rôle |
+|---|---|
+| `format` | `koreograph.score/0.1` ; version exacte acceptée |
+| `title`, `locale` | libellé fourni et langue choisie ; texte brut |
+| `source` | `datasetRef`, `registryRef`, `readerPolicyRef`, `executionProfileRef`, `lensRef`, `kristalRef` facultatif ; références à résoudre dans le contexte actif, jamais des droits |
+| `presentation` | profil `minimal`, `cinematic`, `didactic`, durée `auto` ou ms bornés, aspect, densité 3–10 |
+| `mode` | `capture`, `script` ou `auto` |
+| `steps` | suite explicite de 1–12 intentions pour capture/script |
+| `auto` | départ, recette, limite de sauts et seed pour le départ automatique |
+
+Le contexte source est comparé à la lecture courante. Si l&#x27;un des champs diffère, proposer de recharger la source ou de créer une nouvelle partition ; ne jamais modifier un Score silencieusement. Le contexte existant de Constellation contient les quatre références `datasetRef`, `registryRef`, `readerPolicyRef`, `executionProfileRef`. Le Lens est transmis séparément par le client. Le v0.1 n&#x27;enregistre pas le QuerySpec complet, ne reproduit pas un changement de Lens et ne capture pas la racine locale sans focus. Ces possibilités nécessitent une extension versionnée et revalidation des DTOs.
+
+## Actions de Score 0.1
+
+| Action | Paramètres | Sémantique |
+|---|---|---|
+| `focus` | `target:{focus,groupId}` | Initialiser une constellation ; seul premier pas, aucune relation avec un état antérieur. |
+| `follow` | `target` identique à un satellite visible de la scène précédente | Naviguer via ce satellite ; exactitude du target requise. |
+| `reveal` | `limit` 3–10 | Faire apparaître jusqu&#x27;au nombre demandé de satellites visibles déjà résolus. N&#x27;invente pas une pagination ou une relation. |
+| `hold` | `durationMs` 250–10000 | Laisser lire la scène ; sans requête. |
+
+Toute partition explicite DOIT commencer par `focus`, sans autre `focus` ensuite. Le draft impose cette structure ; le resolver impose la cohérence des targets, de la visibilité et des budgets globaux. `back`, `compare`, `expand`, `change-lens`, `inspect`, `switch-view` sont des intentions futures non acceptées par le draft 0.1. Un retour vers un focus voisin peut être exprimé comme `follow` si ce target est effectivement visible ; sinon la capture propose d&#x27;arrêter ou scinder le Score.
+
+## Validation en quatre étapes
+
+1. Validation syntaxique JSON Schema stricte (types, limites, champs inconnus, version, tailles avant parse).
+2. Validation du contexte actif : identité, Lens, session et policy. Le backend reste l&#x27;autorité ; un identifiant de policy fourni n&#x27;accorde rien.
+3. Validation sémantique séquentielle : focus résoluble, target identique à celui d&#x27;un satellite visible, même contexte dans chaque réponse, relations/témoins confirmés lorsqu&#x27;un mouvement sémantique est demandé.
+4. Validation de compilation : durée, budget, scène bornée, références uniques, transitions compatibles, coordonnées finies, texte rendu sans code.
+
+Une erreur stoppe la préparation ; pas de lecture d&#x27;un bundle partiellement compilé comme s&#x27;il était complet. Auto peut retourner un parcours plus court que demandé si un cul-de-sac est rencontré, avec diagnostic visible avant confirmation. Une partition importée ne contient pas de script exécutable, URL d&#x27;asset, style CSS arbitraire ou instruction de publication.
+
+## Bundle 0.1 proposé
+
+Le [draft Bundle](schemas/bundle.schema.json) définit une structure concrète pour le premier moteur : `format`, `title`, `locale`, `style`, `provenance` (versions, contexte, qualification dérivée), `viewport`, `durationMs`, `scenes`, `segments`, `warnings`. Une scène contient un focusKey, des objets de position finale, des liens explicitement typés `navigation` et un indicateur `truncated`. Un lien de navigation ne constitue pas une assertion. Les scènes sont figées ; les segments les référencent par identifiant et portent un intervalle, une primitive, un easing. L&#x27;évaluateur temporel calcule les valeurs intermédiaires. Voir [06](06-scenes-timeline.md).
+
+Le schema Bundle v0.1 n&#x27;intègre pas les preuves spécialisées : une extension future doit ajouter un contrat de références et d&#x27;audit vérifiable avant d&#x27;autoriser les mouvements sémantiques. Aucun champ ne peut déclarer une qualification canonique ou une publication autorisée. Les références de preuve présentes dans le DTO ne sont pas jetées lors d&#x27;une future adaptation ; les vues spécialisées restent hors du bundle 0.1.
+
+### Règles transversales non exprimées par JSON Schema
+
+- IDs de scène uniques ; IDs d&#x27;objets uniques dans chaque scène ; focusKey résout un objet visible ; liens résolvent deux objets de cette scène ; pas de doublon de clé de lien.
+- Segments ordonnés, contigus, strictement positifs, premier `startMs=0`, dernier `endMs=durationMs`. `hold` référence deux fois la même scène. Transition `focus` part d&#x27;un objet qui correspond au focus d&#x27;arrivée ; sinon refus ou fondu neutre explicitement annoté (`fade`). `reveal` part de la même constellation et ne change pas de focus.
+- Proportion et viewport compatibles ; coordonnées et rayons finis dans des bornes sûres ; opacité 0–1.
+- `source` d&#x27;un Score réutilisé ne suffit pas à attester que les données sont inchangées. Enregistrer dans le manifeste d&#x27;export les empreintes des snapshots minimisés et de la partition, sous réserve d&#x27;autorisation ; ne pas exposer les empreintes privées dans un export public.
+
+## Évolution
+
+Toute rupture de contrat implique nouvelle version, schéma, migration explicite ou refus, golden tests et mise à jour de la documentation. Une migration n&#x27;élargit jamais les droits. Les drafts du dossier ne doivent pas être enregistrés comme contrats de production dans `server/contracts.mjs` avant implémentation et revue. Les versions de Konstellation, Score, Bundle, adaptateur et renderer restent distinctes.
+
+## Extension documentaire v0.2
+
+Score et Bundle 0.1 sont conservés à l&#x27;identique. Les styles `minimal/cinematic/didactic` sont des profils de rythme, non des thèmes. Une [demande de production et un plan de présentation](19-production-contracts.md) ajoutent Theme, encodage, géométrie, caméra, narration et QA sans étendre les droits ou les preuves du Bundle. Le Plan est lié au digest du Bundle exact ; les corrections géométriques recompilent le Bundle avant gel.
+</pre></body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/kOA-Digital-Ecosystem · docs/2-Technical-Reference/40-integration/multilingual/chains.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/kOA-Digital-Ecosystem · docs/2-Technical-Reference/40-integration/multilingual/chains.md</h1><p class='meta'><small>Rejean-McCormick/kOA-Digital-Ecosystem · 22e152421883 · SHA-256 e2a7510a655db638</small><br><a href='https://github.com/Rejean-McCormick/kOA-Digital-Ecosystem/blob/22e152421883d7985d912714449859833313c0fe/docs/2-Technical-Reference/40-integration/multilingual/chains.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre>&lt;!-- koa-multilingual-v6-20261129:begin --&gt;
+&gt; **Référence de développement multilingue :** [Architecture multilingue du dépôt](../../../MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](../../../CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
+&lt;!-- koa-multilingual-v6-20261129:end --&gt;
+
+# Multilingual functional chains and owner boundaries
+
+&gt; **Architecture cible — décision du 28 novembre 2026.** La cible commune est un diK fondé sur le miroir lexical universel Wikidata ; les matrices de capacités et états ci-dessous restent des observations historiques, pas les limites de la cible. Voir [la nouvelle référence](ARCHITECTURE_CIBLE_LANGUES_2026-11-28.md). Le texte historique ci-dessous décrit son contexte d’origine ; il ne doit pas être interprété comme la cible finale. Les contrats effectivement adoptés restent applicables jusqu’à leur révision explicite.
+
+
+**PROPOSED coordination view of documented owner interfaces.** Arrows are handoffs to inspect, not proof of a single integrated pipeline. Keep the owner locks unchanged.
+
+| Producer → consumer | Contract or artifact | Boundary and negative gate |
+|---|---|---|
+| Compendium → RGL maintainer | exact signatures, category contracts, source-grounded patterns | Patterns are advisory; target-language evidence and owner GF source govern. |
+| RGL maintainer → Wordbench | source-locked GF/RGL, scenario profile and compiled PGF | Compilation is not linguistic approval; required failures remain fail-closed. |
+| Wordbench / Defluens → Observatory | `defluens.pilot-batch/1.0` | Read-only pilot evidence distinct from canonical `gf-wordbench.artifact-manifest/1.0` + `gf-wordbench.run-summary/1.0`. |
+| GF Audit → maintainer | dated compiler diagnostics | Historical evidence only; no current certification. |
+| diK → SA / Wordbench / Orchestrator / Spek | `/0.2` graph-hash-pinned derived selection; reviewed lexical evidence | Exact `(namespace_id, KQ/KP)` if v11 handoff adopted; Wikidata Q/P external, L/S/F lexical. Integrity-only is not binding, grammar or activation. |
+| Phrase Ops → Wordbench | `semantik-wordbench-handoff-v1` | `release_authorized=false`, `release_eligible=false`; Wordbench reproduces evidence and owns linguistic review. |
+| SA → GF/PGF | `CommunicationRequest/1.0` → typed plan and versioned SA↔GF bridge | No silent fallback or runtime grammar patch. Portable `kristal_state/6.0` only through approved ACL; generic v11 adapter unresolved. |
+| Defluens → SA / Wordbench | structured request, candidate compilation and evidence | Development pilot is not release input; Orchestrator development inspection BLOCKED. |
+| Wordbench / SA → Orchestrator | immutable grammar artifacts, SA conformance suite and RuntimeSet manifest | Diagnostic/approval evidence and configured deployment gates; release, promotion, rollback and activation remain transactional. |
+| LevelUpDiag → owner release review | pinned source and deployed RuntimeSet diagnostics | Diagnostic results are not release permission. |
+| SA → Spek | typed request / deterministic `CommunicationResult`, declared language and RuntimeSet | No invention of facts, no unqualified text fallback; editorial assignment and external publication are separate. |
+
+## Functional chain A — engineering
+
+Lock exact RGL source → record language evidence → implement morphology/syntax/lexicon → compile and exercise scenarios → review exact candidate output → independent observation → owner release decision. Audit reports support investigation without changing state.
+
+## Functional chain B — production
+
+Use owner-approved semantic input → resolve reviewed lexical evidence → SA typed plan → qualified GF/PGF realization → explicit result/coverage/runtime identity → Spek composition and editorial review → separately authorized publication. Defluens orchestrates candidate work, Phrase Ops prepares candidates, Orchestrator handles release/activation and LevelUpDiag diagnoses. Do not imply any of these steps is automatically connected or currently operational.
+
+## Required negative acceptance cases (not executed here)
+
+- Reject mismatched hashes or unapproved schema/ACL; a bare KQ/KP or QID is not a namespace-bound identity.
+- Reject silent locale substitution or unadvertised operation; a label does not establish semantic equivalence.
+- Reject failed/missing mandatory scenario, unreviewed candidate, pilot-only evidence or unsigned/unapproved release where required by the owner.
+- Reject invalid RuntimeSet identity and incompatible SA version; never promote by altering historical artifacts.
+- Reject publication without an owner-approved editorial decision and target authorization; previews remain private.
+
+Owner references are enumerated in [evidence.json](evidence.json). The acceptance gates belong in owner test suites; C0 records evidence, not results.
+</pre></body></html>

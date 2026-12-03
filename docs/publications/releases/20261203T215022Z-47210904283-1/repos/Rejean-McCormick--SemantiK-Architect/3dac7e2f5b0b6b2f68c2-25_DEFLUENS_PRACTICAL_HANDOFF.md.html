@@ -1,0 +1,26 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/SemantiK-Architect · docs/25_DEFLUENS_PRACTICAL_HANDOFF.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/SemantiK-Architect · docs/25_DEFLUENS_PRACTICAL_HANDOFF.md</h1><p class='meta'><small>Rejean-McCormick/SemantiK-Architect · a90c3832f3af · SHA-256 3aedd889cdef3581</small><br><a href='https://github.com/Rejean-McCormick/SemantiK-Architect/blob/a90c3832f3afb269ad8829b597cb0b2913588d3c/docs/25_DEFLUENS_PRACTICAL_HANDOFF.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Ars Magna Defluens 15-capability practical pilot: SA compatibility
+
+GF WordBench produces a read-only **development** handoff of the 14-language /
+15-intent GF probes. Run `PYTHONPATH=src python tools/inspect_defluens_handoff.py
+/path/to/semantik_handoff.json` for the exact SA v1 operation registry check.
+
+This inspection **does not** turn isolated GF probes into `CommunicationRequest`
+conformance; it never emits `grammar.pgf`, bridge variants, lexical artifacts,
+profiles, release evidence or `RELEASED` state.
+
+Existing mappings to `clause.copular_attribute`, `clause.intransitive_event`,
+`clause.transitive_event`, `clause.locative` and `directive.action` are *candidates*,
+not assertions that a bridge variant consumes every feature and lexical slot.
+The conditions and source-attribution intents need explicit versioned contract
+analysis. Semantic fidelity and time/modality/negation preservation must be
+verified by the existing `CandidateMatrixConformance` / release harness.
+
+**Ownership:** WordBench builds GF language implementations; SemantiK Architect
+owns canonical semantic planning and SA↔GF; SemantiK Runtime Orchestrator
+owns promotion/rollback; Defluens is an external UI/coordination client.
+
+To prove the first real vertical slice, build a PGF for one language in
+WordBench, package an immutable SA candidate (PGF + bridge + lexicon + profile
++ suite + lock), run SemantiK candidate conformance, and then use the normal
+release controller. Never publish a practical-probe ZIP directly.
+</pre></body></html>

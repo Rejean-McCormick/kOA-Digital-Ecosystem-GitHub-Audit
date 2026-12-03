@@ -1,0 +1,30 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Kristal-Framework · docs/31_SPEK_PRIVATE_EDITORIAL_HANDOFF_PROFILE.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Kristal-Framework · docs/31_SPEK_PRIVATE_EDITORIAL_HANDOFF_PROFILE.md</h1><p class='meta'><small>Rejean-McCormick/Kristal-Framework · d266938bbcba · SHA-256 c72c895885fd148c</small><br><a href='https://github.com/Rejean-McCormick/Kristal-Framework/blob/d266938bbcba56b18a5171d5bcb7a2effadfc5f1/docs/31_SPEK_PRIVATE_EDITORIAL_HANDOFF_PROFILE.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Profil d&#x27;interopérabilité Spek : verrou éditorial privé (v1)
+
+Ce document décrit le schéma `profiles/spek/private-editorial-handoff.schema.json`.
+Il s&#x27;agit d&#x27;un **profil d&#x27;interopérabilité non normatif**, distinct du canon
+Kristal, des projections v6/v11 et des contrats de publication C1/C2/C3.
+
+## Usage
+
+Un plan éditorial explicite de Spek lie chaque emplacement à une
+`CommunicationRequest` SemantiK et à ses identifiants sources. Le paquet
+`private-editorial-handoff/1.0` épingle les empreintes des templates et
+requêtes; les identités v6 historiques peuvent être contrôlées contre le
+graphe v11 uniquement avec la table `identity-migration-map.json` fournie
+et vérifiée séparément.
+
+## Garanties et exclusions
+
+- Lecture seule : ne modifie ni les Kristals ni les assertions.
+- Les relations rhétoriques restent `declared_unverified` et n&#x27;ont **aucun**
+  statut de preuve scientifique.
+- Le paquet contient des identifiants privés : il n&#x27;est **pas** une page Wiki
+  ni un contenu pour `kristal-public`.
+- Les approbations et attestations signées C1/C2/C3 ne peuvent **jamais** être
+  inscrites ou inférées par ce profil.
+- L&#x27;existence d&#x27;une requête n&#x27;implique pas la présence d&#x27;un GF/PGF qualifié.
+
+Ce profil n&#x27;étend pas `knowledge-model-contract.v5.json` ou les verrouillages
+normatifs du Framework : il sert seulement aux échanges locaux entre Spek,
+Manager et Architect.
+</pre></body></html>

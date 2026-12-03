@@ -1,0 +1,55 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Ekole · docs/LOT_2_KONTEXTE_WORLDS_KIDAXION_2026_11_11.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Ekole · docs/LOT_2_KONTEXTE_WORLDS_KIDAXION_2026_11_11.md</h1><p class='meta'><small>Rejean-McCormick/Ekole · b5f247b46676 · SHA-256 09a79d26e96a6e9b</small><br><a href='https://github.com/Rejean-McCormick/Ekole/blob/b5f247b46676963c49bf67d03dcff003840a641e/docs/LOT_2_KONTEXTE_WORLDS_KIDAXION_2026_11_11.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Lot coordonné 2 — état réellement livré (11 novembre 2026)
+
+Pour travailler sur les liens à revoir, consultez [les 55 propositions versionnées de Kontexte](https://github.com/Rejean-McCormick/Kontexte/blob/main/integrations/ekole/banque-worlds.curriculum-candidates.json). Pour les surfaces de séance et l’état du prototype, consultez [le lot de code multicanal](architecture-collaborative/11_LOT_CODE_MULTICANAL_2026_11_11.md).
+
+## Résumé
+
+Ce lot reste **synthétique, hors ligne et non déployé**. Il complète le premier overlay coordonné sans modifier les autorités des dépôts. Les fichiers de compétences et de sécurité ne sont pas des validations officielles, des autorisations scolaires ni des résultats d&#x27;élèves.
+
+| Dépôt | Modification exécutable | Limite |
+| --- | --- | --- |
+| Kontexte | 55 correspondances candidates + validateur et tests; revue des 10 anciens scénarios | Aucun `curriculum_ids` approuvé ajouté; dix missions toujours bloquées |
+| Orgo_Worlds | Paquet `ekole-fete-sorciere` et scénario de revue des 11 étapes, reconnu par l&#x27;injecteur Orgo | Ne crée pas un World scolaire effectif; aucune identité élève ou station active |
+| Konnaxion | Constructeur limité d&#x27;intentions Kidaxion + tests | Aucun écran Kidaxion connecté ni autorisation serveur |
+| Ékole | Audit multi-dépôts renforcé : candidats, intégrité du scénario, sûreté | Aucun moteur scolaire ajouté, aucune progression réelle d&#x27;enfant collectée |
+
+## Interfaces et responsabilités retenues
+
+- **Kontexte** est propriétaire des missions, rôles de scénario, fragments narratifs et correspondances candidates. Sa banque actuelle compte 17 missions; l&#x27;audit B5 conserve séparément les 11 historiques.
+- **Kompose** propose l&#x27;attribution des personnages; l&#x27;approbation enseignante reste obligatoire.
+- **Akor** transporte les intentions sous restrictions; il ne crée pas d&#x27;autorisation.
+- **Orgo_Worlds** gère les Worlds/release; un world pack source est un **descripteur de scénario**, pas l&#x27;identité d&#x27;un World actif.
+- **Orgo** est seul autorisé à écrire les Case/Task et à gérer le travail. Le pack `REVUE` utilise l&#x27;injecteur Orgo uniquement pour la préparation synthétique. Les dépendances des étapes y restent des métadonnées de conception, **pas** des transitions métier.
+- **Konnaxion** est propriétaire de la communication. Le constructeur Kidaxion construit uniquement des **demandes non autoritatives**, sans corps de fragments; le serveur doit vérifier la séance, l&#x27;identité et les droits avant chaque action.
+- **Ékole** est propriétaire de l&#x27;interprétation pédagogique et des preuves; réussir une Task ne prouve pas une maîtrise. **Inkuisite** conserve les exercices et tentatives selon ses propres contrôles.
+
+## La banque et la revue pédagogique
+
+`Kontexte/integrations/ekole/banque-worlds.curriculum-candidates.json` contient 55 liens *candidate_unreviewed* vers les Kristals du catalogue interne de 202 items, sur 7 missions (3 étapes de la fête et 52 des 6 nouvelles). Chaque entrée indique la version de mission et le SHA-256 de la consigne. Le fichier `REVUE_PEDAGOGIQUE_55_CANDIDATS.csv` facilite une validation humaine : colonnes décision, critère observable et commentaire.
+
+**Ne pas copier automatiquement ces candidats dans `curriculum_ids`.** Une revue enseignante doit examiner la pertinence, définir la preuve observable, identifier éventuellement une source officielle et décider par version. Aucun enfant n&#x27;a été évalué par ce lot.
+
+`Kontexte/integrations/ekole/securite-missions-historiques-a-revoir.json` identifie les dix missions avec garanties structurées manquantes. On n&#x27;a *pas* ajouté silencieusement les propriétés qui autoriseraient leur prévisualisation.
+
+## Vérifications
+
+Dans Kontexte : `PYTHONPATH=src python -m unittest discover -s tests -q` et `PYTHONPATH=src python -m kontexte.curriculum_candidates --json`.
+
+Dans Orgo_Worlds : `node tools/world-scenario/cli.mjs validate-all ekole-fete-sorciere` puis `node tools/world-scenario/cli.mjs plan ekole-fete-sorciere REVUE`, en ayant Orgo accessible sous `C:\mycode\Orgo\Orgo`.
+
+Dans Konnaxion : `node --test frontend/lib/__tests__/kidaxion-intents.node.test.mjs`.
+
+Dans Ékole : `python tools/verifier_ecosysteme_tandem.py` (aussi `--workspace` pour copies locales).
+
+Les tests ne font **aucun appel à un service scolaire**, ne vérifient **aucune authentification réelle**, ne produisent **aucune preuve de compétence** et ne créent **aucun World actif**.
+
+## Conditions avant une séance réelle
+
+1. Créer et publier un World scolaire avec tenant, version, participants et droits côté serveur; obtenir une preuve de portée signée et vérifiable.
+2. Construire les tâches d&#x27;élèves et dépendances effectives dans Orgo (pas des Tasks de revue), avec assignations après décision enseignante.
+3. Faire vérifier les droits avant *chaque* station, indice et interaction Konnaxion; construire l&#x27;interface Kidaxion qui n&#x27;émet que des intentions.
+4. Raccorder les preuves à une identité scolaire consentie/autorisé, faire revoir les événements et valider les correspondances pédagogiques. Les exemples de SQLite de développement ne sont pas un registre de production pour mineurs.
+5. Mettre en place des tests intégrés avec services, contrôles d&#x27;accès, tests d&#x27;isolation multi-classes, confidentialité et mécanisme de suppression.
+
+**Ce lot ne livre pas ces capacités de production.**
+</pre></body></html>

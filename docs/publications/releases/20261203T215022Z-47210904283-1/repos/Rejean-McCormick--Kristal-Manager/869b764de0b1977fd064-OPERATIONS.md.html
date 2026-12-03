@@ -1,0 +1,27 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Kristal-Manager · docs/ai/OPERATIONS.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Kristal-Manager · docs/ai/OPERATIONS.md</h1><p class='meta'><small>Rejean-McCormick/Kristal-Manager · 23e624cc29da · SHA-256 260ab5403b4ecf3e</small><br><a href='https://github.com/Rejean-McCormick/Kristal-Manager/blob/23e624cc29da20c3645859eba48f5a56af12da19/docs/ai/OPERATIONS.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre>&lt;!-- kOA Doc Server · Docs IA · lot 04 · proposition non certifiante --&gt;
+# Procédure IA — Kristal-Manager
+
+**Objet :** Inventaire et préparation, sans certification implicite.
+
+**Source de rédaction :** `Kristal-Manager_Code_snapshot.zip` (capture datée). Ce document ne déclare pas que les commandes ont été exécutées sur le poste local.
+
+## Parcours recommandé
+
+1. Privilégier la lecture locale et le contrôle `python -m kristal_manager verify &lt;racine-du-kristal&gt;` avec interprétation de son code de retour.
+2. Conserver séparés `local_readiness`, `operational_result`, les `issues`, la `qualification` et la `publication` : un `READY` ne signifie pas `QUALIFIED`.
+3. Ne pas modifier les copies `koa_upgrade_runs` en cours ni les sauvegardes nécessaires aux reprises.
+4. Épingler le chemin, la révision du Kristal et la version Manager dans chaque rapport; préserver les avertissements Discovery.
+5. Pour construire ou publier, déléguer aux outils propriétaires; Manager ne remplace ni le Framework ni KristalDiag.
+
+## Documents propriétaires à consulter
+
+`README.md`, `docs/03-modele/v9-v10-v11-natifs.md`, `kristal_manager/__main__.py`.
+
+## Vérifications avant effet
+
+- Confirmer la racine, la révision et les versions du dépôt réellement installé.
+- Ne pas substituer la présente fiche aux `AGENTS.md`, contrats, ADR et validations propriétaires.
+- Ne pas copier de secrets, données privées, rapports de maturité ou sauvegardes dans un ZIP public.
+- Exécuter tout diagnostic, synchronisation ou publication **seulement après décision explicite**; préserver les rapports existants.
+- Le Framework v11 demeure **facultatif et non bloquant** pour Doc Server.
+</pre></body></html>

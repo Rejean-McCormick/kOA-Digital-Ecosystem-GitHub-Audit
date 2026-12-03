@@ -1,0 +1,43 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/EncyKlopedia · Architecture-et-composants.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/EncyKlopedia · Architecture-et-composants.md</h1><p class='meta'><small>Rejean-McCormick/EncyKlopedia · 1c8280c6fd3b · SHA-256 c00cc9c1965d6e8c</small><br><a href='https://github.com/Rejean-McCormick/EncyKlopedia/wiki/Architecture-et-composants' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Architecture et composants V9
+
+```mermaid
+graph TD
+  U[UNESCO : 88 perspectives] --&gt; D[Découverte indexée]
+  W[Wikidata compact] --&gt; H[Human Mesh]
+  H --&gt; D
+  I[Index Wikipédia] --&gt; D
+  D --&gt; S[SEL]
+  S --&gt; E[ENR]
+  X[Source originale et révision] --&gt; E
+  E --&gt; R[Registre privé commun]
+  R --&gt; H
+  R --&gt; F[Facettes UNESCO]
+  R --&gt; A[SmartAudit et revues]
+  R --&gt; P[Projections privées]
+```
+
+La Station orchestre dix postes, la découverte, les packs et les retours. Le patrimoine est stocké dans un registre SQLite local indépendant ; les corpus et index externes sont consultés en lecture seule. Les preuves et les occurrences sont distinguées des assertions. Le Human Mesh alimente la découverte et s&#x27;enrichit au fur et à mesure des acquisitions.
+
+## Carte du code de référence DEV.7
+
+| Fichier dans la distribution | Responsabilité documentée |
+|---|---|
+| `ENCYK_V9.py` | CLI et lancement de la Station |
+| `encyk_v9/engine.py`, `store.py` | Cycle de production, registre, réservations, imports |
+| `encyk_v9/references.py`, `mesh.py`, `reader/` | Index, expansion humaine, accès Wikidata intégral |
+| `encyk_v9/sdk.py`, `validation.py`, `codec.py` | Contrats, contrôle des retours, sérialisation et ZIP |
+| `encyk_v9/server.py`, `services.py`, `station.html` | Interface locale, API et file d&#x27;opérations |
+| `encyk_v9/noise.py`, `quality.py`, `reuse.py` | Filtrage, signaux de revue, réemploi justifié |
+| `encyk_v9/library.py`, `clipboard.py` | Bibliothèque et transfert de missions |
+| `encyk_v9/admin.py`, `audit_metrics.py`, `health.py` | Diagnostic, mesures et protection des écritures |
+| `encyk_v9/projections.py` | Projections privées et frontière partenaire |
+| `references/`, `tests/`, `tools/` | Catalogue, références, recettes et outils |
+
+Cette carte décrit la distribution de référence annoncée, pas la présence de ces fichiers dans le dépôt distant GitHub. Le code réellement extrait prime pour les signatures et comportements exacts.
+
+## Frontières
+
+UNESCO classe ; Wikidata identifie et suggère des relations ; Wikipédia fournit le document révisé ; EncyK conserve les acquisitions privées ; les partenaires Kristal disposent de leurs propres contrats et autorités. Une projection dérivée ne constitue pas une admission.
+
+[[Registre-et-provenance]] · [[Sources-et-index]] · [[Station-V9-et-campagnes]]
+</pre></body></html>

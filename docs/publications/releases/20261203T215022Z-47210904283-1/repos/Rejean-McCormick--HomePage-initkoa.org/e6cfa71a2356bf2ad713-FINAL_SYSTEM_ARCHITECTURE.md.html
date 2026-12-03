@@ -1,0 +1,15 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/HomePage-initkoa.org · docs/FINAL_SYSTEM_ARCHITECTURE.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/HomePage-initkoa.org · docs/FINAL_SYSTEM_ARCHITECTURE.md</h1><p class='meta'><small>Rejean-McCormick/HomePage-initkoa.org · 052e0de6c2ee · SHA-256 2835d139775a4908</small><br><a href='https://github.com/Rejean-McCormick/HomePage-initkoa.org/blob/052e0de6c2ee7ab50ec114c44dabc21854e46f18/docs/FINAL_SYSTEM_ARCHITECTURE.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Public kOA target-architecture pages
+
+**Owner:** HomePage-initkoa.org. **Status:** `TARGET_DESIGN` public reading interface, *not* a product integration or a deployment receipt.
+
+Source metadata lives in `content/final-system/public-architecture.v1.json`, exported from the C0 owner by `scripts/export_public_architecture.py`. It contains 24 functional capabilities, 53 public owner roles, 26 design-only boundary endpoints and explicit design evidence classification. It must not include Windows roots, private source archives, test reports, personal details, source credentials or inferred production states.
+
+- `/ecosystem/` displays a readable target-system overview.
+- `/ecosystem/functional-chains/` lists the 24 bounded capabilities.
+- `/ecosystem/functional-chains/FC-01` through `/FC-24` display the intended outcome and owner responsibilities.
+- Global navigation exposes the new public pages without replacing existing initiatives/technology routes.
+
+**Refresh:** after a reviewed change to the canonical target, copy only the generated public JSON and run `npm run architecture:validate`, then the existing site build/test suite. This action **does not** grant automatic public-site publication permission. Validate links, content and privacy, then deploy under the site&#x27;s own owner workflow. The canonical architecture remains in the C0 repository and the substantive owner contracts remain in their products.
+
+Do not call a chain **implemented** or **deployed** merely because it appears on this page. If a product becomes qualified for a real environment, keep its exact evidence under the owner/C0 maturity record; a separate public-safe projection can be reviewed and adopted later.
+</pre></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Akor · docs/FINAL_SYSTEM_EDUCATION_ALIGNMENT.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Akor · docs/FINAL_SYSTEM_EDUCATION_ALIGNMENT.md</h1><p class='meta'><small>Rejean-McCormick/Akor · 53ebbe8a23c0 · SHA-256 96e134d738e3086e</small><br><a href='https://github.com/Rejean-McCormick/Akor/blob/53ebbe8a23c0d2ba28b2e4b12e261080e04d6d08/docs/FINAL_SYSTEM_EDUCATION_ALIGNMENT.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Final-system education boundary — Akor
+
+**Scope:** `FC-10` / review-only collaborative mission preparation, not live educational identity or Orgo task state.
+
+## Implemented conformance sequence
+
+1. Read the explicit Kontexte mission `data/missions/&lt;scenario&gt;.json` from its checked-out owner root; refuse out-of-root paths and unsafe JSON.
+2. Load the actual Kompose `src/kompose/tandem_handoff.py` and Ékole `tandem/projection.py` validators to check an `ekole.tandem-teacher-preview/1.0` file.
+3. Validate expected tenant/World/WorldRelease against **caller-declared synthetic fixture UUIDs**, then invoke Kompose&#x27;s `verify_initial_design_preview` to ensure no fabricated task progress, reordered source steps or released fragments.
+4. Keep the existing `akor.tandem-handoff-check/1.0`, `akor.tandem-execution-intent/1.0` and `akor.tandem-authority-request/1.0` outputs **non-authoritative** with permission and dispatch flags false.
+
+This process never establishes a legitimate teacher, student, WorldRelease or Orgo runtime approval. A real owner and a separate online, authenticated operation would need to make those decisions.
+
+## Tests and remaining gates
+
+Run `PYTHONPATH=src python -m unittest discover -s tests -v`. Several unit tests intentionally use stubbed partner validators; **the branch-level integration runner** separately exercises the actual source owner implementations and negative tampered previews. Do not confuse mock tests with deployed integration. An adopted Akor→Orgo command and grade/learner privacy governance are still needed from their owners.
+</pre></body></html>

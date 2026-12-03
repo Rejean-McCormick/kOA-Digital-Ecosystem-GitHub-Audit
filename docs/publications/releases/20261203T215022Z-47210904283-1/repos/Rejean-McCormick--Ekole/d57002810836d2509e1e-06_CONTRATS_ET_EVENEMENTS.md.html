@@ -1,0 +1,82 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Ekole · docs/architecture-collaborative/06_CONTRATS_ET_EVENEMENTS.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Ekole · docs/architecture-collaborative/06_CONTRATS_ET_EVENEMENTS.md</h1><p class='meta'><small>Rejean-McCormick/Ekole · b5f247b46676 · SHA-256 d75a67502293d5f5</small><br><a href='https://github.com/Rejean-McCormick/Ekole/blob/b5f247b46676963c49bf67d03dcff003840a641e/docs/architecture-collaborative/06_CONTRATS_ET_EVENEMENTS.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># 06 — Contrats d&#x27;interopérabilité et sémantique des événements
+
+**Statut :** proposition pour le prochain raccordement exécutable. Ce document ne modifie ni Interaction Kernel ni les contrats existants. Les nouveaux noms de messages ci-dessous sont des **concepts de domaine**, à mapper aux profils IK réellement adoptés, après vérification de leurs versions.
+
+## Objectifs de l&#x27;interface commune
+
+- Présenter à chaque utilisateur la même séance, la même tâche et les mêmes actions possibles sur Web, Kor et Kamel.
+- Lier le World Orgo à un World et un projet Konnaxion **sans confondre leurs identités et releases**.
+- Transmettre une commande au **propriétaire** avec un reçu vérifiable, pas mettre à jour sa base de données depuis une autre application.
+- Documenter l&#x27;apprentissage sans recopier le contenu privé ni tirer une conclusion pédagogique automatique.
+
+## Identifiants
+
+| Référence proposée | Rôle | Règle |
+| --- | --- | --- |
+| `scenario_ref`, `scenario_version`, `scenario_sha256` | Modèle Kontexte utilisé | Épinglé pour la séance |
+| `session_ref` | Occurrence pédagogique Ékole | Stable, non réutilisable entre classes |
+| `school_scope_ref`, `group_ref` | Périmètre de droits | Issus d&#x27;un registre scolaire autorisé, jamais du client |
+| `orgo_world_ref`, `orgo_release_ref`, `orgo_case_ref`, `orgo_task_ref` | Références opérationnelles | Autorité Orgo/Orgo_Worlds |
+| `konnaxion_world_ref`, `konnaxion_release_ref`, `konnaxion_project_ref` | Références de collaboration | Autorité Konnaxion/Konnaxion_Worlds |
+| `subject_ref`, `member_ref`, `role_code` | Personne scolaire, appartenance, personnage | Trois identités **distinctes** |
+| `correlation_ref`, `causation_ref`, `idempotency_ref` | Traçabilité des opérations | Respecter les champs IK adoptés; unique par effet souhaité |
+| `owner_receipt_ref`, `authority_ref` | Admission par le propriétaire | Transport reçu ≠ action acceptée |
+
+L&#x27;exemple et le schéma de liaison se trouvent à côté du présent document. Ils doivent rester hors du runtime tant qu&#x27;un contrat inter-dépôts n&#x27;est pas ratifié.
+
+## Commande, lecture et événement
+
+**Commande** : demande explicite, ex. « soumettre une réponse pour Task X ». Elle doit être authentifiée et autorisée **par le service propriétaire**.
+
+**Lecture/projection** : réponse filtrée, mise en cache éventuellement, sans autorité nouvelle. Elle ne doit pas exposer plus de données que la source.
+
+**Événement** : fait confirmé par le propriétaire, ex. Task terminée, message modéré, tentative enregistrée. Il contient un identifiant de source et une portée; son transport ne suffit pas à qualifier une preuve pédagogique.
+
+| Fait / intention de domaine | Source et écriture autorisée | Consommateur possible | Observation |
+| --- | --- | --- | --- |
+| `assignment.proposed` | Kompose | Enseignant/Ékole | Proposition, pas permission |
+| `assignment.approved` | Enseignant dans un service d&#x27;approbation sécurisé | Adaptateur d&#x27;admission Orgo | Doit rester distincte de l&#x27;assignation committée |
+| `orgo.task.assigned` | Orgo | Kidaxion, Ékole | Projection autorisée |
+| `orgo.task.status_changed` | Orgo | Konnaxion (lecture), Ékole | État réel de travail, pas une note |
+| `konnaxion.project.contribution_added` | Konnaxion | Ékole | Référence et contexte, pas copie générale de contenu |
+| `konnaxion.project.message_moderated` | Konnaxion | Kidaxion, enseignant | Selon visibilité et modération |
+| `inkuisite.attempt.recorded` | Inkuisite (nom **illustratif**, pas profil existant) | Ékole | Corrélation à identité et exercice vérifiées |
+| `ekole.evidence.reviewed` | Ékole / enseignant | Portfolio Kidaxion/Konnaxion si autorisé | Décision de compétence distincte |
+| `ekole.portfolio.selection_approved` | Ékole | Projection KonnectED | Partage facultatif, pas donnée scolaire brute |
+
+**Important :** ces étiquettes ne sont pas des routes HTTP ni des profils Interaction Kernel existants. Elles décrivent les transferts nécessaires à spécifier et versionner.
+
+## Admission et idempotence
+
+La passerelle évalue, dans cet ordre :
+
+1. authenticité de l&#x27;acteur (compte/session scolaire vérifié);
+2. portée de classe/séance, World + release et éventuel projet Konnaxion;
+3. appartenance et action permise côté propriétaire;
+4. état courant de la tâche/interaction et version de ressource;
+5. règles particulières (modération, auteur, approbation enseignant, expiration QR);
+6. prévention des répétitions par clé d&#x27;idempotence (un scan ou retry ne crée pas deux réalisations);
+7. conservation du reçu et de la décision (`rejected`, `accepted`, `committed`, `reviewed`).
+
+Les clients n&#x27;envoient jamais un `teacher_authorized: true` ou un `dispatch_allowed: true` auto-attribué; seuls les services compétents prennent ces décisions.
+
+## Résilience
+
+- **Panne Konnaxion** : Orgo conserve la Task; les messages ne sont pas déclarés envoyés si aucun reçu n&#x27;existe; le client peut proposer un brouillon.
+- **Panne Orgo** : Konnaxion peut afficher l&#x27;état connu comme *potentiellement périmé*; aucune clôture locale de Task.
+- **Panne Ékole** : travail et interactions continuent selon leurs permissions; les preuves sont mises en attente, dédupliquées et revues plus tard.
+- **Kor hors ligne** : requête en file, statut non confirmé; cache chiffré ou limité selon politique.
+- **QR imprimé** : ouverture d&#x27;une référence; absence de réseau doit donner une procédure supervisée, pas une admission fictive.
+
+## Journal de traçabilité minimal
+
+Pour chaque demande : `request_ref`, source/canal (`web`, `kor`, `kamel`, `teacher`), références de portée, type d&#x27;action, `idempotency_ref`, verdict du propriétaire, horodatage, source de politique et motifs de rejet lisibles. **Ne pas journaliser les secrets, contenus personnels, réponses brutes ou identifiants accessibles au public** inutilement.
+
+## Contrat d&#x27;exemple
+
+Le schéma JSON compagnon représente **le lien entre les mondes et la séance** sans habilitation incorporée. Toute action réelle exige l&#x27;authentification et la politique du propriétaire : le simple fait qu&#x27;un objet valide le schéma ne confère aucun accès.
+
+## Choisir le bon contrat
+
+Le [schéma d’aperçu P1](../../contracts/ekole-tandem-teacher-preview.schema.json) décrit une lecture locale synthétique. Le [schéma de liaison de séance](CONTRAT_LIAISON_SEANCE.schema.json) et son [exemple](CONTRAT_LIAISON_SEANCE.exemple.json) documentent un raccord proposé. Pour une commande réseau, consulter le profil adopté par le propriétaire dans [Interaction Kernel](https://github.com/Rejean-McCormick/Interaction-Kernel/blob/main/README.md) et vérifier son reçu.
+</pre></body></html>

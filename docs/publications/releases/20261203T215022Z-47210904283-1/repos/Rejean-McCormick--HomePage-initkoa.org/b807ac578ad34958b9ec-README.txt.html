@@ -1,0 +1,26 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/HomePage-initkoa.org · README.txt</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/HomePage-initkoa.org · README.txt</h1><p class='meta'><small>Rejean-McCormick/HomePage-initkoa.org · 052e0de6c2ee · SHA-256 95321d2e80d3a91b</small><br><a href='https://github.com/Rejean-McCormick/HomePage-initkoa.org/blob/052e0de6c2ee7ab50ec114c44dabc21854e46f18/README.txt' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre>INITKOA — Correction Vercel context-packs:validate
+
+Cause : power-dynamics-context-pack.txt est un snapshot d&#x27;un dossier local,
+avec source_mode=directory et working_tree_markdown=not-applicable.
+L&#x27;ancien validateur exigeait clean meme lorsque Git ne s&#x27;applique pas.
+
+Correctif :
+- Exige toujours clean pour les packs issus de Git.
+- Autorise uniquement les snapshots de dossier explicitement allowlistes
+  dans tools/context_pack_policy.json et portant les marqueurs coherents.
+- Laisse le contenu original, les hashes et la provenance inchanges.
+
+Application depuis la racine du repository HomePage-initkoa.org :
+
+  git apply fix-context-pack-directory-provenance.patch
+  npm run context-packs:validate
+  npm run build
+  git add scripts/validate-context-packs.mjs tools/context_pack_policy.json
+  git commit -m &quot;fix: validate explicitly approved directory context packs&quot;
+  git push
+
+Le patch a passe git apply --check sur l&#x27;arbre de reference.
+Le validateur a passe 25 packs; 3 avertissements de taille restent.
+Le build Next.js complet n&#x27;a pas pu etre teste dans cet environnement
+(car npm install n&#x27;a pas abouti).
+</pre></body></html>

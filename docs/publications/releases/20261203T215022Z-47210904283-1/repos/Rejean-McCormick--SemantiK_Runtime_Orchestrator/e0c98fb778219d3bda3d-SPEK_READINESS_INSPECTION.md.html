@@ -1,0 +1,16 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/SemantiK_Runtime_Orchestrator · docs/SPEK_READINESS_INSPECTION.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/SemantiK_Runtime_Orchestrator · docs/SPEK_READINESS_INSPECTION.md</h1><p class='meta'><small>Rejean-McCormick/SemantiK_Runtime_Orchestrator · 27ce93fb93a5 · SHA-256 f441a6ac6a4d7f19</small><br><a href='https://github.com/Rejean-McCormick/SemantiK_Runtime_Orchestrator/blob/27ce93fb93a5a6cec5b638be318e3a106fe781de/docs/SPEK_READINESS_INSPECTION.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Inspection stricte d&#x27;un profil pour Spek
+
+Nouvelle commande, sans mutation et sans activation :
+
+`semantik-runtime-orchestrator inspect-profile --runtime-root &lt;runtime&gt; --language fr --profile agriculture-reference-1`
+
+Le contrôle vérifie le binding d&#x27;activation, l&#x27;état RELEASED, les fichiers
+normatifs, les SHA256, la présence d&#x27;un `grammar.pgf` et l&#x27;attestation locale
+de conformité. Un fichier source GF n&#x27;est pas un `.pgf` compilé.
+
+Le résultat `LOCAL_ARTIFACTS_VERIFIED_EXECUTION_NOT_PROVEN` autorise seulement
+une tentative de réalisation. Il **ne prouve pas** la réalisation correcte
+du corpus. Sans artefact complet, le statut est `BLOCKED` et le code de
+sortie est différent de zéro. Aucun artefact ne peut être publié par cette
+commande.
+</pre></body></html>

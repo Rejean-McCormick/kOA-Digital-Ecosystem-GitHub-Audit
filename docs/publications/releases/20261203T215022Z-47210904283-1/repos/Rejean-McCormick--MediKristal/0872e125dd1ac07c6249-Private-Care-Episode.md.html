@@ -1,0 +1,18 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/MediKristal · Private-Care-Episode.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/MediKristal · Private-Care-Episode.md</h1><p class='meta'><small>Rejean-McCormick/MediKristal · ce7bf859c2d5 · SHA-256 d3822d7c4f40ad48</small><br><a href='https://github.com/Rejean-McCormick/MediKristal/wiki/Private-Care-Episode' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Private care episode
+
+An episode follows a consultation or problem and its subsequent work. MediKristal stores the current intake under `EpisodeIntake` in `mk_entities` and keeps its revisions in `mk_entity_revisions`. The unified demonstration activates the workflow on that same record. Clinical and operational contexts, corrections and decisions can be read at their relevant revision.
+
+| Arketype candidate | Use in the dossier |
+|---|---|
+| ARK-19 · dossier-suivi | Organizes reasons, questionnaire answers, exams, results and decisions. |
+| ARK-11 · registre-evenementiel | Preserves the chronology and references to individual revisions. |
+| ARK-08 · diagnostic-causal | Structures the relationship between hypotheses and the observations or results used to evaluate them. The 2.2 evaluation is synthetic. |
+
+The composition follows the candidate `dossier-medical` recipe. PostgreSQL remains the authoritative record. **Dossier d’épisode privé** derives a view and JSON export from the episode. The export identifies its revision and carries a SHA-256 digest. The payload is available only to actors who have access to the episode and the corresponding read and export rights.
+
+The route is `GET /api/v2/intake/episodes/{id}/casefile`. The `revision` parameter selects an earlier view. Profile 2.0 includes the demonstration workflow. The intake-only projection remains available in profile 1.0. The corresponding 2.0 schema is `contracts/episode-de-soins-v2.schema.json` in the release.
+
+A native Kristal export would require a pinned artifact profile and verification in its intended private reader. Public knowledge publication follows a separate, governed workflow for shareable material.
+
+[Run the episode](Unified-Episode-Demo) · [Knowledge lifecycle](Kristal-Lifecycle-in-MediKristal)
+</pre></body></html>

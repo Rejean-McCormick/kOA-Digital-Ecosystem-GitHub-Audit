@@ -1,0 +1,22 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/EncyKlopedia · Sources-et-index.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/EncyKlopedia · Sources-et-index.md</h1><p class='meta'><small>Rejean-McCormick/EncyKlopedia · 1c8280c6fd3b · SHA-256 651435fc499f96db</small><br><a href='https://github.com/Rejean-McCormick/EncyKlopedia/wiki/Sources-et-index' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Sources et index documentaires
+
+| Ressource | Fonction | Limite |
+|---|---|---|
+| UNESCO / SKOS | Concepts, relations, classification | Ne prouve pas un fait encyclopédique |
+| Mappings P3916 | Alignements candidats | Ne vaut pas identification définitive |
+| Wikidata compact / Skope | Identités, libellés, relations, découverte | Ne restitue pas nécessairement les statements complets |
+| Index Wikipédia | Pages, titres, QID, révisions | Ne remplace pas le texte original |
+| Index d&#x27;accès direct et corpus XML | Lecture de la révision épinglée | Une citation présente peut rester mal interprétée |
+| Wikidata intégral et localisateur | Consultation de la notice brute | Exige les ressources qualifiées de lecture rapide |
+| Bibliothèque native | Contexte, conventions et contrats | N&#x27;est pas une preuve documentaire de la mission |
+
+## Exploitation
+
+Les chemins sont ceux de la configuration locale, notamment les champs `wiki`, `wikidata`, `direct`, `xml`, `wikidata_dump`, `wikidata_locator` et `reader_python` documentés dans le développement V9. Ils ne doivent pas être présumés valides sur toute machine. Les index de source sont ouverts en lecture seule ; ne pas les reconstruire dans le cadre d&#x27;un simple diagnostic.
+
+La découverte utilise des recherches bornées et des curseurs. Le lecteur intégral vérifie l&#x27;identité du QID et le localisateur associé au dump ; une ressource manquante ou divergente doit être signalée, pas remplacée par une notice déduite du compact. Le prévol de terrain examine les plans d&#x27;accès indexés et un échantillon de révisions XML.
+
+Ne pas mettre les dumps, les notices privées ou les corpus de mission dans le wiki. L&#x27;accès à une source n&#x27;est pas une autorisation de publication.
+
+[[Human-Mesh]] · [[Qualification-terrain]] · [[Registre-et-provenance]]
+</pre></body></html>

@@ -1,9 +1,9 @@
 {
   "format": "koa.graph.focus.public.v1",
   "owner_repository": "Rejean-McCormick/kOA-Digital-Ecosystem",
-  "owner_commit": "58a5fa07c18b360a1abd7a213023c6ceaa9d1533",
+  "owner_commit": "22e152421883d7985d912714449859833313c0fe",
   "source_sha256": "617861a2403c8730f7ed13c35e1e4b7fdfbcd205b98402242f31a7d03467c9dd",
-  "inventory_sha256": "772cefca4fbe8b61a14e662124482a0f38c1190a4bcf9f1283817e9c97d55c54",
+  "inventory_sha256": "3f47ad2c3d77270e6a960af1d2ceb7bedf2dc4c3ec5f41bffa03c2542dd74328",
   "source_date": "2026-11-01",
   "notice": {
     "fr": "Les parcours illustrent des interfaces et responsabilités documentées, sans prétendre que toutes sont qualifiées en production.",

@@ -1,0 +1,48 @@
+<!-- Frozen source: https://github.com/Rejean-McCormick/Koali-Scenario-Mosaic/blob/c5842426ca762ae3faae40d9efbcc92a8ba83888/docs/15_MASTER_INDEX.md | commit: c5842426ca762ae3faae40d9efbcc92a8ba83888 | SHA-256: bc1bf21f65b0155874ef73735b3e037bc2f242fc089f046610113f86a0992d29 -->
+
+# Koali Scenario Mosaic V2 — current 36-scenario index
+
+**Observed code snapshot:** 2026-11-23 · **Current public corpus:** 36 canonical scenarios, each with English and French Markdown (`SCN-001`…`SCN-036`).
+
+This index links only to content actually present in the captured V2 source. V1/v4.x 120-scenario material was an earlier editorial corpus; its **84 withdrawn scenario pages are not current links**. Historical titles remain as unlinked text in [the archive](archive/15_MASTER_INDEX_120_V1.md).
+
+| ID | English | Français | Problem family |
+| --- | --- | --- | --- |
+| `SCN-001` | [A Child Is Missing. Every Minute Counts.](../src/content/scenarios/en/SCN-001.md) | [Un enfant disparaît. Chaque minute compte.](../src/content/scenarios/fr/SCN-001.md) | Coordination breakdown |
+| `SCN-002` | [The Patient Nobody Sees as a Whole.](../src/content/scenarios/en/SCN-002.md) | [Le patient que personne ne voit au complet.](../src/content/scenarios/fr/SCN-002.md) | Coordination breakdown |
+| `SCN-003` | [Four Agencies, One Threat, No Shared Picture.](../src/content/scenarios/en/SCN-003.md) | [Quatre organisations, une menace, aucune image commune.](../src/content/scenarios/fr/SCN-003.md) | Coordination breakdown |
+| `SCN-004` | [The Heat Wave Is Here. Who Checks the People Most at Risk?](../src/content/scenarios/en/SCN-004.md) | [La canicule est là. Qui va voir les personnes les plus à risque?](../src/content/scenarios/fr/SCN-004.md) | Coordination breakdown |
+| `SCN-005` | [During the Cyberattack, Six Teams Work in Six Different Realities.](../src/content/scenarios/en/SCN-005.md) | [Pendant la cyberattaque, six équipes travaillent dans six réalités différentes.](../src/content/scenarios/fr/SCN-005.md) | Coordination breakdown |
+| `SCN-006` | [The Warning Loses Its Meaning on the Way Up.](../src/content/scenarios/en/SCN-006.md) | [L’alerte perd son sens en remontant la hiérarchie.](../src/content/scenarios/fr/SCN-006.md) | Signal & context loss |
+| `SCN-007` | [Eighty-Seven Complaints. The System Sees Eighty-Seven Files, Not One Crisis.](../src/content/scenarios/en/SCN-007.md) | [87 plaintes. Le système voit 87 dossiers, pas une crise.](../src/content/scenarios/fr/SCN-007.md) | Signal & context loss |
+| `SCN-008` | [The Lab Knows the Water Is Dangerous. Who Must Know Next?](../src/content/scenarios/en/SCN-008.md) | [Le laboratoire sait que l’eau est dangereuse. Qui doit le savoir ensuite?](../src/content/scenarios/fr/SCN-008.md) | Signal & context loss |
+| `SCN-009` | [The Expert Retires Friday.](../src/content/scenarios/en/SCN-009.md) | [L’expert prend sa retraite vendredi.](../src/content/scenarios/fr/SCN-009.md) | Knowledge attrition |
+| `SCN-010` | [The Professor's Best Course Disappears with the Account.](../src/content/scenarios/en/SCN-010.md) | [Le meilleur cours du professeur disparaît avec son compte.](../src/content/scenarios/fr/SCN-010.md) | Knowledge attrition |
+| `SCN-011` | [The Student's Best Work Dies After the Grade.](../src/content/scenarios/en/SCN-011.md) | [Le meilleur travail de l’étudiant meurt après la note.](../src/content/scenarios/fr/SCN-011.md) | Knowledge attrition |
+| `SCN-012` | [Publish the Trade Before the Last Master Leaves.](../src/content/scenarios/en/SCN-012.md) | [Documenter le métier avant le départ du dernier maître.](../src/content/scenarios/fr/SCN-012.md) | Knowledge attrition |
+| `SCN-013` | [The Failed Experiment Nobody Can Learn From.](../src/content/scenarios/en/SCN-013.md) | [L’expérience ratée dont personne ne peut apprendre.](../src/content/scenarios/fr/SCN-013.md) | Knowledge attrition |
+| `SCN-014` | [The Expertise Exists. The Right People Never Meet.](../src/content/scenarios/en/SCN-014.md) | [L’expertise existe. Les bonnes personnes ne se rencontrent jamais.](../src/content/scenarios/fr/SCN-014.md) | Distributed intelligence fails to converge |
+| `SCN-015` | [The Family Sees the Change Before the System Does.](../src/content/scenarios/en/SCN-015.md) | [La famille voit le changement avant le système.](../src/content/scenarios/fr/SCN-015.md) | Distributed intelligence fails to converge |
+| `SCN-016` | [Residents Keep Warning. The Institution Stops Hearing.](../src/content/scenarios/en/SCN-016.md) | [Les résidents avertissent encore. L’institution cesse d’entendre.](../src/content/scenarios/fr/SCN-016.md) | Distributed intelligence fails to converge |
+| `SCN-017` | [Local Knowledge Never Enters the Decision.](../src/content/scenarios/en/SCN-017.md) | [Le savoir local n’entre jamais dans la décision.](../src/content/scenarios/fr/SCN-017.md) | Distributed intelligence fails to converge |
+| `SCN-018` | [A Charismatic Claim Travels Faster Than the Evidence.](../src/content/scenarios/en/SCN-018.md) | [Une affirmation charismatique voyage plus vite que les preuves.](../src/content/scenarios/fr/SCN-018.md) | Evidence loses to noise |
+| `SCN-019` | [The Risk Is Real. So Is the Benefit.](../src/content/scenarios/en/SCN-019.md) | [Le risque est réel. Le bénéfice aussi.](../src/content/scenarios/fr/SCN-019.md) | Evidence loses to noise |
+| `SCN-020` | [The Miracle Cure Goes Viral Before the Trials Finish.](../src/content/scenarios/en/SCN-020.md) | [Le traitement miracle devient viral avant la fin des essais.](../src/content/scenarios/fr/SCN-020.md) | Evidence loses to noise |
+| `SCN-021` | [Doubt Can Be Manufactured Faster Than Causality Can Be Explained.](../src/content/scenarios/en/SCN-021.md) | [On peut fabriquer le doute plus vite qu’expliquer la causalité.](../src/content/scenarios/fr/SCN-021.md) | Evidence loses to noise |
+| `SCN-022` | [One Cold Day Against a Century of Measurements.](../src/content/scenarios/en/SCN-022.md) | [Une journée froide contre un siècle de mesures.](../src/content/scenarios/fr/SCN-022.md) | Evidence loses to noise |
+| `SCN-023` | [A Billion-Dollar Project. Nobody Can Reconstruct Why.](../src/content/scenarios/en/SCN-023.md) | [Un projet d’un milliard. Personne ne peut reconstruire pourquoi.](../src/content/scenarios/fr/SCN-023.md) | Decisions lose their why |
+| `SCN-024` | [Experts Should Inform the Decision, Not Own It.](../src/content/scenarios/en/SCN-024.md) | [Les experts doivent éclairer la décision, pas la posséder.](../src/content/scenarios/fr/SCN-024.md) | Decisions lose their why |
+| `SCN-025` | [Make the Unpopular Decision Reconstructible.](../src/content/scenarios/en/SCN-025.md) | [Rendre la décision impopulaire reconstructible.](../src/content/scenarios/fr/SCN-025.md) | Decisions lose their why |
+| `SCN-026` | [Make the Trade-Offs Visible Before Choosing.](../src/content/scenarios/en/SCN-026.md) | [Rendre les compromis visibles avant de choisir.](../src/content/scenarios/fr/SCN-026.md) | Decisions lose their why |
+| `SCN-027` | [Twenty Thousand People Participate. Then Nothing Happens.](../src/content/scenarios/en/SCN-027.md) | [Vingt mille personnes participent. Puis rien.](../src/content/scenarios/fr/SCN-027.md) | Action & learning loops break |
+| `SCN-028` | [Another Disaster. Another Forgotten Report.](../src/content/scenarios/en/SCN-028.md) | [Une autre catastrophe. Un autre rapport oublié.](../src/content/scenarios/fr/SCN-028.md) | Action & learning loops break |
+| `SCN-029` | [Replay the Cyberattack Without Inventing Hindsight.](../src/content/scenarios/en/SCN-029.md) | [Rejouer la cyberattaque sans inventer la clairvoyance après coup.](../src/content/scenarios/fr/SCN-029.md) | Action & learning loops break |
+| `SCN-030` | [New Audit. New Names. Same Risk.](../src/content/scenarios/en/SCN-030.md) | [Nouvel audit. Nouveaux noms. Même risque.](../src/content/scenarios/fr/SCN-030.md) | Action & learning loops break |
+| `SCN-031` | [The Dashboard Is Green. A Small Group Is Still Falling Through.](../src/content/scenarios/en/SCN-031.md) | [Le tableau de bord est vert. Un petit groupe passe encore entre les mailles.](../src/content/scenarios/fr/SCN-031.md) | Action & learning loops break |
+| `SCN-032` | [The Government Keeps Buying Back Its Own Knowledge.](../src/content/scenarios/en/SCN-032.md) | [L’État rachète sans cesse son propre savoir.](../src/content/scenarios/fr/SCN-032.md) | Institutional capacity & sovereignty |
+| `SCN-033` | [The Municipality Depends on a System It Cannot Inspect or Leave.](../src/content/scenarios/en/SCN-033.md) | [La municipalité dépend d’un système qu’elle ne peut ni inspecter ni quitter.](../src/content/scenarios/fr/SCN-033.md) | Institutional capacity & sovereignty |
+| `SCN-034` | [Nobody Knows Why the Legacy System Works This Way.](../src/content/scenarios/en/SCN-034.md) | [Personne ne sait pourquoi le système patrimonial fonctionne ainsi.](../src/content/scenarios/fr/SCN-034.md) | Institutional capacity & sovereignty |
+| `SCN-035` | [Digitized Culture Without Context Becomes Raw Material.](../src/content/scenarios/en/SCN-035.md) | [Une culture numérisée sans contexte devient de la matière première.](../src/content/scenarios/fr/SCN-035.md) | Institutional capacity & sovereignty |
+| `SCN-036` | [Essential Work Must Continue When the Network Does Not.](../src/content/scenarios/en/SCN-036.md) | [Le travail essentiel doit continuer quand le réseau ne le peut plus.](../src/content/scenarios/fr/SCN-036.md) | Institutional capacity & sovereignty |
+
+See [README](../README.md) for V2 implementation limits and validation; [C0 architecture bridge](61_FINAL_SYSTEM_ARCHITECTURE_BRIDGE.md) describes intended cross-system chains, not deployed integrations.

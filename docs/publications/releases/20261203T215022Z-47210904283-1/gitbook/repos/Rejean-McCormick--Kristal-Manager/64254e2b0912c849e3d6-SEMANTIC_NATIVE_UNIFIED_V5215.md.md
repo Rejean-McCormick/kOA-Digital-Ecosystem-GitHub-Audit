@@ -1,0 +1,5 @@
+<!-- Frozen source: https://github.com/Rejean-McCormick/Kristal-Manager/blob/23e624cc29da20c3645859eba48f5a56af12da19/docs/SEMANTIC_NATIVE_UNIFIED_V5215.md | commit: 23e624cc29da20c3645859eba48f5a56af12da19 | SHA-256: 0696d62f2b2d0408f09f857ff9be6488c846b0bc8396264e5de5dc307e77a867 -->
+
+# Unified private index V5.21.5
+
+Requires all five immutable SEMANTIC_V521 through V5214 generation directories, exact uploaded report and database SHA-256 pins, their manifests and the 37 candidate inventories anchored by the V5212/V5213 editorial packet digests. Copies V5214 SQLite into a new private generation, adds four tables (v5215_profile, v5215_candidate_assertion, v5215_native_artifact, v5215_native_record) and two UNION ALL candidate-only views. Validates all 25,565 candidate assertion locators and 13,276 structured occurrences with 22,534 qualifier locators. The 189 native records are not new V11 identities or assertions. The 13 remaining V11 migrations and the 37 candidates remain pending. The previous generations are required for on-demand reading; do not delete them. No live canonical state, public tree, or production service is updated. No network.

@@ -1,0 +1,19 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Ekole · docs/VALIDATION_LOT4_INTERDEPOTS_2026-11-23.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Ekole · docs/VALIDATION_LOT4_INTERDEPOTS_2026-11-23.md</h1><p class='meta'><small>Rejean-McCormick/Ekole · b5f247b46676 · SHA-256 14ead88151a42fea</small><br><a href='https://github.com/Rejean-McCormick/Ekole/blob/b5f247b46676963c49bf67d03dcff003840a641e/docs/VALIDATION_LOT4_INTERDEPOTS_2026-11-23.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Validation inter-dépôts — Lot 4 (23 novembre 2026)
+
+Ce document décrit **des vérifications locales**, pas une qualification de publication scolaire. Ne pas synchroniser des cours, illustrations, autorisations pédagogiques ou données élèves automatiquement.
+
+## Dépôts frères attendus
+
+Lancer les tests depuis `C:\mycode\Ekole\ekole` avec les dépôts voisins `ekole-quebec`, `Kontexte`, `ecole-pastorale`, `Inkuisite` et `Kamel`, selon les tests invoqués. Les scénarios Akor de bout en bout demandent aussi Orgo et Orgo_Worlds. L&#x27;absence d&#x27;un dépôt doit être interprétée comme **validation incomplète**, non comme une régression prouvée.
+
+```powershell
+cd C:\mycode\Ekole\ekole
+python -m unittest discover -s tests -v
+```
+
+Vérifier en particulier `tests/test_personnages.py` : le catalogue `ekole.personnages/4` contient 3 040 ressources suivies et 304 illustrations libres. La réponse publique doit correspondre à `personnages.public_inventory` plutôt qu&#x27;au chiffre historique de 608. Aucun asset n&#x27;est ajouté ni supprimé par ce correctif.
+
+## Décisions en suspens
+
+La mission boulangerie de Kontexte contient `qc-pri-ma-006`, tandis que la correspondance `qc-pri-ma-008` a été proposée. **Aucune substitution n&#x27;est autorisée sans validation du responsable pédagogique.** Conserver les rapports d&#x27;Akor et les preuves de curriculum.
+</pre></body></html>

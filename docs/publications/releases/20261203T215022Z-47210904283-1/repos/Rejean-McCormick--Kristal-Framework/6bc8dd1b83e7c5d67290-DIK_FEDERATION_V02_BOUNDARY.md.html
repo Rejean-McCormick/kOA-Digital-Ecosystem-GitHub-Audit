@@ -1,0 +1,20 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Kristal-Framework · docs/DIK_FEDERATION_V02_BOUNDARY.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Kristal-Framework · docs/DIK_FEDERATION_V02_BOUNDARY.md</h1><p class='meta'><small>Rejean-McCormick/Kristal-Framework · d266938bbcba · SHA-256 3eeccd5ccea8b462</small><br><a href='https://github.com/Rejean-McCormick/Kristal-Framework/blob/d266938bbcba56b18a5171d5bcb7a2effadfc5f1/docs/DIK_FEDERATION_V02_BOUNDARY.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># Framework v11 / diK — owner and schema boundary
+
+**Documentation of a downstream compatibility check, 24 November 2026.**
+The Framework checkout reports `11.0.0-draft.4`. The 11 schema JSON files
+under `schemas/v11` match the diK vendored copies byte-for-byte in the
+supplied SmartDump. This observation does **not** establish complete TCK
+or runtime compatibility with other repositories.
+
+Framework remains normative for KQ/KP/KA/KS, namespace binding, lexical
+catalogs and external Wikidata mapping formats. A bare `KQ1001` is not
+globally unique: consumers must retain `namespace_id`. Neither a label nor
+a Wikidata Q/P is a local Kristal identity. The history of v6–v10 and the
+current v11 reference schemas/tools remain unchanged.
+
+diK&#x27;s `dik.canonical-selection-decisions/0.2` is a **non-normative** local
+review format requiring five source SHA-256 digests, including the graph.
+It does not revise any Framework schema, claim a Framework-active revision,
+or make an editorial approval. The read-only cross-check is owned by C0:
+`scripts/check_semantic_schema_parity.py` in kOA Digital Ecosystem.
+</pre></body></html>

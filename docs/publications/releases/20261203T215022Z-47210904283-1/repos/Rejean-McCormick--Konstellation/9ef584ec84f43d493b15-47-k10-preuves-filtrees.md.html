@@ -1,0 +1,21 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rejean-McCormick/Konstellation · docs/47-k10-preuves-filtrees.md</title><style>body{font:16px system-ui;max-width:1000px;margin:auto;padding:25px;background:#f4f8f6;color:#173733}}a{color:#1e6864}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d4e3dd;border-radius:12px;padding:22px;line-height:1.6}small{color:#596c68}.meta{margin:14px 0 25px}</style></head><body><p><a href='../../../../index.html'>← Publications</a></p><h1>Rejean-McCormick/Konstellation · docs/47-k10-preuves-filtrees.md</h1><p class='meta'><small>Rejean-McCormick/Konstellation · 5c4e05b44d22 · SHA-256 dd9e67c26193bd7a</small><br><a href='https://github.com/Rejean-McCormick/Konstellation/blob/5c4e05b44d22395ebbceee22a785825b87c59c15/docs/47-k10-preuves-filtrees.md' rel='noopener noreferrer'>Source GitHub / GitHub source</a></p><pre># K10 — Contrat de preuve visible et politique de lecture
+
+`compileVisualEvidence` est une étape serveur commune exécutée **après** `engine.scope(query.context)` et les compilateurs K0/K4/K5, jamais sur un état brut. Elle confronte les références d&#x27;assertions de chaque encodage avec le `Map` déjà filtré de la politique de lecture et, lorsque pertinent, le sujet, l&#x27;objet, la relation et l&#x27;entité visible.
+
+## Contrat public
+
+Le `NavigationProjection DTO` 1.0 ajoute une enveloppe facultative `visualAudit` : `derived:true`, `authoritative:false`, `publicationAuthorized:false`, `status`, `proofs`, `proofCount`, `truncated`, `warning`. Le validateur JSON est `contracts/navigation-projection.schema.json`.
+
+Les statuts sont :
+
+- `unqualified` : aucune preuve admissible; la géométrie ordinaire n&#x27;est pas sémantique;
+- `qualified` : des encodages provenant de règles examinées et de témoins visibles sont disponibles dans la sélection;
+- `partial` : même chose, mais la sélection est explicitement tronquée;
+- `refused` : incohérence de témoignage; **aucune preuve** n&#x27;est diffusée.
+
+Ce statut concerne **cette projection locale**, pas un Kristal entier ni une autorisation de publication. Une hiérarchie K5 peut être montrée comme relative à la vue et tronquée; elle n&#x27;est jamais une vérité nouvelle. Les liens techniques `conflict:*` sans assertion source vérifiable ne sont pas comptés comme preuves sémantiques dans l&#x27;audit.
+
+## Budget et refus
+
+96 preuves par vue au maximum; les preuves au-delà du budget marquent une vue partielle. Les exceptions, témoins invisibles et contradictions sont refusés sans récupérer des assertions cachées. Seules les identités de l&#x27;état filtré peuvent apparaître dans l&#x27;audit.
+</pre></body></html>
