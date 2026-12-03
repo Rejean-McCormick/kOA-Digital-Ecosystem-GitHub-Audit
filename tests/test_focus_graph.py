@@ -62,6 +62,21 @@ class FocusGraphTests(unittest.TestCase):
         self.assertEqual(len(got['paths'][0]['branches']),1)
         self.assertNotIn('local_root',json.dumps(got))
 
+    def test_inventory_can_grow_without_weakening_public_scope(self):
+        rows = json.loads(self.inventory)
+        rows.extend({'github_repo': f'Owner/New{i}', 'scope': 'PUBLIC'} for i in range(6))
+        self.inventory = json.dumps(rows)
+        self.assertEqual(len(rows), 55)
+        self.assertEqual(self.compile()['owner_commit'], 'a'*40)
+        rows[-1]['scope'] = 'PRIVATE'
+        self.inventory = json.dumps(rows)
+        with self.assertRaisesRegex(ValueError, 'explicitly public'):
+            self.compile()
+        rows[-1] = dict(rows[0])
+        self.inventory = json.dumps(rows)
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            self.compile()
+
     def test_refuses_unpinned_commit_and_forged_public_path(self):
         with self.assertRaises(ValueError):self.compile(sha='main')
         for field,value in [('repo','Outside/Invented'),('path','../../secrets.md')]:

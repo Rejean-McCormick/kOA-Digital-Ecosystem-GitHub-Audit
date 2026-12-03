@@ -12,6 +12,7 @@ import re
 REPO = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 NODE = re.compile(r"^[a-z][a-z0-9_-]{1,63}$")
 SHA = re.compile(r"^[a-f0-9]{40}$")
+DIK_KRISTALIZER_SOURCE = "docs/2-Technical-Reference/40-integration/dik-kristalizer/README.md"
 
 
 def compile_public_graph(registry_text: str, inventory_text: str, source_sha: str) -> dict:
@@ -58,7 +59,8 @@ def compile_public_graph(registry_text: str, inventory_text: str, source_sha: st
             raise ValueError("Invalid or duplicate system node")
         if repo not in official or row.get("evidence_state") != "documented_responsibility":
             raise ValueError("System node lacks documented owner repository")
-        if row.get("source") != "docs/1-Overview/Components.md":
+        if not (row.get("source") == "docs/1-Overview/Components.md" or
+                (node_id in {"dik", "kristalizer"} and row.get("source") == DIK_KRISTALIZER_SOURCE)):
             raise ValueError("System source must point to owner overview")
         label, role = row.get("label"), row.get("responsibility")
         if not isinstance(label,str) or not label.strip() or not isinstance(role,str) or not role.strip():
@@ -79,7 +81,10 @@ def compile_public_graph(registry_text: str, inventory_text: str, source_sha: st
             raise ValueError("Undocumented relation endpoint or state")
         if row.get("verification") != "not_certified":
             raise ValueError("Cannot infer qualified integrations from architecture")
-        if row.get("source") != "docs/1-Overview/Integration.md":
+        if not (row.get("source") == "docs/1-Overview/Integration.md" or
+                ((source, dest) in {("skope", "kristalizer"), ("kristalizer", "kristal"),
+                                    ("dik", "kristal"), ("dik", "architect")}
+                 and row.get("source") == DIK_KRISTALIZER_SOURCE)):
             raise ValueError("Relation must cite the integration overview")
         key=(source,dest)
         if key in seen_links:raise ValueError("Duplicate relation")

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from koa_audit.publication_snapshots import (
     Capture, _publish_from_captures, allowed_repositories, keep_current_publication, rollback,
@@ -79,6 +80,70 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(by_repo['Owner/Kolor']['status'],'fallback')
             self.assertEqual(by_repo['Owner/Kolor']['revision'],'a'*40)
             self.assertTrue(by_repo['Owner/Kolor']['documents'])
+
+    def test_late_capture_failure_cannot_conflict_with_retained_pages(self):
+        owner = 'Rejean-McCormick/kOA-Digital-Ecosystem'
+        with TemporaryDirectory() as tmp:
+            docs = Path(tmp) / 'docs'
+            publications = docs / 'publications'
+            first = self.build(docs, [owner], '20261031T170000Z-1-1')
+            old_doc = first['repos'][0]['documents'][0]
+            old_html = (publications / old_doc['page']).read_bytes()
+            old_rel = Path(*Path(old_doc['page']).parts[2:]).with_suffix('.md')
+            old_md = (publications / 'releases' / first['release_id'] / 'gitbook' / old_rel).read_bytes()
+            def collector(repo):
+                if repo == owner:
+                    return Capture(repo, 'c'*40, {'README.md': 'Changed but rejected'},
+                                   graph_registry_text='{}', graph_inventory_text='[]')
+                return self.capture(repo)
+            result = self.build(docs, [owner, 'Owner/Karacter'], '20261031T170200Z-2-1', collector)
+            record = next(x for x in result['repos'] if x['repo'] == owner)
+            self.assertEqual(record['status'], 'fallback')
+            self.assertEqual(record['revision'], 'a'*40)
+            keep_current_publication(docs)
+            active = publications / 'releases' / result['release_id']
+            manifest = json.loads((active / 'manifest.json').read_bytes())
+            record = next(x for x in manifest['repos'] if x['repo'] == owner)
+            self.assertEqual((publications / record['documents'][0]['page']).read_bytes(), old_html)
+            self.assertEqual((active / 'gitbook' / old_rel).read_bytes(), old_md)
+
+    def test_render_failure_removes_partial_pages_and_does_not_commit_graph(self):
+        owner = 'Rejean-McCormick/kOA-Digital-Ecosystem'
+        from koa_audit import publication_snapshots as pub
+        with TemporaryDirectory() as tmp:
+            docs = Path(tmp) / 'docs'
+            self.build(docs, [owner], '20261031T170000Z-1-1')
+            def collector(repo):
+                if repo == owner:
+                    return Capture(repo, 'c'*40, {'README.md':'Changed'}, wiki_revision='d'*40,
+                                   wiki={'Home.md':'Changed wiki'}, graph_registry_text='{}', graph_inventory_text='[]')
+                return self.capture(repo)
+            original = pub._write_doc
+            def fail_after_write(dest, title, raw, repo, revision, source):
+                result = original(dest, title, raw, repo, revision, source)
+                if repo == owner and 'Home.md' in title:
+                    raise OSError('render failure')
+                return result
+            with patch.object(pub, 'compile_public_graph', return_value={'owner_commit':'c'*40}), \
+                 patch.object(pub, '_write_doc', side_effect=fail_after_write):
+                result = self.build(docs, [owner, 'Owner/Karacter'], '20261031T170200Z-2-1', collector)
+            self.assertEqual(next(x for x in result['repos'] if x['repo']==owner)['status'], 'fallback')
+            self.assertFalse((docs/'data'/'graph-public.json').exists())
+            keep_current_publication(docs)
+            self.assertEqual(keep_current_publication(docs), [])
+
+    def test_prune_still_refuses_conflicting_retained_page(self):
+        with TemporaryDirectory() as tmp:
+            docs = Path(tmp) / 'docs'
+            first = self.build(docs, ['Owner/Kolor'], '20261031T170000Z-1-1')
+            second = self.build(docs, ['Owner/Karacter'], '20261031T170200Z-2-1')
+            rel = Path(*Path(first['repos'][0]['documents'][0]['page']).parts[2:])
+            dest = docs/'publications'/'releases'/second['release_id']/rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text('conflicting data')
+            with self.assertRaisesRegex(ValueError, 'Conflicting publication file'):
+                keep_current_publication(docs)
+            self.assertTrue((docs/'publications'/'releases'/first['release_id']/'manifest.json').is_file())
 
     def test_total_failure_never_advances_public_pointer(self):
         with TemporaryDirectory() as tmp:

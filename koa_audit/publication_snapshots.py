@@ -305,12 +305,30 @@ def _publish_from_captures(docs: Path, selection: list[str], mode: str,
     target.mkdir(parents=True)
     try:
         for repo in selection:
+            created: set[Path] = set()
+            next_graph = next_focus = None
             try:
                 capture = collector(repo)
                 if not capture.documents and not capture.wiki:
                     raise ValueError("No public documentation to publish")
                 if capture.repo != repo or not re.fullmatch(r"[0-9a-f]{40}", capture.revision):
                     raise ValueError("Invalid capture provenance")
+                if repo == "Rejean-McCormick/kOA-Digital-Ecosystem":
+                    if capture.graph_registry_text and capture.graph_inventory_text:
+                        # Both files are read from the exact same immutable repository SHA.
+                        next_graph = compile_public_graph(capture.graph_registry_text,
+                                                              capture.graph_inventory_text,
+                                                              capture.revision)
+                    else:
+                        # Do not fabricate a graph if owner data was not available.
+                        capture.notes.append("Owner graph registry not found; previous public graph unchanged")
+                    if capture.graph_focus_text and capture.graph_inventory_text:
+                        # Focused paths have their own explicit owner schema and provenance.
+                        next_focus = compile_focused_paths(capture.graph_focus_text,
+                                                               capture.graph_inventory_text,
+                                                               capture.revision)
+                    else:
+                        capture.notes.append("Owner focused paths not found; previous public paths unchanged")
                 docs_list = []
                 for kind, collection, rev in (("repo", capture.documents, capture.revision), ("wiki", capture.wiki, capture.wiki_revision)):
                     for rel, text in collection.items():
@@ -319,32 +337,31 @@ def _publish_from_captures(docs: Path, selection: list[str], mode: str,
                             continue
                         page = _document_path(repo, rel, kind == "wiki")
                         source = _source_url(repo, rev or capture.revision, rel, kind == "wiki")
-                        sha, _ = _write_doc(target / page, f"{repo} · {rel}", text, repo, rev or capture.revision, source)
+                        html_file = target / page
+                        if html_file.exists():
+                            raise ValueError("Duplicate publication document path")
+                        created.add(html_file)
+                        sha, _ = _write_doc(html_file, f"{repo} · {rel}", text, repo, rev or capture.revision, source)
                         docs_list.append({"kind":kind, "path":rel, "page":f"releases/{publication_id}/{page}", "source":source, "sha256":sha})
                         gitbook_file = target / "gitbook" / Path(page).with_suffix(".md")
+                        if gitbook_file.exists():
+                            raise ValueError("Duplicate GitBook document path")
+                        created.add(gitbook_file)
                         gitbook_file.parent.mkdir(parents=True, exist_ok=True)
                         gitbook_file.write_text(f"<!-- Frozen source: {source} | commit: {rev or capture.revision} | SHA-256: {sha} -->\n\n" + text, encoding="utf-8")
-                if repo == "Rejean-McCormick/kOA-Digital-Ecosystem":
-                    if capture.graph_registry_text and capture.graph_inventory_text:
-                        # Both files are read from the exact same immutable repository SHA.
-                        compiled_graph = compile_public_graph(capture.graph_registry_text,
-                                                              capture.graph_inventory_text,
-                                                              capture.revision)
-                    else:
-                        # Do not fabricate a graph if owner data was not available.
-                        capture.notes.append("Owner graph registry not found; previous public graph unchanged")
-                    if capture.graph_focus_text and capture.graph_inventory_text:
-                        # Focused paths have their own explicit owner schema and provenance.
-                        compiled_focus = compile_focused_paths(capture.graph_focus_text,
-                                                               capture.graph_inventory_text,
-                                                               capture.revision)
-                    else:
-                        capture.notes.append("Owner focused paths not found; previous public paths unchanged")
                 current[repo] = {"repo":repo, "status":"captured", "revision":capture.revision,
                                  "wiki_revision":capture.wiki_revision, "captured_at":published_at,
                                  "documents":docs_list, "note":"; ".join(capture.notes)}
+                if next_graph is not None:
+                    compiled_graph = next_graph
+                if next_focus is not None:
+                    compiled_focus = next_focus
                 new_successes += 1
             except Exception as exc:
+                # Never leave uncommitted pages beside retained frozen documents.
+                # If cleanup fails, abort the candidate rather than publish mixed state.
+                for path in created:
+                    path.unlink(missing_ok=True)
                 safe_note = f"Collection failed; prior verified copy retained ({type(exc).__name__})"
                 if repo in current:
                     current[repo]["status"] = "fallback"

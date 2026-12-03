@@ -47,8 +47,8 @@ def compile_focused_paths(source_text: str, inventory_text: str, source_commit: 
             or source.get('owner_repository') != OWNER
             or source.get('reference_inventory') != 'docs/inventory/repositories.json'):
         raise ValueError('Unexpected owner focused-path schema')
-    if not isinstance(inventory, list) or len(inventory) != 49:
-        raise ValueError('Unexpected reference inventory size')
+    if not isinstance(inventory, list) or not inventory:
+        raise ValueError('Expected a nonempty reference inventory')
     repos = set()
     for item in inventory:
         if not isinstance(item, dict) or item.get('scope') != 'PUBLIC':

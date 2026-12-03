@@ -42,6 +42,30 @@ class GraphPublicTests(unittest.TestCase):
         self.assertEqual({r['name'] for r in g['repositories'] if r['admission']=='discovered_not_admitted'}, {'Kolor','Karacter'})
         self.assertFalse('local_root' in json.dumps(g))
 
+    def test_dik_owner_integration_source_is_explicitly_supported(self):
+        inventory = json.loads(self.inventory)
+        inventory.append({'github_repo':'Rejean-McCormick/diK','scope':'PUBLIC'})
+        data = json.loads(self.registry)
+        data['reference_count'] = len(inventory)
+        source = 'docs/2-Technical-Reference/40-integration/dik-kristalizer/README.md'
+        data['systems'].append({'id':'dik','github_repo':'Rejean-McCormick/diK','label':'diK',
+                                'responsibility':'Lexical catalogs','group':'language',
+                                'evidence_state':'documented_responsibility','source':source})
+        data['systems'].append({'id':'kristal','github_repo':'Rejean-McCormick/Kristal-Framework',
+                                'label':'Kristal','responsibility':'Canonical owner','group':'knowledge',
+                                'evidence_state':'documented_responsibility','source':'docs/1-Overview/Components.md'})
+        data['relations'].append({'from':'dik','to':'kristal','label':'Proposed lexical binding',
+                                 'evidence_state':'proposed','verification':'not_certified','source':source})
+        result = compile_public_graph(json.dumps(data),json.dumps(inventory),'a'*40)
+        self.assertEqual(result['links'][-1]['verification'],'not_certified')
+        data['systems'][0]['source'] = source
+        with self.assertRaisesRegex(ValueError,'System source'):
+            compile_public_graph(json.dumps(data),json.dumps(inventory),'a'*40)
+        data['systems'][0]['source'] = 'docs/1-Overview/Components.md'
+        data['relations'][0]['source'] = source
+        with self.assertRaisesRegex(ValueError,'Relation must cite'):
+            compile_public_graph(json.dumps(data),json.dumps(inventory),'a'*40)
+
     def test_bad_source_revision_and_unsupported_evidence_refused(self):
         with self.assertRaises(ValueError):
             compile_public_graph(self.registry,self.inventory,'main')
